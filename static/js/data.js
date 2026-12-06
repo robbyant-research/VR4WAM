@@ -1,6 +1,8 @@
 // Every number on the page, copied from the technical report's tables and the data records of its figures
-// (paper/tr-work-20261117: tables/report/*.tex, figures/report/*/source.json, scripts/render_pretraining_results.py).
-// Success in percent; losses x 1e-3.
+// (paper/tr-work-20261117: tables/report/*.tex, tables/pretraining-sota.tex, figures/report/*/source.json,
+// scripts/report/render_pretraining-sota-wide.py, scripts/report/render_pretraining-real-wide.py).
+// Success in percent; losses x 1e-3. LIBERO-Plus: corrected instructions (every non-language variant receives its
+// task's training instruction), as in the report.
 
 const SPACES = [
   { key: "wan", name: "Wan VAE", kind: "recon", color: "#D9820F", fill: "#F5A83D",
@@ -17,38 +19,39 @@ const SPACES = [
     about: "Self-supervised video encoder; features projected to 32 channels by a frozen PCA." },
 ];
 
-// Single spaces trained from scratch (Table 1, Table 8, Figure 3). RoboTwin: 50 tasks x 100 episodes per
-// condition; LIBERO: 40 tasks x 50 trials; LIBERO-Plus: 10,030 tasks.
+// Single spaces trained from scratch (tables/report/single-space-libero-compact-wide.tex and the RoboTwin
+// table). RoboTwin: 50 tasks x 100 episodes per condition; LIBERO: 40 tasks x 50 trials; LIBERO-Plus: 10,030 tasks.
 const SINGLE = {
-  wan:    { c2c: 72.0, c2r: 1.0,  libero: 94.5, plus: 47.6 },
-  flux2:  { c2c: 76.6, c2r: 1.0,  libero: 95.2, plus: 47.1 },
-  siglip: { c2c: 81.4, c2r: 16.2, libero: 97.9, plus: 60.5 },
-  dino:   { c2c: 79.7, c2r: 6.1,  libero: 97.2, plus: 58.4 },
-  vggt:   { c2c: 81.8, c2r: 22.2, libero: 97.8, plus: 65.2 },
-  vjepa:  { c2c: 84.3, c2r: 20.5, libero: 98.0, plus: 57.3 },
+  wan:    { c2c: 72.0, c2r: 1.0,  libero: 94.5, plus: 64.0 },
+  flux2:  { c2c: 76.6, c2r: 1.0,  libero: 95.2, plus: 62.8 },
+  siglip: { c2c: 81.4, c2r: 16.2, libero: 97.9, plus: 73.4 },
+  dino:   { c2c: 79.7, c2r: 6.1,  libero: 97.2, plus: 71.4 },
+  vggt:   { c2c: 81.8, c2r: 22.2, libero: 97.8, plus: 75.2 },
+  vjepa:  { c2c: 84.3, c2r: 20.5, libero: 98.0, plus: 71.2 },
 };
 
-// LIBERO-Plus success by perturbation category (Table 1).
+// LIBERO-Plus success by perturbation category (tables/report/single-space-libero-compact-wide.tex).
 const CATEGORIES = ["Camera", "Noise", "Background", "Light", "Robot", "Layout", "Language"];
 const CATEGORY_ABOUT = {
   Camera: "camera viewpoint", Noise: "sensor noise", Background: "background", Light: "lighting",
   Robot: "robot initial state", Layout: "object layout", Language: "language instruction",
 };
 const PLUS_BY_CATEGORY = {
-  wan:    [21.6, 40.6, 16.8, 68.0, 48.4, 64.7, 70.4],
-  flux2:  [28.7, 37.9, 21.0, 76.8, 32.6, 59.4, 74.7],
-  siglip: [24.2, 60.8, 77.8, 94.0, 29.6, 69.6, 83.1],
-  dino:   [48.2, 54.0, 48.7, 87.8, 28.1, 68.4, 79.2],
-  vggt:   [45.9, 61.5, 78.8, 93.5, 31.0, 74.0, 84.4],
-  vjepa:  [28.5, 59.3, 41.6, 90.9, 33.0, 71.1, 82.3],
+  wan:    [44.7, 72.1, 22.9, 84.1, 74.1, 72.7, 70.9],
+  flux2:  [55.6, 69.0, 29.0, 88.7, 50.2, 70.4, 73.7],
+  siglip: [46.7, 84.1, 88.1, 98.1, 47.8, 77.4, 83.1],
+  dino:   [68.0, 82.3, 56.8, 93.0, 44.3, 75.8, 80.5],
+  vggt:   [64.9, 84.6, 84.6, 89.6, 44.5, 80.1, 85.1],
+  vjepa:  [55.7, 84.4, 54.6, 97.0, 48.4, 77.8, 82.4],
 };
-// V-JEPA 2.1 aligned to Wan VAE (Table 2).
+// V-JEPA 2.1 aligned to Wan VAE (tables/report/coupling-complement-pair.tex); overall 75.9 and 77.3.
 const PLUS_ALIGNED_TO_WAN = {
-  repa: [33.0, 69.8, 61.6, 95.4, 57.7, 75.1, 84.6],
-  ff:   [33.8, 71.4, 67.0, 95.8, 57.7, 75.1, 84.5],
+  repa: [46.5, 85.3, 69.0, 98.1, 72.6, 79.9, 84.5],
+  ff:   [48.3, 88.4, 73.9, 97.0, 73.7, 79.5, 84.8],
 };
 
-// Figure 2: the 21 flow-matching-only configurations; loss = AgiBot pretraining action loss (30k-40k mean).
+// figures/report/measurement-validity/source.json: the 21 flow-matching-only configurations on each benchmark;
+// loss = AgiBot pretraining action loss (30k-40k mean).
 const MEASURE = {
   robotwin: [
     ["wan", "Wan VAE", null, null, 8.849, 71.96, 0.98],
@@ -74,29 +77,29 @@ const MEASURE = {
     ["vjepa", "V-JEPA 2.1 + Wan VAE", "wan", "Multi-expert", 7.695, 85.04, 16.48],
   ],
   liberoPlus: [
-    ["wan", "Wan VAE", null, null, 8.849, 47.57],
-    ["flux2", "FLUX.2 AE", null, null, 8.723, 47.14],
-    ["siglip", "SigLIP 2", null, null, 8.823, 60.49],
-    ["dino", "DINOv3", null, null, 8.432, 58.41],
-    ["vggt", "VGGT-Ω", null, null, 8.242, 65.2],
-    ["vjepa", "V-JEPA 2.1", null, null, 7.915, 57.34],
-    ["wan", "Wan VAE + DINOv3", "dino", "Fusion", 8.499, 65.59],
-    ["wan", "Wan VAE + SigLIP 2", "siglip", "Fusion", 8.648, 60.79],
-    ["wan", "Wan VAE + V-JEPA 2.1", "vjepa", "Fusion", 7.931, 64.4],
-    ["wan", "Wan VAE + VGGT-Ω", "vggt", "Fusion", 8.405, 65.54],
-    ["vjepa", "V-JEPA 2.1 + DINOv3", "dino", "Fusion", 7.746, 60.67],
-    ["vjepa", "V-JEPA 2.1 + SigLIP 2", "siglip", "Fusion", 7.854, 64.57],
-    ["vjepa", "V-JEPA 2.1 + VGGT-Ω", "vggt", "Fusion", 7.777, 63.91],
-    ["dino", "DINOv3 + SigLIP 2", "siglip", "Fusion", 8.107, 66.48],
-    ["wan", "Wan VAE + DINOv3", "dino", "Joint Attention", 8.349, 62.4],
-    ["wan", "Wan VAE + DINOv3", "dino", "Multi-expert", 8.23, 63.7],
-    ["vjepa", "V-JEPA 2.1 + DINOv3", "dino", "Joint Attention", 7.744, 61.97],
-    ["vjepa", "V-JEPA 2.1 + DINOv3", "dino", "Multi-expert", 7.728, 62.93],
-    ["vjepa", "V-JEPA 2.1 + VGGT-Ω", "vggt", "Joint Attention", 7.85, 61.75],
-    ["vjepa", "V-JEPA 2.1 + VGGT-Ω", "vggt", "Multi-expert", 7.807, 63.09],
-    ["vjepa", "V-JEPA 2.1 + Wan VAE", "wan", "Multi-expert", 7.695, 62.1],
+    ["wan", "Wan VAE", null, null, 8.849, 64.03],
+    ["flux2", "FLUX.2 AE", null, null, 8.723, 62.84],
+    ["siglip", "SigLIP 2", null, null, 8.823, 73.38],
+    ["dino", "DINOv3", null, null, 8.432, 71.39],
+    ["vggt", "VGGT-Ω", null, null, 8.242, 75.22],
+    ["vjepa", "V-JEPA 2.1", null, null, 7.915, 71.19],
+    ["wan", "Wan VAE + DINOv3", "dino", "Fusion", 8.499, 76.54],
+    ["wan", "Wan VAE + SigLIP 2", "siglip", "Fusion", 8.648, 74.86],
+    ["wan", "Wan VAE + V-JEPA 2.1", "vjepa", "Fusion", 7.931, 75.49],
+    ["wan", "Wan VAE + VGGT-Ω", "vggt", "Fusion", 8.405, 77.33],
+    ["vjepa", "V-JEPA 2.1 + DINOv3", "dino", "Fusion", 7.746, 74.45],
+    ["vjepa", "V-JEPA 2.1 + SigLIP 2", "siglip", "Fusion", 7.854, 76.09],
+    ["vjepa", "V-JEPA 2.1 + VGGT-Ω", "vggt", "Fusion", 7.777, 76.99],
+    ["dino", "DINOv3 + SigLIP 2", "siglip", "Fusion", 8.107, 73.37],
+    ["wan", "Wan VAE + DINOv3", "dino", "Joint Attention", 8.349, 76.76],
+    ["wan", "Wan VAE + DINOv3", "dino", "Multi-expert", 8.23, 74.45],
+    ["vjepa", "V-JEPA 2.1 + DINOv3", "dino", "Joint Attention", 7.744, 74.79],
+    ["vjepa", "V-JEPA 2.1 + DINOv3", "dino", "Multi-expert", 7.728, 74.28],
+    ["vjepa", "V-JEPA 2.1 + VGGT-Ω", "vggt", "Joint Attention", 7.85, 75.36],
+    ["vjepa", "V-JEPA 2.1 + VGGT-Ω", "vggt", "Multi-expert", 7.807, 77.1],
+    ["vjepa", "V-JEPA 2.1 + Wan VAE", "wan", "Multi-expert", 7.695, 75.43],
   ],
-  r: { clean: -0.80, random: -0.53, plus: -0.48 },
+  r: { clean: -0.80, random: -0.53, plus: -0.52 },
 };
 
 // The five couplings (Section 4.1, Table 7, Figure 7: training compute per step relative to one space).
@@ -135,45 +138,48 @@ const EMBODIMENTS = [
   ["YAM", 1125.1], ["Realman Rs-02", 799.4],
 ];
 
-// After pretraining and fine-tuning (Figure 10, tables/pretraining-sota.tex): published policies as reported.
+// After 500,000 steps of pretraining and fine-tuning (the report's Section 5 figure; values from
+// tables/pretraining-sota.tex and scripts/report/render_pretraining-sota-wide.py). The pretrained models carry the
+// study's name, as in the report's figures.
 const OURS = [
-  { key: "wan", name: "Ours (Wan VAE)", color: "#F5A83D" },
-  { key: "vjepa", name: "Ours (V-JEPA 2.1)", color: "#A48CE6" },
-  { key: "ff", name: "Ours (V-JEPA 2.1 + Wan VAE)", color: "#7B45C2", hatch: true },
+  { key: "wan", name: "VR4WAM (Wan VAE)", color: "#F5A83D" },
+  { key: "vjepa", name: "VR4WAM (V-JEPA 2.1)", color: "#A48CE6" },
+  { key: "ff", name: "VR4WAM (V-JEPA 2.1 + Wan VAE)", color: "#7B45C2", hatch: true },
 ];
+// One entry per panel of that figure. ours: null = no value yet (the chart then lists the model without a bar).
+// LIBERO-Plus: prior methods evaluated with the original task instructions where such a result exists (MiniWAM,
+// La-JEPA); a dagger marks the four that are only reported with the released instructions.
 const BENCHMARKS = [
-  { key: "c2r", name: "RoboTwin 2.0, randomized", unit: "success (%)",
-    ours: { wan: 56.9, vjepa: 63.9, ff: 65.3 },
-    published: { "Spatial Forcing": 62.6, "OpenWAM-α": 48.7, "π0.5": 46.0, "4D-WAM": 41.8, "X-WAM": 25.8,
-                 "starVLA": 3.2, "Fast-WAM": 1.9 } },
-  { key: "avg", name: "RoboTwin 2.0, average", unit: "success (%), mean of clean and randomized",
-    ours: { wan: 71.2, vjepa: 76.1, ff: 77.1 },
-    published: { "OpenWAM-α": 69.1, "Spatial Forcing": 68.7, "4D-WAM": 61.7, "π0.5": 58.4, "X-WAM": 47.9,
-                 "Fast-WAM": 39.9, "starVLA": 24.8 } },
-  { key: "robocasa", name: "RoboCasa", unit: "success (%)",
-    ours: { wan: 56.4, vjepa: 61.9, ff: 68.5 },
-    published: { "Spatial Forcing": 67.6, "Cosmos Policy": 67.1, "FLARE": 66.4, "Video Policy": 66.0,
-                 "GR00T-N1.5": 64.1, "π0": 62.5, "UWM": 60.8, "DreamGen": 57.6, "GR00T-N1": 49.6 } },
-  { key: "robodojo", name: "RoboDojo", unit: "leaderboard score",
-    ours: { wan: 13.1, vjepa: 15.1, ff: 17.6 },
-    published: { "OpenWAM-α": 17.2, "4D-WAM": 12.7, "Spatial Forcing": 12.4, "π0.5": 11.4, "X-WAM": 7.7,
-                 "starVLA": 6.4, "Fast-WAM": 3.5 } },
-  { key: "plus", name: "LIBERO-Plus", unit: "success (%)",
-    ours: { wan: 70.7, vjepa: 72.5, ff: 82.9 },
-    published: { "π0.5": 84.8, "Cosmos Policy": 82.2, "starVLA": 77.8, "X-WAM": 74.8, "Spatial Forcing": 71.1,
-                 "4D-WAM": 71.0, "OpenWAM-α": 68.8, "π0": 53.6, "Fast-WAM": 52.6 } },
-  { key: "pro", name: "LIBERO-PRO", unit: "success (%), mean of four perturbations",
-    ours: { wan: 51.4, vjepa: 55.2, ff: 57.6 },
-    published: { "π0.5": 58.6, "OpenWAM-α": 57.9, "X-WAM": 55.0, "4D-WAM": 50.4, "starVLA": 48.0,
-                 "Spatial Forcing": 45.1, "Fast-WAM": 42.7 } },
+  { key: "avg", name: "RoboTwin 2.0, average", unit: "success (%), mean of clean and randomized scenes", max: 100,
+    note: "Trained on clean scenes; mean success in clean and randomized scenes. Prior methods as reported by PrismWAM and SLA.",
+    ours: { wan: 73.8, vjepa: 78.0, ff: 78.0 },
+    published: { "UniWAM": 71.3, "OpenWAM-α": 69.1, "Spatial Forcing": 68.7, "GigaBrain-0.7": 67.4, "4D-WAM": 61.7,
+                 "π0.5": 58.4, "X-WAM": 47.9, "Fast-WAM": 39.9, "StarVLA": 24.8 } },
+  { key: "robodojo", name: "RoboDojo", unit: "leaderboard overall score, memory-free policies", max: 25, score: true,
+    note: "RoboDojo's score includes a memory dimension, so the comparison is among memory-free policies, those that act on the current RGB observation alone. Prior methods as reported by PrismWAM and the RoboDojo leaderboard.",
+    ours: { wan: 17.8, vjepa: 18.8, ff: 20.8 },
+    published: { "Xiaomi-Robotics-1": 20.1, "MachEmbodied-U0": 17.8, "OpenWAM-α": 17.2, "4D-WAM": 12.7,
+                 "Spatial Forcing": 12.4, "π0.5": 11.4, "X-WAM": 7.7, "StarVLA": 6.4, "Fast-WAM": 3.5 } },
+  { key: "robocasa", name: "RoboCasa-Panda", unit: "success (%), 24 single-arm kitchen tasks", max: 100,
+    note: "Our models and Cosmos Policy train on 50 demonstrations per task, UWM on 1,000, and the other policies on 300. Prior methods as collected by SLA and Xiaomi-Robotics-1.",
+    ours: { wan: 64.1, vjepa: 62.8, ff: 70.0 },
+    published: { "Cosmos Policy": 67.1, "FLARE": 66.4, "GR00T-N1.6": 66.2, "Video Policy": 66.0, "GR00T-N1.5": 64.1,
+                 "π0": 62.5, "π0.5": 62.1, "UWM": 60.8, "DreamGen": 57.6, "GR00T-N1": 49.6 } },
+  { key: "plus", name: "LIBERO-Plus", unit: "success (%)", max: 100,
+    note: "†: reported only with the released LIBERO-Plus instructions, which append the perturbation's parameters to the task instruction; every other bar uses the original task instructions. Prior methods as reported by MiniWAM, La-JEPA, and PrismWAM.",
+    ours: { wan: 77.5, vjepa: 78.8, ff: 87.1 },
+    published: { "π0.5": 85.7, "π-JEPA-WAM": 85.2, "Cosmos Policy": 84.9, "ImageWAM": 80.4, "StarVLA": 77.6,
+                 "X-WAM†": 74.8, "Spatial Forcing†": 71.1, "4D-WAM†": 71.0, "Fast-WAM": 71.0, "π0": 70.5,
+                 "OpenWAM-α†": 68.8 } },
 ];
-
-// Real robot (Figure 11): successes / trials; pi0.5 fine-tuned with openpi on the same demonstrations.
+// Real robots (the report's real-robot figure, scripts/report/render_pretraining-real-wide.py); pi0.5 fine-tuned
+// with openpi on the same data. Tube insertion: successes of `trials` on a dual-arm Franka Research 3. Towel
+// folding: completed folds over three 400 s rollouts on a dual-arm ARX X5 (a count, drawn on a 0-`max` axis).
 const REAL = [
-  { key: "tube_id", name: "Tube insertion, in domain", trials: 10,
+  { key: "tube_id", name: "Tube insertion, in domain", platform: "Franka", trials: 10,
     values: { wan: 6, vjepa: 6, ff: 8, pi05: 6 } },
-  { key: "tube_ood", name: "Tube insertion, new positions", trials: 10,
+  { key: "tube_ood", name: "Tube insertion, new positions", platform: "Franka", trials: 10,
     values: { wan: 3, vjepa: 4, ff: 7, pi05: 2 } },
-  { key: "screws", name: "Picking up screws", trials: 30,
-    values: { wan: 26, vjepa: 24, ff: 27, pi05: 26 } },
+  { key: "towel", name: "Towel folding", platform: "ARX X5", max: 10,
+    values: { wan: 5, vjepa: 7, ff: 8, pi05: 7 } },
 ];

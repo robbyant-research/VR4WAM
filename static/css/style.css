@@ -259,7 +259,7 @@ p { margin: 0 0 16px; }
 .no { color: var(--no); font-weight: 700; }
 .couplings tr:hover td { background: var(--hover); }
 
-.numbers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; font-family: var(--sans); }
+.numbers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; font-family: var(--sans); }
 .number { border: 1px solid var(--panel-border); border-radius: 10px; padding: 14px 16px; }
 .number .v { font-size: 34px; font-weight: 700; color: var(--ink); line-height: 1.1; }
 .number .v small { font-size: 15px; font-weight: 500; color: var(--muted); margin-left: 4px; }

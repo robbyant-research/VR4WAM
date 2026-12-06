@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>VR4WAM: Exploring Visual Representations for World–Action Models</title>
+  <title>Exploring Visual Representations for World–Action Models</title>
   <meta name="description" content="Which visual space should a world–action model act on? Representation latents make a better state than reconstruction latents, and a second space helps as a training target rather than as an input.">
-  <meta property="og:title" content="VR4WAM: Exploring Visual Representations for World–Action Models">
+  <meta property="og:title" content="Exploring Visual Representations for World–Action Models">
   <meta property="og:description" content="A controlled study of the visual state of world–action models, scaled to 24,000 hours of robot data.">
   <meta property="og:image" content="static/images/teaser-poster.jpg">
   <script>
@@ -46,7 +46,7 @@
 <main>
 
 <header class="hero">
-  <h1>VR4WAM: Exploring Visual Representations for World–Action Models</h1>
+  <h1>Exploring Visual Representations for World–Action Models</h1>
   <p class="authors">
     <span><a href="https://dongjiacheng06.github.io/" target="_blank" rel="noopener">Jiacheng Dong</a><sup>1,4</sup></span>
     <span><a href="https://linzhuo.xyz/" target="_blank" rel="noopener">Lin-Zhuo Chen</a><sup>2,4</sup></span>
@@ -75,9 +75,9 @@
 <section class="overview col" id="overview">
   <p class="lede">Most world–action models act on the latent space of the video generator they are initialized
     from: a reconstruction latent, from which the image can be redrawn. Is it a good state for a model trained from
-    scratch, or do the features of pretrained representation encoders serve it better? We train the same
-    world–action model from scratch on six visual spaces and on pairs of them, change nothing but the visual
-    state, and evaluate every configuration in and out of domain. <a href="#setup">§2 Setup ↓</a></p>
+    scratch, or do the features of pretrained representation encoders serve it better? In a controlled study
+    (VR4WAM), we train the same world–action model from scratch on six visual spaces and on pairs of them, change
+    nothing but the visual state, and evaluate every configuration in and out of domain. <a href="#setup">§2 Setup ↓</a></p>
 
   <h3>What we find</h3>
   <ol class="finds">
@@ -94,8 +94,9 @@
       couplings follow the second space and inherit a weak one's failures.
       <a class="go" href="#align">§5 ↓</a></li>
     <li><span class="n">S4</span><b>Scale the recipe.</b> Pretrained on about 24,000 hours of robot data, a
-      representation latent aligned to a second space by Feature Forcing outperforms either space alone, achieves
-      state-of-the-art results on RoboTwin, RoboCasa, and RoboDojo, and outperforms π<sub>0.5</sub> on a real robot.
+      representation latent aligned to a second space by Feature Forcing outperforms models pretrained on either
+      space alone, achieves state-of-the-art results on RoboTwin, RoboCasa, and, among memory-free policies,
+      RoboDojo, and outperforms π<sub>0.5</sub> on real robots.
       <a class="go" href="#scale">§6 ↓</a></li>
   </ol>
   <p class="thesis">A world–action model should act on a representation latent, and add a second space as a
@@ -215,11 +216,11 @@
   </div>
   <div class="col">
     <h4>Where the gap comes from</h4>
-    <p>LIBERO-Plus changes one factor at a time. The gap is largest under changes of background, lighting, and
-      sensor noise, and smaller under changes of camera viewpoint, object layout, and language; under changes of
-      the robot's initial state, Wan VAE succeeds more often than every representation latent. To redraw the
-      image, a reconstruction latent must encode background, lighting, and noise, so changes in these factors
-      alter its state even though the task is unchanged.</p>
+    <p>LIBERO-Plus changes one factor at a time. The gap is largest under changes of background and sensor
+      noise, and smaller under changes of lighting, camera viewpoint, object layout, and language; under changes
+      of the robot's initial state, Wan VAE succeeds more often than every representation latent. To reproduce
+      the image, a reconstruction latent must encode background and noise, so changes in these factors alter its
+      state even though the task is unchanged.</p>
   </div>
   <div class="fig wide reveal">
     <div class="head"><span class="title">LIBERO-Plus success by perturbation category</span></div>
@@ -230,7 +231,8 @@
   </div>
   <div class="col">
     <p>Most representation latents also learn faster: V-JEPA&nbsp;2.1 reaches the loss that Wan VAE has after
-      40,000 steps in 27,600 steps, 1.45 times as fast. We build on V-JEPA&nbsp;2.1 from here on. It learns
+      40,000 steps with only 69% of its training compute, 1.45 times as fast. We build on V-JEPA&nbsp;2.1 from
+      here on. It learns
       fastest, succeeds most often in clean scenes, and second most often in randomized scenes, behind
       VGGT-Ω, whose encoder slows each policy call from 427 to 550&nbsp;ms.</p>
     <div class="takeaway"><b>Takeaway 2.</b> Represent, don't reconstruct: representation latents make a better
@@ -284,9 +286,10 @@
       Forcing, so predicting a space and conditioning on the prediction helps on its own, and a different second
       space adds 1.9 to 4.7 points more.</p>
     <p>LIBERO-Plus shows that the aligned model attains the strengths of both spaces. Aligned to Wan VAE by
-      Feature Forcing, V-JEPA&nbsp;2.1 exceeds both spaces in all seven categories: under background changes,
-      where it is weak alone (67.0% against 41.6%), and under initial-state changes, where Wan VAE is the stronger
-      space (57.7% against 48.4%).</p>
+      Feature Forcing, V-JEPA&nbsp;2.1 matches Wan VAE where Wan VAE is the stronger space, with 73.7% against
+      74.1% under initial-state changes, where V-JEPA&nbsp;2.1 alone succeeds in only 48.4%. It improves on itself
+      where it is stronger, with 73.9% against 54.6% under background changes, and exceeds both spaces overall,
+      with 77.3% against 64.0% and 71.2%.</p>
   </div>
   <div class="fig wide reveal">
     <div class="head"><span class="title">LIBERO-Plus: V-JEPA 2.1 aligned to Wan VAE</span></div>
@@ -295,8 +298,8 @@
   </div>
   <div class="col">
     <p>We recommend Feature Forcing. It succeeds most often out of domain in every pair and runs only the primary
-      encoder at inference, for a third more training compute and one extra forward pass of the world Transformer.
-      REPA adds almost no compute and suits a tighter budget.</p>
+      encoder at inference, for a third more training compute and one extra forward pass of the world Transformer
+      at inference. REPA adds almost no compute and suits a tighter budget.</p>
     <div class="takeaway"><b>Takeaway 3.</b> Align to a second space: it helps as a training target rather than as
       an input, and as a target it lets the model attain the strengths of both spaces.</div>
   </div>
@@ -309,7 +312,7 @@
     <h2>After 24,000 hours of pretraining, it still leads</h2>
     <p>We pretrain three models on about 24,000 hours of bimanual manipulation from ten dual-arm embodiments,
       mostly teleoperated on real robots: Wan VAE, V-JEPA&nbsp;2.1, and V-JEPA&nbsp;2.1 aligned to Wan VAE by
-      Feature Forcing. They share the architecture, are trained from scratch for 300,000 steps, and are then
+      Feature Forcing. They share the architecture, are trained from scratch for 500,000 steps, and are then
       fine-tuned on each benchmark; none of the benchmarks is in the pretraining data.</p>
   </div>
   <div class="fig wide reveal">
@@ -317,45 +320,64 @@
     <div class="chart" id="fig-data"></div>
   </div>
   <div class="col">
-    <p>The coupled model succeeds most often of the three on every benchmark. Among published policies, it achieves
-      state-of-the-art results on RoboTwin&nbsp;2.0, RoboCasa, and RoboDojo, and comes within two points of the best
-      policy on LIBERO-Plus and LIBERO-PRO.</p>
+    <p>The coupled model outperforms prior methods on all four benchmarks: the best of them by 6.7 points on
+      RoboTwin&nbsp;2.0, averaged over clean and randomized scenes, and by 0.7 to 2.9 points on RoboCasa,
+      LIBERO-Plus, and RoboDojo. RoboDojo's score includes a memory dimension, so there we compare with
+      memory-free policies, those that, like ours, act on the current observation alone.</p>
   </div>
   <div class="fig wide reveal">
     <div class="numbers">
-      <div class="number"><div class="v">65.3<small>%</small></div><div class="k">RoboTwin 2.0, randomized scenes</div><div class="vs">best published: 62.6%</div></div>
-      <div class="number"><div class="v">68.5<small>%</small></div><div class="k">RoboCasa, 24 tasks</div><div class="vs">best published: 67.6%</div></div>
-      <div class="number"><div class="v">17.6</div><div class="k">RoboDojo, leaderboard score</div><div class="vs">best published: 17.2</div></div>
+      <div class="number"><div class="v">78.0<small>%</small></div><div class="k">RoboTwin 2.0, mean of clean and randomized scenes</div><div class="vs">best prior method: 71.3%</div></div>
+      <div class="number"><div class="v">70.0<small>%</small></div><div class="k">RoboCasa-Panda, 24 tasks</div><div class="vs">best prior method: 67.1%</div></div>
+      <div class="number"><div class="v">87.1<small>%</small></div><div class="k">LIBERO-Plus, seven kinds of perturbation</div><div class="vs">best prior method: 85.7%</div></div>
+      <div class="number"><div class="v">20.8</div><div class="k">RoboDojo, overall score</div><div class="vs">best memory-free prior method: 20.1</div></div>
     </div>
   </div>
   <div class="fig wide reveal">
     <div class="head">
-      <span class="title" id="sota-title">Fine-tuned after pretraining, among published policies</span>
+      <span class="title" id="sota-title">Fine-tuned after pretraining, against prior methods</span>
       <span class="toggle" data-for="sota" id="sota-toggle"></span>
     </div>
     <div class="chart" id="fig-sota"></div>
     <div class="legend" id="leg-sota"></div>
-    <p class="cap col">Published policies as reported by PrismWAM and as collected by SLA.</p>
+    <p class="cap col" id="cap-sota"></p>
   </div>
   <div class="col">
-    <h4>On a real robot</h4>
-    <p>On a dual-arm Franka robot whose embodiment is absent from pretraining, each model is fine-tuned on 46 and
-      50 teleoperated demonstrations of two tasks. From new initial positions, the coupled model inserts the test
-      tube in 7 of 10 trials, against 2 of 10 for π<sub>0.5</sub> fine-tuned from its released weights on the same
-      demonstrations.</p>
+    <p>The findings of §4 and §5 hold after pretraining. V-JEPA&nbsp;2.1 still leads Wan VAE more out of domain
+      than in domain: on RoboTwin, its lead grows from 3.2 points in clean scenes, with 89.0% against 85.8%, to
+      5.3 points in randomized scenes. On LIBERO-Plus the two are within 1.3 points overall, since each leads
+      under different perturbations: V-JEPA&nbsp;2.1 under sensor noise and background changes, Wan VAE under
+      camera-viewpoint changes. Feature Forcing still attains the strengths of both spaces: the coupled model
+      exceeds both by more than eight points on LIBERO-Plus, by more than five on RoboCasa, and by about two on
+      RoboDojo, and matches V-JEPA&nbsp;2.1 on RoboTwin.</p>
+    <h4>On real robots</h4>
+    <p>We test on two dual-arm platforms, with two tasks that differ in kind. On a Franka Research&nbsp;3 setup,
+      whose embodiment is absent from pretraining, the robot inserts a test tube into a rack, a precise task that
+      we test from demonstrated (in domain) and new (out of domain) positions. On an ARX&nbsp;X5 setup, it folds
+      towels that an operator keeps tossing onto the table crumpled, a long-horizon task with a deformable object.
+      Each pretrained model is fine-tuned per task, on 46 demonstrations of tube insertion and 488 trajectories of
+      towel folding, alongside π<sub>0.5</sub> fine-tuned from its released weights on the same data.</p>
   </div>
   <div class="fig wide reveal photos">
-    <img src="static/images/tube-photos.jpg" width="1600" height="352" loading="lazy" alt="Test-tube insertion on the real robot">
-    <img src="static/images/screw-photos.jpg" width="1600" height="352" loading="lazy" alt="Picking up screws on the real robot">
+    <img src="static/images/tube-photos.jpg" width="1600" height="352" loading="lazy" alt="Inserting a test tube into a rack on dual-arm Franka Research 3">
+    <img src="static/images/towel-photos.jpg" width="2724" height="600" loading="lazy" alt="Grasping, folding, and stacking crumpled towels on dual-arm ARX X5">
   </div>
   <div class="fig wide reveal">
-    <div class="head"><span class="title">Real-robot success</span></div>
+    <div class="head"><span class="title">Real-robot results</span></div>
     <div class="chart" id="fig-real"></div>
     <div class="legend" id="leg-real"></div>
+    <p class="cap col">Left (Franka): successful insertions out of 10 trials. Right (ARX&nbsp;X5): completed folds
+      over three 400-second rollouts.</p>
   </div>
   <div class="col">
-    <div class="takeaway"><b>Takeaway 4.</b> Scale the recipe: a representation latent aligned to a second space
-      by Feature Forcing keeps its gains after pretraining on about 24,000 hours of robot data.</div>
+    <p>The coupled model ranks first in all three tests. Its lead over π<sub>0.5</sub> is clearest in tube
+      insertion from new positions, with 7 of 10 successes against 2: it keeps almost all of its in-domain
+      success, falling only from 8 to 7, whereas Wan VAE falls from 6 to 3, V-JEPA&nbsp;2.1 from 6 to 4, and
+      π<sub>0.5</sub> from 6 to 2. In towel folding, it completes 8 folds over the three rollouts, against 7 for
+      π<sub>0.5</sub> and for V-JEPA&nbsp;2.1 and 5 for Wan VAE.</p>
+    <div class="takeaway"><b>Takeaway 4.</b> Scale the recipe: after pretraining on about 24,000 hours of robot
+      data, representation latents retain their out-of-domain advantage, and the coupled model outperforms either
+      space alone in simulation and on real robots.</div>
   </div>
 </section>
 
@@ -406,14 +428,14 @@
   <p class="kicker">Citation</p>
   <h2>BibTeX</h2>
 <pre><code>@article{dong2026exploring,
-  title   = {VR4WAM: Exploring Visual Representations for World--Action Models},
+  title   = {Exploring Visual Representations for World--Action Models},
   author  = {Dong, Jiacheng and Chen, Lin-Zhuo and Xu, Fangyi and Zhang, Jiayi and Zheng, Kecheng and Xu, Yinghao},
   journal = {arXiv preprint},
   year    = {2026}
 }</code></pre>
 </section>
 
-<footer>© 2026 The authors · Last updated November 2026</footer>
+<footer>© 2026 The authors · Last updated December 2026</footer>
 
 </main>
 </div>

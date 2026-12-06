@@ -188,7 +188,7 @@ function chartMeasure() {
   const views = {
     clean: { set: "robotwin", f: "clean", y: [70, 90], label: "Success in clean scenes (%)", r: MEASURE.r.clean },
     random: { set: "robotwin", f: "random", y: [0, 32], label: "Success in randomized scenes (%)", r: MEASURE.r.random },
-    plus: { set: "liberoPlus", f: "plus", y: [44, 70], label: "LIBERO-Plus success (%)", r: MEASURE.r.plus },
+    plus: { set: "liberoPlus", f: "plus", y: [60, 80], label: "LIBERO-Plus success (%)", r: MEASURE.r.plus },
   };
   function update(v) {
     const view = views[v], y = lin(view.y[0], view.y[1], H - B, T);
@@ -468,21 +468,27 @@ function chartData() {
   text(svg, 0, 94, "Hover a segment for its embodiment; RoboTwin 2.0, LIBERO, RoboCasa, and RoboDojo are not in the data.", { "font-size": 12, fill: FAINT });
 }
 
-// §6 benchmarks after pretraining
+// §6 benchmarks after pretraining: one view per panel of the report's figure
 function chartSota() {
   const host = document.getElementById("fig-sota");
   const tg = document.getElementById("sota-toggle");
+  const cap = document.getElementById("cap-sota");
   tg.innerHTML = BENCHMARKS.map((b, i) => `<button data-v="${b.key}"${i ? "" : ' class="on"'}>${b.name.replace("RoboTwin 2.0, ", "RoboTwin, ")}</button>`).join("");
   function update(key) {
     const bm = BENCHMARKS.find(b => b.key === key);
-    const rows = [
+    const all = [
       ...OURS.map(o => ({ name: o.name, v: bm.ours[o.key], ours: o })),
       ...Object.entries(bm.published).map(([name, v]) => ({ name, v })),
-    ].sort((a, b) => b.v - a.v);
-    const W = 880, rowH = 26, T = 6, B = 40, L = 215, R = 56;   // L fits "Ours (V-JEPA 2.1 + Wan VAE)"
+    ];
+    // highest first; at equal values, our models before a prior method and the coupled model before the single
+    // spaces, as in the report's figure. A model whose evaluation is still running has no value: it is listed
+    // last, without a bar or a number.
+    const rank = r => r.ours ? OURS.length - 1 - OURS.indexOf(r.ours) : OURS.length;
+    const rows = [...all.filter(r => r.v !== null).sort((a, b) => b.v - a.v || rank(a) - rank(b)), ...all.filter(r => r.v === null)];
+    const W = 880, rowH = 26, T = 6, B = 40, L = 236, R = 56;   // L fits "VR4WAM (V-JEPA 2.1 + Wan VAE)"
     const H = T + B + rows.length * rowH;
     const svg = svgRoot(host, W, H, bm.name);
-    const max = key === "robodojo" ? 20 : 100, x = lin(0, max, L, W - R);
+    const max = bm.max, x = lin(0, max, L, W - R), unit = bm.score ? "" : "%";
     const defs = el("defs", {}, svg);
     const pat = el("pattern", { id: "hatch", width: 6, height: 6, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" }, defs);
     el("rect", { width: 6, height: 6, fill: "#7b45c2" }, pat);
@@ -496,40 +502,61 @@ function chartSota() {
     rows.forEach((r, i) => {
       const cy = T + i * rowH + rowH / 2, g = el("g", {}, svg);
       text(g, L - 10, cy + 4, r.name, { "text-anchor": "end", "font-size": 13, fill: r.ours ? INK : MUTED, "font-weight": r.ours ? 600 : 400 });
+      if (r.v === null) {
+        text(g, L + 6, cy + 4, "evaluation running", { "font-size": 12, fill: FAINT, "font-style": "italic" });
+        el("rect", { x: 0, y: cy - rowH / 2, width: W, height: rowH, class: "hit" }, g);
+        hover(g, `<div class="t">${r.name}</div><div class="m">${bm.name}: the evaluation after 500,000 pretraining steps is still running</div>`);
+        return;
+      }
       const fill = r.ours ? (r.ours.hatch ? "url(#hatch)" : r.ours.color) : "var(--pub)";
       const bar = el("rect", { x: L, y: cy - 8, width: Math.max(x(r.v) - L, 1), height: 16, rx: 3, fill, class: "growbar" }, g);
       bar.style.animationDelay = (i * 25) + "ms";
       text(g, x(r.v) + 6, cy + 4, fmt(r.v), { "font-size": 12, fill: r.ours ? INK : MUTED, "font-weight": r.ours ? 700 : 400 });
       el("rect", { x: 0, y: cy - rowH / 2, width: W, height: rowH, class: "hit" }, g);
-      hover(g, `<div class="t">${r.name}</div><div class="m">${bm.name}: ${fmt(r.v)}${key === "robodojo" ? "" : "%"}${r.ours ? " · ours" : " · as published"}</div>`);
+      const how = r.ours ? "ours" : (r.name.endsWith("†") ? "prior method, released instructions" : "prior method");
+      hover(g, `<div class="t">${r.name}</div><div class="m">${bm.name}: ${fmt(r.v)}${unit} · ${how}</div>`);
     });
+    if (cap) cap.textContent = bm.note;
   }
   update(BENCHMARKS[0].key);
-  legend("leg-sota", [["sq", "var(--pub)", "published policies"], ["sq", "#f5a83d", "Ours (Wan VAE)"], ["sq", "#a48ce6", "Ours (V-JEPA 2.1)"], ["sq", "#7b45c2", "Ours (V-JEPA 2.1 + Wan VAE)"]]);
+  legend("leg-sota", [["sq", "var(--pub)", "prior methods"], ...OURS.map(o => ["sq", o.color.toLowerCase(), o.name])]);
   return { update };
 }
 
-// §6 real robot
+// §6 real robots: successes of 10 trials for the tube groups (left axis), a count of folds for towel folding
+// (its own axis on the right)
 function chartReal() {
-  const models = [["wan", "Ours (Wan VAE)", "#f5a83d"], ["vjepa", "Ours (V-JEPA 2.1)", "#a48ce6"], ["ff", "Ours (V-JEPA 2.1 + Wan VAE)", "#7b45c2"], ["pi05", "π0.5", "var(--pi)"]];
-  const W = 880, H = 270, L = 48, R = 10, T = 16, B = 46;
-  const svg = svgRoot(document.getElementById("fig-real"), W, H, "Real-robot success");
-  const y = lin(0, 100, H - B, T), gw = (W - L - R) / REAL.length, bw = 30;
+  const models = [...OURS.map(o => [o.key, o.name, o.color.toLowerCase()]), ["pi05", "π0.5", "var(--pi)"]];
+  const W = 880, H = 290, L = 48, R = 10, T = 16, B = 62, GAP = 76, bw = 30;
+  const svg = svgRoot(document.getElementById("fig-real"), W, H, "Real-robot results");
+  const rate = REAL.filter(c => c.trials), count = REAL.filter(c => !c.trials);
+  const gw = (W - L - R - (count.length ? GAP : 0)) / REAL.length;
+  const xR = L + gw * rate.length + GAP;                       // left edge of the count panel
   const gGrid = el("g", { class: "grid" }, svg), gAx = el("g", { class: "axis" }, svg);
-  [0, 25, 50, 75, 100].forEach(v => {
-    el("line", { x1: L, x2: W - R, y1: y(v), y2: y(v) }, gGrid);
-    text(gAx, L - 8, y(v) + 4, v, { "text-anchor": "end" });
-  });
-  text(gAx, 12, (T + H - B) / 2, "Success (%)", { "text-anchor": "middle", class: "lbl", transform: `rotate(-90 12 ${(T + H - B) / 2})` });
-  REAL.forEach((c, i) => {
-    const gx = L + gw * i + gw / 2;
-    text(svg, gx, H - B + 22, c.name, { "text-anchor": "middle", "font-size": 13, fill: INK, "font-weight": 500 });
-    models.forEach(([k, name, color], j) => {
-      const s = c.values[k], v = 100 * s / c.trials, x0 = gx + (j - 2) * (bw + 6) + 3, g = el("g", {}, svg);
-      el("rect", { x: x0, y: y(v), width: bw, height: y(0) - y(v), rx: 3, fill: color, class: "growbar v" }, g);
-      text(g, x0 + bw / 2, y(v) - 6, `${s}/${c.trials}`, { "text-anchor": "middle", "font-size": 11.5, fill: k === "ff" ? INK : MUTED, "font-weight": k === "ff" ? 700 : 400 });
-      hover(g, `<div class="t">${name}</div><div class="m">${c.name}: ${s} of ${c.trials} trials</div>`);
+  const axis = (x0, x1, y, ticks, label) => {
+    ticks.forEach(v => {
+      el("line", { x1: x0, x2: x1, y1: y(v), y2: y(v) }, gGrid);
+      text(gAx, x0 - 8, y(v) + 4, v, { "text-anchor": "end" });
     });
-  });
+    text(gAx, x0 - 36, (T + H - B) / 2, label, { "text-anchor": "middle", class: "lbl", transform: `rotate(-90 ${x0 - 36} ${(T + H - B) / 2})` });
+  };
+  const yRate = lin(0, 100, H - B, T);
+  axis(L, L + gw * rate.length, yRate, [0, 25, 50, 75, 100], "Success (%)");
+  const cmax = count.length ? count[0].max : 10, yCount = lin(0, cmax, H - B, T);
+  if (count.length) axis(xR, W - R, yCount, niceTicks(0, cmax, 2), "Completed folds");
+  const group = (c, gx, y, value, label, tip) => {
+    text(svg, gx, H - B + 22, c.name, { "text-anchor": "middle", "font-size": 13, fill: INK, "font-weight": 500 });
+    text(svg, gx, H - B + 39, c.platform, { "text-anchor": "middle", "font-size": 12, fill: MUTED });
+    models.forEach(([k, name, color], j) => {
+      const s = c.values[k], v = value(s), x0 = gx + (j - 2) * (bw + 6) + 3, g = el("g", {}, svg);
+      el("rect", { x: x0, y: y(v), width: bw, height: y(0) - y(v), rx: 3, fill: color, class: "growbar v" }, g);
+      text(g, x0 + bw / 2, y(v) - 6, label(s), { "text-anchor": "middle", "font-size": 11.5, fill: k === "ff" ? INK : MUTED, "font-weight": k === "ff" ? 700 : 400 });
+      hover(g, `<div class="t">${name}</div><div class="m">${tip(s)}</div>`);
+    });
+  };
+  rate.forEach((c, i) => group(c, L + gw * i + gw / 2, yRate, s => 100 * s / c.trials, s => `${s}/${c.trials}`,
+    s => `${c.name} (${c.platform}): ${s} of ${c.trials} trials`));
+  count.forEach((c, i) => group(c, xR + gw * i + gw / 2, yCount, s => s, s => String(s),
+    s => `${c.name} (${c.platform}): ${s} completed folds over three 400 s rollouts`));
   legend("leg-real", models.map(([k, n, c]) => ["sq", c, n]));
 }
