@@ -177,9 +177,9 @@ const BENCHMARKS = [
 // folding: completed folds over three 400 s rollouts on a dual-arm ARX X5 (a count, drawn on a 0-`max` axis).
 const REAL = [
   { key: "tube_id", name: "Tube insertion, in domain", platform: "Franka", trials: 10,
-    values: { wan: 6, vjepa: 6, ff: 8, pi05: 6 } },
+    values: { wan: 6, vjepa: 6, ff: 7, pi05: 6 } },
   { key: "tube_ood", name: "Tube insertion, new positions", platform: "Franka", trials: 10,
-    values: { wan: 3, vjepa: 4, ff: 7, pi05: 2 } },
+    values: { wan: 3, vjepa: 4, ff: 4, pi05: 2 } },
   { key: "towel", name: "Towel folding", platform: "ARX X5", max: 10,
     values: { wan: 5, vjepa: 7, ff: 8, pi05: 7 } },
 ];

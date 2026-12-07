@@ -95,8 +95,8 @@
       <a class="go" href="#align">§5 ↓</a></li>
     <li><span class="n">S4</span><b>Scale the recipe.</b> Pretrained on about 24,000 hours of robot data, a
       representation latent aligned to a second space by Feature Forcing outperforms models pretrained on either
-      space alone, achieves state-of-the-art results on RoboTwin, RoboCasa, and, among memory-free policies,
-      RoboDojo, and outperforms π<sub>0.5</sub> on real robots.
+      space alone and achieves state-of-the-art results on RoboTwin, RoboCasa, and, among memory-free policies,
+      RoboDojo.
       <a class="go" href="#scale">§6 ↓</a></li>
   </ol>
   <p class="thesis">A world–action model should act on a representation latent, and add a second space as a
@@ -370,11 +370,10 @@
       over three 400-second rollouts.</p>
   </div>
   <div class="col">
-    <p>The coupled model ranks first in all three tests. Its lead over π<sub>0.5</sub> is clearest in tube
-      insertion from new positions, with 7 of 10 successes against 2: it keeps almost all of its in-domain
-      success, falling only from 8 to 7, whereas Wan VAE falls from 6 to 3, V-JEPA&nbsp;2.1 from 6 to 4, and
-      π<sub>0.5</sub> from 6 to 2. In towel folding, it completes 8 folds over the three rollouts, against 7 for
-      π<sub>0.5</sub> and for V-JEPA&nbsp;2.1 and 5 for Wan VAE.</p>
+    <p>In tube insertion, the coupled model succeeds in 7 of 10 trials in domain and 4 of 10 from new positions,
+      against 6 and 4 for V-JEPA&nbsp;2.1, 6 and 3 for Wan VAE, and 6 and 2 for π<sub>0.5</sub>. In towel
+      folding, it completes 8 folds over the three rollouts, against 7 for π<sub>0.5</sub> and for
+      V-JEPA&nbsp;2.1 and 5 for Wan VAE.</p>
     <div class="takeaway"><b>Takeaway 4.</b> Scale the recipe: after pretraining on about 24,000 hours of robot
       data, representation latents retain their out-of-domain advantage, and the coupled model outperforms either
       space alone in simulation and on real robots.</div>
