@@ -523,10 +523,10 @@ function chartSota() {
   return { update };
 }
 
-// §6 real robots: successes of 10 trials for the tube groups (left axis), a count of folds for towel folding
+// §6 real robots: successes of `trials` for the tube groups (left axis), a count of folds for towel folding
 // (its own axis on the right)
 function chartReal() {
-  const models = [...OURS.map(o => [o.key, o.name, o.color.toLowerCase()]), ["pi05", "π0.5", "var(--pi)"]];
+  const models = OURS.map(o => [o.key, o.name, o.color.toLowerCase()]);
   const W = 880, H = 290, L = 48, R = 10, T = 16, B = 62, GAP = 76, bw = 30;
   const svg = svgRoot(document.getElementById("fig-real"), W, H, "Real-robot results");
   const rate = REAL.filter(c => c.trials), count = REAL.filter(c => !c.trials);
@@ -548,7 +548,7 @@ function chartReal() {
     text(svg, gx, H - B + 22, c.name, { "text-anchor": "middle", "font-size": 13, fill: INK, "font-weight": 500 });
     text(svg, gx, H - B + 39, c.platform, { "text-anchor": "middle", "font-size": 12, fill: MUTED });
     models.forEach(([k, name, color], j) => {
-      const s = c.values[k], v = value(s), x0 = gx + (j - 2) * (bw + 6) + 3, g = el("g", {}, svg);
+      const s = c.values[k], v = value(s), x0 = gx + (j - models.length / 2) * (bw + 6) + 3, g = el("g", {}, svg);
       el("rect", { x: x0, y: y(v), width: bw, height: y(0) - y(v), rx: 3, fill: color, class: "growbar v" }, g);
       text(g, x0 + bw / 2, y(v) - 6, label(s), { "text-anchor": "middle", "font-size": 11.5, fill: k === "ff" ? INK : MUTED, "font-weight": k === "ff" ? 700 : 400 });
       hover(g, `<div class="t">${name}</div><div class="m">${tip(s)}</div>`);

@@ -356,7 +356,8 @@
       we test from demonstrated (in domain) and new (out of domain) positions. On an ARX&nbsp;X5 setup, it folds
       towels that an operator keeps tossing onto the table crumpled, a long-horizon task with a deformable object.
       Each pretrained model is fine-tuned per task, on 46 demonstrations of tube insertion and 488 trajectories of
-      towel folding, alongside π<sub>0.5</sub> fine-tuned from its released weights on the same data.</p>
+      towel folding. We run 20 trials per tube condition and three 400-second rollouts of towel folding per model,
+      and count the completed folds.</p>
   </div>
   <div class="fig wide reveal photos">
     <img src="static/images/tube-photos.jpg" width="1600" height="352" loading="lazy" alt="Inserting a test tube into a rack on dual-arm Franka Research 3">
@@ -366,14 +367,13 @@
     <div class="head"><span class="title">Real-robot results</span></div>
     <div class="chart" id="fig-real"></div>
     <div class="legend" id="leg-real"></div>
-    <p class="cap col">Left (Franka): successful insertions out of 10 trials. Right (ARX&nbsp;X5): completed folds
+    <p class="cap col">Left (Franka): successful insertions out of 20 trials. Right (ARX&nbsp;X5): completed folds
       over three 400-second rollouts.</p>
   </div>
   <div class="col">
-    <p>In tube insertion, the coupled model succeeds in 7 of 10 trials in domain and 4 of 10 from new positions,
-      against 6 and 4 for V-JEPA&nbsp;2.1, 6 and 3 for Wan VAE, and 6 and 2 for π<sub>0.5</sub>. In towel
-      folding, it completes 8 folds over the three rollouts, against 7 for π<sub>0.5</sub> and for
-      V-JEPA&nbsp;2.1 and 5 for Wan VAE.</p>
+    <p>In every test the coupled model exceeds V-JEPA&nbsp;2.1, which in turn exceeds Wan VAE: the three models
+      succeed in 15, 10, and 9 of 20 tube insertions in domain and in 9, 6, and 4 from new positions, and
+      complete 8, 7, and 5 towel folds over the three rollouts.</p>
     <div class="takeaway"><b>Takeaway 4.</b> Scale the recipe: after pretraining on about 24,000 hours of robot
       data, representation latents retain their out-of-domain advantage, and the coupled model outperforms either
       space alone in simulation and on real robots.</div>

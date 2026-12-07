@@ -172,14 +172,14 @@ const BENCHMARKS = [
                  "X-WAM†": 74.8, "Spatial Forcing†": 71.1, "4D-WAM†": 71.0, "Fast-WAM": 71.0, "π0": 70.5,
                  "OpenWAM-α†": 68.8 } },
 ];
-// Real robots (the report's real-robot figure, scripts/report/render_pretraining-real-wide.py); pi0.5 fine-tuned
-// with openpi on the same data. Tube insertion: successes of `trials` on a dual-arm Franka Research 3. Towel
+// Real robots (the report's real-robot figure, scripts/report/render_pretraining-real-wide.py).
+// Tube insertion: successes of `trials` on a dual-arm Franka Research 3. Towel
 // folding: completed folds over three 400 s rollouts on a dual-arm ARX X5 (a count, drawn on a 0-`max` axis).
 const REAL = [
-  { key: "tube_id", name: "Tube insertion, in domain", platform: "Franka", trials: 10,
-    values: { wan: 6, vjepa: 6, ff: 7, pi05: 6 } },
-  { key: "tube_ood", name: "Tube insertion, new positions", platform: "Franka", trials: 10,
-    values: { wan: 3, vjepa: 4, ff: 4, pi05: 2 } },
+  { key: "tube_id", name: "Tube insertion, in domain", platform: "Franka", trials: 20,
+    values: { wan: 9, vjepa: 10, ff: 15 } },
+  { key: "tube_ood", name: "Tube insertion, new positions", platform: "Franka", trials: 20,
+    values: { wan: 4, vjepa: 6, ff: 9 } },
   { key: "towel", name: "Towel folding", platform: "ARX X5", max: 10,
-    values: { wan: 5, vjepa: 7, ff: 8, pi05: 7 } },
+    values: { wan: 5, vjepa: 7, ff: 8 } },
 ];
