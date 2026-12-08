@@ -2,15 +2,15 @@
 
 VR4WAM is released under the MIT License ([LICENSE](LICENSE)). It contains code adapted from the projects below,
 each under its own license; the license texts are in [`licenses/`](licenses/). Every adapted file starts with a
-comment naming its source. The other source files start with the copyright line of VR4WAM, and those derived from
-Fast-WAM also with Fast-WAM's.
+comment naming its source. The other source files start with the copyright line of VR4WAM, and those modified from
+Fast-WAM retain Fast-WAM's copyright line as well.
 
 Pretrained weights (Wan2.2, umT5, FLUX.2 AE, DINOv3, SigLIP 2, V-JEPA 2.1, VGGT-Ω) and datasets are not part of this
 repository; they are downloaded from their sources and keep their own terms (see the README).
 
 | Project | License | Copyright | Adapted in |
 |---|---|---|---|
-| [Fast-WAM](https://github.com/yuantianyuan01/FastWAM) | MIT | 2026 The FastWAM Authors | the code base this repository started from (notice kept in [LICENSE](LICENSE) and at the top of the files derived from it) |
+| [Fast-WAM](https://github.com/yuantianyuan01/FastWAM) | MIT | 2026 The FastWAM Authors | the code base this repository started from (license in [`licenses/FastWAM-LICENSE.txt`](licenses/FastWAM-LICENSE.txt), notice kept at the top of the files modified from it) |
 | [DiffSynth-Studio](https://github.com/modelscope/DiffSynth-Studio) | Apache-2.0 | 2023 Zhongjie Duan | `src/vr4wam/models/wan22/wan_video_{dit,vae,text_encoder}.py`, `src/vr4wam/models/wan22/helpers/` |
 | [Wan2.2](https://github.com/Wan-Video/Wan2.2) | Apache-2.0 | 2024-2025 The Alibaba Wan Team Authors | the Wan2.2 model code reused through DiffSynth-Studio (same files) |
 | [Hugging Face transformers](https://github.com/huggingface/transformers) | Apache-2.0 | The Hugging Face team | T5 layers in `src/vr4wam/models/wan22/wan_video_text_encoder.py` |
@@ -27,7 +27,7 @@ repository; they are downloaded from their sources and keep their own terms (see
 | [XPolicyLab](https://github.com/XPolicyLab/XPolicyLab) | Apache-2.0 | XPolicyLab authors | `benchmarks/robodojo/xpolicylab_vr4wam/` |
 | [RoboTwin](https://github.com/RoboTwin-Platform/RoboTwin) | MIT | 2025 Tianxing Chen | `benchmarks/robotwin/vr4wam_policy/` (policy template) |
 
-License texts in [`licenses/`](licenses/): `Apache-2.0.txt` (for every Apache-2.0 project above),
+License texts in [`licenses/`](licenses/): `FastWAM-LICENSE.txt`, `Apache-2.0.txt` (for every Apache-2.0 project above),
 `LeRobot-LICENSE.txt` (including the notices LeRobot carries for its own dependencies), `GalaxeaVLA-NOTICE.txt`,
 `PyTorch3D-LICENSE.txt`, `DiffusionPolicy-LICENSE.txt`, `prismatic-vlms-LICENSE.txt`, `OpenVLA-LICENSE.txt`,
 `robosuite-LICENSE.txt`, `VJEPA2-LICENSE.txt`, `RoboTwin-LICENSE.txt`.
