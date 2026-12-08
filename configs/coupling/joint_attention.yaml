@@ -1,0 +1,23 @@
+# @package _global_
+# Joint Attention: both spaces are inputs and targets, as two token streams that attend to each other in the
+# last 24 layers (and separately before).
+# Two spaces: `space` (primary) and `space2`, e.g. space=vjepa21 space2=wan_vae coupling=joint_attention.
+defaults:
+  - /model@model: wam
+
+model:
+  variant: composition
+  variant_config:
+    method: multi_stream
+    spaces: ['${space.use.entry}', '${space2.use.entry}']
+    primary_weight: 1.0
+    auxiliary_weight: 1.0
+    repa_tap_layer: 29
+    repa_projector_hidden: 2048
+    action_condition_sigma: 1.0
+    action_condition_denoise_steps: 0
+    action_condition_schedule_steps: 50
+    joint_attention_last_k: 24
+
+coupling:
+  name: joint_attention

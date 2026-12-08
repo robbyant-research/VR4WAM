@@ -1,0 +1,22 @@
+# @package _global_
+# REPA: the world Transformer inputs and denoises only `space` (primary); a projector on its layer-29 tokens
+# is trained to match `space2` (weight 8). space2 is a training target only and is not needed at inference.
+# Two spaces: `space` (primary) and `space2`, e.g. space=vjepa21 space2=wan_vae coupling=repa.
+defaults:
+  - /model@model: wam
+
+model:
+  variant: composition
+  variant_config:
+    method: repa
+    spaces: ['${space.use.entry}', '${space2.use.entry}']
+    primary_weight: 1.0
+    auxiliary_weight: 8.0
+    repa_tap_layer: 29
+    repa_projector_hidden: 2048
+    action_condition_sigma: 1.0
+    action_condition_denoise_steps: 0
+    action_condition_schedule_steps: 50
+
+coupling:
+  name: repa

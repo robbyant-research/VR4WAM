@@ -1,0 +1,200 @@
+# @package _global_
+# AgiBot World-Beta, 100-task subset (public, CC BY-NC-SA 4.0; https://huggingface.co/datasets/agibot-world/AgiBotWorld-Beta).
+# Offline protocol: 50,000 training / 2,000 validation episodes of the 100 tasks; every 5k steps the policy is
+# validated on held-out windows of seen tasks (ID) and on 20 unseen tasks (OOD): action loss and Accuracy@0.1.
+# Splits are built by scripts/data/build_agibot_split.py and build_agibot_unseen_split.py. 40k steps, 32 GPUs.
+
+benchmark:
+  name: agibot
+  cameras: {num: 3, layout: robotwin}
+  interface_dir: data/agibot
+  native_tokenizer_teacher: native_tokenizer_robotwin
+  factory: {scratch: vr4wam.research.video_initialization.create_vr4wam_random_backbones, wan22: vr4wam.runtime.create_vr4wam,
+    finetune: null}
+agibot: {data_root: data/AgiBotWorld-Beta-lerobot/agibotworld, manifest_path: data/agibot/splits/agibot-50000-2000-split.json,
+  stats_path: data/agibot/dataset_stats.json, text_cache_dir: data/text_embeds_cache/agibot}
+agibot_unseen_validation: {action_loss_mc_samples: 4, manifest_path: data/agibot/splits/agibot-unseen-tasks-split.json,
+  text_cache_dir: data/text_embeds_cache/agibot}
+agibot_validation: {action_loss_mc_samples: 4, expected_train_per_task: 500, expected_val_per_task: 20, seed: 1729, windows_per_episode: 4}
+batch_size: 4
+checkpoint: {skip_periodic_terminal: true}
+eval_every: 5000
+lr_scheduler_total_steps: 100000
+lr_scheduler_type: constant
+max_steps: 40000
+num_workers: 8
+save_every: 5000
+text_prompt_manifest: data/agibot/splits/agibot-50000-2000-split.json
+trainer_class: vr4wam.research.agibot_validation.AgiBotValidationTrainer
+weight_decay: 0.01
+data:
+  train:
+    _target_: vr4wam.datasets.lerobot.robot_video_dataset.RobotVideoDataset
+    action_video_freq_ratio: 4
+    base_dataset:
+      _target_: vr4wam.datasets.lerobot.agibot_dataset.AgiBotWindowDataset
+      data_root: data/AgiBotWorld-Beta-lerobot/agibotworld
+      manifest_path: data/agibot/splits/agibot-50000-2000-split.json
+      shape_meta:
+        action:
+        - {key: default, raw_shape: 26, shape: 26}
+        images:
+        - key: head
+          raw_shape: [3, 480, 640]
+          shape: [3, 240, 320]
+        - key: hand_left
+          raw_shape: [3, 480, 640]
+          shape: [3, 240, 320]
+        - key: hand_right
+          raw_shape: [3, 480, 640]
+          shape: [3, 240, 320]
+        state:
+        - {key: default, raw_shape: 20, shape: 20}
+      split: train
+      video_backend: pyav
+    camera_key: null
+    concat_multi_camera: robotwin
+    context_len: 128
+    dataset_dirs: []
+    global_sample_stride: 1
+    is_training_set: true
+    num_frames: 33
+    pretrained_norm_stats: data/agibot/dataset_stats.json
+    processor:
+      _target_: vr4wam.datasets.lerobot.processors.vr4wam_processor.VR4WAMProcessor
+      action_output_dim: 26
+      action_state_merger: {_target_: vr4wam.datasets.lerobot.transforms.action_state_merger.ConcatLeftAlign}
+      action_state_transforms: null
+      norm_default_mode: min/max
+      norm_exception_mode: null
+      num_obs_steps: 33
+      num_output_cameras: 3
+      proprio_output_dim: 20
+      shape_meta:
+        action:
+        - {key: default, raw_shape: 26, shape: 26}
+        images:
+        - key: head
+          raw_shape: [3, 480, 640]
+          shape: [3, 240, 320]
+        - key: hand_left
+          raw_shape: [3, 480, 640]
+          shape: [3, 240, 320]
+        - key: hand_right
+          raw_shape: [3, 480, 640]
+          shape: [3, 240, 320]
+        state:
+        - {key: default, raw_shape: 20, shape: 20}
+      train_transforms:
+      - {_target_: vr4wam.datasets.lerobot.transforms.image.ToTensor}
+      - _target_: torchvision.transforms.Resize
+        size: [240, 320]
+      use_stepwise_action_norm: false
+      val_transforms:
+      - {_target_: vr4wam.datasets.lerobot.transforms.image.ToTensor}
+      - _target_: torchvision.transforms.Resize
+        size: [240, 320]
+    shape_meta:
+      action:
+      - {key: default, raw_shape: 26, shape: 26}
+      images:
+      - key: head
+        raw_shape: [3, 480, 640]
+        shape: [3, 240, 320]
+      - key: hand_left
+        raw_shape: [3, 480, 640]
+        shape: [3, 240, 320]
+      - key: hand_right
+        raw_shape: [3, 480, 640]
+        shape: [3, 240, 320]
+      state:
+      - {key: default, raw_shape: 20, shape: 20}
+    skip_padding_as_possible: false
+    text_embedding_cache_dir: data/text_embeds_cache/agibot
+    val_set_proportion: 0.0
+    video_size: [384, 320]
+  val:
+    _target_: vr4wam.datasets.lerobot.robot_video_dataset.RobotVideoDataset
+    action_video_freq_ratio: 4
+    base_dataset:
+      _target_: vr4wam.datasets.lerobot.agibot_dataset.AgiBotWindowDataset
+      data_root: data/AgiBotWorld-Beta-lerobot/agibotworld
+      manifest_path: data/agibot/splits/agibot-50000-2000-split.json
+      shape_meta:
+        action:
+        - {key: default, raw_shape: 26, shape: 26}
+        images:
+        - key: head
+          raw_shape: [3, 480, 640]
+          shape: [3, 240, 320]
+        - key: hand_left
+          raw_shape: [3, 480, 640]
+          shape: [3, 240, 320]
+        - key: hand_right
+          raw_shape: [3, 480, 640]
+          shape: [3, 240, 320]
+        state:
+        - {key: default, raw_shape: 20, shape: 20}
+      split: validation
+      video_backend: pyav
+    camera_key: null
+    concat_multi_camera: robotwin
+    context_len: 128
+    dataset_dirs: []
+    global_sample_stride: 1
+    is_training_set: false
+    num_frames: 33
+    pretrained_norm_stats: data/agibot/dataset_stats.json
+    processor:
+      _target_: vr4wam.datasets.lerobot.processors.vr4wam_processor.VR4WAMProcessor
+      action_output_dim: 26
+      action_state_merger: {_target_: vr4wam.datasets.lerobot.transforms.action_state_merger.ConcatLeftAlign}
+      action_state_transforms: null
+      norm_default_mode: min/max
+      norm_exception_mode: null
+      num_obs_steps: 33
+      num_output_cameras: 3
+      proprio_output_dim: 20
+      shape_meta:
+        action:
+        - {key: default, raw_shape: 26, shape: 26}
+        images:
+        - key: head
+          raw_shape: [3, 480, 640]
+          shape: [3, 240, 320]
+        - key: hand_left
+          raw_shape: [3, 480, 640]
+          shape: [3, 240, 320]
+        - key: hand_right
+          raw_shape: [3, 480, 640]
+          shape: [3, 240, 320]
+        state:
+        - {key: default, raw_shape: 20, shape: 20}
+      train_transforms:
+      - {_target_: vr4wam.datasets.lerobot.transforms.image.ToTensor}
+      - _target_: torchvision.transforms.Resize
+        size: [240, 320]
+      use_stepwise_action_norm: false
+      val_transforms:
+      - {_target_: vr4wam.datasets.lerobot.transforms.image.ToTensor}
+      - _target_: torchvision.transforms.Resize
+        size: [240, 320]
+    shape_meta:
+      action:
+      - {key: default, raw_shape: 26, shape: 26}
+      images:
+      - key: head
+        raw_shape: [3, 480, 640]
+        shape: [3, 240, 320]
+      - key: hand_left
+        raw_shape: [3, 480, 640]
+        shape: [3, 240, 320]
+      - key: hand_right
+        raw_shape: [3, 480, 640]
+        shape: [3, 240, 320]
+      state:
+      - {key: default, raw_shape: 20, shape: 20}
+    skip_padding_as_possible: false
+    text_embedding_cache_dir: data/text_embeds_cache/agibot
+    val_set_proportion: 0.0
+    video_size: [384, 320]

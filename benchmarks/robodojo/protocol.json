@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "name": "87c83151",
+  "environment": {
+    "python": "3.11",
+    "isaac_sim": "5.1.0",
+    "isaac_lab": "2.3.2",
+    "torch": "2.7.0+cu128",
+    "requires_rt_cores": true
+  },
+  "sources": {
+    "robodojo": {
+      "url": "https://github.com/RoboDojo-Benchmark/RoboDojo.git",
+      "commit": "87c83151bcd040c9d22dfeb81873321b60e4f477",
+      "note": "RoboDojo Verified"
+    },
+    "xpolicylab": {
+      "url": "https://github.com/XPolicyLab/XPolicyLab.git",
+      "commit": "e17e8b0934d193374a1aa16d90c9f0c64ca46d2e",
+      "note": "the submodule commit recorded in RoboDojo 87c83151 (not XPolicyLab main)"
+    },
+    "isaaclab": {
+      "url": "https://github.com/yuechen0614/IsaacLab.git",
+      "commit": "afca7b09d60d8beb9c1cb28b43066499940b969b"
+    },
+    "curobo": {
+      "url": "https://github.com/yuechen0614/curobo.git",
+      "commit": "d17b54ce32cba095c0b000c4c58777075d11de0e"
+    },
+    "assets": {
+      "repo_id": "RoboDojo-Benchmark/RoboDojo",
+      "subdirectory": "Assets",
+      "revision": "7289160159f99f9a65d3dc56921b053e14676326",
+      "file_count": 15018,
+      "total_bytes": 41312024836
+    }
+  },
+  "evaluation": {
+    "dataset": "RoboDojo",
+    "env_cfg": "arx_x5",
+    "action_type": "ee",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "logical_task_count": 42,
+    "runnable_task_count": 54,
+    "required_cells": 126,
+    "standalone_episodes": 50,
+    "paired_half_episodes": 25,
+    "dimensions": {
+      "generalization": [
+        "stack_bowls",
+        "push_T",
+        "pack_objects_into_box",
+        "fold_clothes",
+        "hang_mugs",
+        "sweep_blocks",
+        "pour_liquid_into_cup",
+        "make_toast",
+        "arrange_largest_number",
+        "sort_nesting_dolls_by_size",
+        "store_laptop_and_headphones",
+        "stack_blocks"
+      ],
+      "precision": [
+        "fasten_screws",
+        "plug_in_charger",
+        "insert_tubes",
+        "pour_balls_into_vase",
+        "play_Xylophone",
+        "deposit_coin",
+        "insert_key",
+        "build_tower"
+      ],
+      "long-horizon": [
+        "put_bottles_into_dustbin",
+        "fill_pen_holder",
+        "classify_objects",
+        "play_tic_tac_toe",
+        "fill_egg_holder",
+        "organize_table",
+        "make_kong",
+        "play_stacking_toy"
+      ],
+      "memory": [
+        "cover_blocks",
+        "match_and_pick_from_conveyor",
+        "swap_blocks",
+        "swap_T",
+        "press_by_number",
+        "imitate_sorting_sequence"
+      ],
+      "open": [
+        "align_blocks",
+        "general_pickup",
+        "stack_blocks_by_language",
+        "solve_equation",
+        "classify_objects_by_language",
+        "pick_from_conveyor_by_image",
+        "store_tools_in_toolbox",
+        "pour_by_language"
+      ]
+    }
+  },
+  "policy": {
+    "note": "no defaults: the caller passes sim_cfg_name and sim_overrides, the evaluated model's Hydra overrides (--deploy-set)",
+    "required_files": {
+      "ee": [
+        "deploy.py"
+      ]
+    },
+    "required_files_note": "files of the policy slot that an evaluation with this action type installs (--policy-file): XPolicyLab e17e8b09 checks action chunks as joint actions unless deploy.py passes the action type"
+  },
+  "metrics": {
+    "summarizer": "RoboDojo scripts/internal/summarize_result.py at 87c83151",
+    "per_cell": "success_rate = successes / episodes * 100; score = sum(scores) / episodes * 100; standalone tasks use their first 50 episodes, generalization tasks merge the first 25 of X and of X_random",
+    "overall": "macro: task value = mean of its 3 seed values; dimension = mean over its tasks; overall = mean over the 5 dimensions (same for success rate and score); per-seed overalls give the reported std"
+  },
+  "runtime_weights_s": {
+    "align_blocks": 2013,
+    "arrange_largest_number": 2346,
+    "arrange_largest_number_random": 3101,
+    "build_tower": 4750,
+    "classify_objects": 4881,
+    "classify_objects_by_language": 4955,
+    "cover_blocks": 3837,
+    "deposit_coin": 1373,
+    "fasten_screws": 7876,
+    "fill_egg_holder": 3063,
+    "fill_pen_holder": 4698,
+    "fold_clothes": 1435,
+    "fold_clothes_random": 1858,
+    "general_pickup": 1201,
+    "hang_mugs": 1734,
+    "hang_mugs_random": 2047,
+    "imitate_sorting_sequence": 10596,
+    "insert_key": 1396,
+    "insert_tubes": 2296,
+    "make_kong": 3818,
+    "make_toast": 3781,
+    "make_toast_random": 3775,
+    "match_and_pick_from_conveyor": 2915,
+    "organize_table": 4104,
+    "pack_objects_into_box": 2725,
+    "pack_objects_into_box_random": 2917,
+    "pick_from_conveyor_by_image": 3150,
+    "play_Xylophone": 2174,
+    "play_stacking_toy": 5416,
+    "play_tic_tac_toe": 9323,
+    "plug_in_charger": 1777,
+    "pour_balls_into_vase": 2509,
+    "pour_by_language": 9448,
+    "pour_liquid_into_cup": 2543,
+    "pour_liquid_into_cup_random": 1798,
+    "press_by_number": 2955,
+    "push_T": 1311,
+    "push_T_random": 1593,
+    "put_bottles_into_dustbin": 2887,
+    "solve_equation": 1867,
+    "sort_nesting_dolls_by_size": 2377,
+    "sort_nesting_dolls_by_size_random": 3021,
+    "stack_blocks": 1252,
+    "stack_blocks_by_language": 1733,
+    "stack_blocks_random": 1768,
+    "stack_bowls": 1806,
+    "stack_bowls_random": 2146,
+    "store_laptop_and_headphones": 1715,
+    "store_laptop_and_headphones_random": 1981,
+    "store_tools_in_toolbox": 3783,
+    "swap_T": 1746,
+    "swap_blocks": 2941,
+    "sweep_blocks": 2170,
+    "sweep_blocks_random": 2392
+  },
+  "runtime_weights_source": "RUNTIME_WEIGHTS (arx_x5) in RoboDojo 87c83151 scripts/internal/smoke_all_tasks.sh: the official per-task load-balancing weights, the same as at f57e163; 169,073 s per seed in total",
+  "behavior_changes_vs_f57e163": [
+    "RoboDojo Verified: code audit fixes, and updated evaluation layouts and assets (Assets at 72891601: 8,816 files changed, 348 description.json files removed, Assets/ASSET_VERSION.json added)",
+    "XPolicyLab checks every action chunk before it is executed (utils/action_chunks.py)",
+    "the episode loop of the FastWAM policy slot stops inside a chunk when the episode ends"
+  ]
+}

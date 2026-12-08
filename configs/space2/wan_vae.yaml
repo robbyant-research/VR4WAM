@@ -1,0 +1,3 @@
+# Second space of a coupling; the same definition as configs/space/wan_vae.yaml.
+defaults:
+  - /space/wan_vae@_here_

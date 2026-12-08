@@ -1,0 +1,39 @@
+# @package _global_
+# Pretraining on large-scale bimanual robot data (about 24,000 hours, 10 embodiments; our data is not released):
+# the dataset reads a window index built by scripts/data/build_pretrain_index.py over LeRobot datasets. 500k steps
+# at a constant learning rate, annealed over the last 50k. The released models were trained at global batch 512
+# up to step 270k and at global batch 1024 from there on (twice the per-GPU batch_size on the same GPUs).
+
+benchmark:
+  name: pretrain
+  cameras: {num: 3, layout: robotwin}
+  interface_dir: data/pretrain
+  native_tokenizer_teacher: native_tokenizer_robotwin
+  factory: {scratch: vr4wam.research.pretrain.create_pretrain_random_backbones, wan22: null, finetune: null}
+batch_size: 4
+checkpoint: {skip_periodic_terminal: true}
+eval_every: 0
+lr_anneal: {end_step: 500000, min_ratio: 0.01, start_step: 450000}
+lr_scheduler_total_steps: 100000
+lr_scheduler_type: constant
+max_steps: 500000
+num_workers: 8
+pretrain: {index_dir: data/pretrain/index, stats_path: data/pretrain/dataset_stats.json, text_cache_dir: data/text_embeds_cache/pretrain}
+save_every: 10000
+train_sampler: stream_permutation
+weight_decay: 0.01
+data:
+  train:
+    _target_: vr4wam.datasets.pretrain.dataset.PretrainDataset
+    action_video_freq_ratio: 4
+    concat_multi_camera: robotwin
+    index_dir: data/pretrain/index
+    max_retries: 8
+    num_frames: 33
+    processor: {action_output_dim: 26, proprio_output_dim: 20}
+    split: train
+    stats_path: data/pretrain/dataset_stats.json
+    text_cache_dir: data/text_embeds_cache/pretrain
+    video_backend: pyav
+    video_size: [384, 320]
+  val: null

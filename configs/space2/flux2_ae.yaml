@@ -1,0 +1,3 @@
+# Second space of a coupling; the same definition as configs/space/flux2_ae.yaml.
+defaults:
+  - /space/flux2_ae@_here_

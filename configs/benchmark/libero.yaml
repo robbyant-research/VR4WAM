@@ -1,0 +1,83 @@
+# @package _global_
+# LIBERO (Spatial / Object / Goal / Long, released demonstrations), two 224 px cameras, 7-D actions; evaluated on
+# LIBERO and LIBERO-Plus (benchmarks/libero). 20 epochs = 43,400 steps on 8 GPUs, global batch 128.
+
+benchmark:
+  name: libero
+  cameras: {num: 2, layout: horizontal}
+  interface_dir: data/libero
+  native_tokenizer_teacher: native_tokenizer
+  factory: {scratch: vr4wam.research.video_initialization.create_vr4wam_random_backbones, wan22: vr4wam.runtime.create_vr4wam,
+    finetune: null}
+batch_size: 4
+checkpoint:
+  state: {save_every: 5000, shared_dir: null}
+eval_every: 200
+gradient_accumulation_steps: 4
+max_steps: 43400
+num_epochs: 20
+num_workers: 8
+save_every: 2000
+weight_decay: 0.01
+data:
+  train:
+    _target_: vr4wam.datasets.lerobot.robot_video_dataset.RobotVideoDataset
+    action_video_freq_ratio: 4
+    camera_key: null
+    concat_multi_camera: horizontal
+    context_len: 128
+    dataset_dirs: [./data/libero_mujoco3.3.2/libero_spatial_no_noops_lerobot, ./data/libero_mujoco3.3.2/libero_object_no_noops_lerobot,
+      ./data/libero_mujoco3.3.2/libero_goal_no_noops_lerobot, ./data/libero_mujoco3.3.2/libero_10_no_noops_lerobot]
+    global_sample_stride: 1
+    is_training_set: true
+    num_frames: 33
+    processor:
+      _target_: vr4wam.datasets.lerobot.processors.vr4wam_processor.VR4WAMProcessor
+      action_output_dim: 7
+      action_state_merger: {_target_: vr4wam.datasets.lerobot.transforms.action_state_merger.ConcatLeftAlign}
+      action_state_transforms: null
+      delta_action_dim_mask:
+        default: [true, true, true, true, true, true, false]
+      norm_default_mode: min/max
+      norm_exception_mode: null
+      num_obs_steps: 33
+      num_output_cameras: 2
+      proprio_output_dim: 8
+      shape_meta:
+        action:
+        - {key: default, raw_shape: 7, shape: 7}
+        images:
+        - key: image
+          raw_shape: [3, 512, 512]
+          shape: [3, 224, 224]
+        - key: wrist_image
+          raw_shape: [3, 512, 512]
+          shape: [3, 224, 224]
+        state:
+        - {key: default, raw_shape: 8, shape: 8}
+      train_transforms:
+      - {_target_: vr4wam.datasets.lerobot.transforms.image.ToTensor}
+      - _target_: torchvision.transforms.Resize
+        size: [224, 224]
+      use_stepwise_action_norm: false
+      val_transforms:
+      - {_target_: vr4wam.datasets.lerobot.transforms.image.ToTensor}
+      - _target_: torchvision.transforms.Resize
+        size: [224, 224]
+    shape_meta:
+      action:
+      - {key: default, raw_shape: 7, shape: 7}
+      images:
+      - key: image
+        raw_shape: [3, 512, 512]
+        shape: [3, 224, 224]
+      - key: wrist_image
+        raw_shape: [3, 512, 512]
+        shape: [3, 224, 224]
+      state:
+      - {key: default, raw_shape: 8, shape: 8}
+    skip_padding_as_possible: false
+    text_embedding_cache_dir: ./data/text_embeds_cache/libero
+    val_set_proportion: 0.0
+    video_size: [224, 448]
+    pretrained_norm_stats: data/libero/dataset_stats.json

@@ -1,0 +1,3 @@
+# Second space of a coupling; the same definition as configs/space/vggt_omega.yaml.
+defaults:
+  - /space/vggt_omega@_here_

@@ -1,0 +1,25 @@
+# @package _global_
+# Feature Forcing: as REPA, the layer-29 projector predicts `space2` from the tokens of `space` (primary,
+# weight 8), and its own stop-gradient prediction is fed back through a bias-free slot in every pass.
+# The slot is LayerNorm-normalized; set model.variant_config.dino_forcing_slot_norm=none for the variant
+# without it.
+# Two spaces: `space` (primary) and `space2`, e.g. space=vjepa21 space2=wan_vae coupling=feature_forcing.
+defaults:
+  - /model@model: wam
+
+model:
+  variant: composition
+  variant_config:
+    method: dino_forcing
+    spaces: ['${space.use.entry}', '${space2.use.entry}']
+    primary_weight: 1.0
+    auxiliary_weight: 8.0
+    repa_tap_layer: 29
+    repa_projector_hidden: 2048
+    action_condition_sigma: 1.0
+    action_condition_denoise_steps: 0
+    action_condition_schedule_steps: 50
+    dino_forcing_slot_norm: layernorm
+
+coupling:
+  name: feature_forcing

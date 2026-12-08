@@ -1,0 +1,89 @@
+# @package _global_
+
+defaults:
+  - train
+  - _self_
+
+ckpt: null
+gpu_id: 0
+
+model:
+  load_text_encoder: true
+  skip_dit_load_from_pretrain: true
+  action_dit_pretrained_path: null
+
+EVALUATION:
+  task_suite_name: libero_spatial
+  task_id: 0
+  num_trials: 50
+  output_dir: ./evaluate_results/libero/${space.name}-${coupling.name}/${now:%Y%m%d_%H%M%S}
+
+  # Runtime behavior
+  # env_num: 1 -> serial path (eval_libero_single.py). env_num: N>1 -> vectorized
+  # env-parallel path (eval_libero_vectorized.py): N LIBERO envs per task stepped in
+  # lockstep, inference looped per active env (the baseline infer_action is
+  # batch-1-only, so true GPU batching needs a wan22/ edit; see eval_libero_vectorized.py).
+  env_num: 1
+  # Forward-looking guard. Stays false: flipping it true switches the vectorized module to a
+  # single stacked infer_action call, which requires a batched entrypoint in the baseline
+  # model (src/vr4wam/models/wan22/) that does not exist yet. Leave false.
+  vectorized_batch_infer: false
+  num_steps_wait: 30
+  replan_steps: 10
+  binarize_gripper: true
+  use_action_ensembler: false
+  visualize_future_video: false
+  # Skip robosuite's per-step camera renders between replans — the policy only consumes obs at
+  # replan boundaries, so policy inputs are bit-identical; ~90% fewer GL renders (speed + far
+  # less exposure to the driver-570 EGL fragility). Auto-disabled when visualize_future_video.
+  skip_render_within_replan: true
+  # Bounded encoding overlaps rollout without changing policy inputs or actions.
+  async_video: true
+
+  # Action inference
+  action_horizon: null
+  num_inference_steps: ${eval_num_inference_steps}
+  sigma_shift: null
+  text_cfg_scale: 1.0
+  negative_prompt: ""
+  rand_device: cpu
+  tiled: false
+  # M0 mechanism probe for predictive-prefill only. `full` is the deployed path;
+  # no_future/no_current/no_video edit action readout edges without changing video prefill.
+  predictive_readout_mode: full
+  # Eval-only Fusion path intervention. `off` still builds the teacher payload,
+  # then blocks it before the predictive world-state prefill.
+  fusion_condition_mode: full
+
+  # Optional external inputs
+  dataset_stats_path: null
+  device: cuda
+
+MULTIRUN:
+  create_only: false
+  task_file: null
+  task_suite_names:
+    - libero_10
+    - libero_goal
+    - libero_spatial
+    - libero_object
+  num_gpus: 8
+  max_tasks_per_gpu: 2
+  # --- infra / parallelization engine (does NOT change the eval setting; per-task results are
+  #     bit-identical across engines) ---
+  # persistent: long-lived workers (workers_per_gpu per compute GPU) load the model once and run an
+  #             interleaved shard of the task list.
+  engine: persistent
+  workers_per_gpu: 2
+  cpu_policy: balanced
+  render_mode: split
+  # set per-worker by the persistent manager — do not set by hand.
+  worker_index: 0
+  num_workers: 1
+
+hydra:
+  job:
+    chdir: false
+  run:
+    dir: .
+  output_subdir: null

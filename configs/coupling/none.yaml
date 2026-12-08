@@ -1,0 +1,48 @@
+# @package _global_
+# One visual space (no coupling). The world Transformer predicts the future state of `space`:
+#   - wan_vae: the native Wan2.2 VAE latents (the original world-action model);
+#   - any encoder space: the frozen encoder's features through its interface (space.interface: pca / raw / svae),
+#     read by a shared adapter in place of the VAE latents.
+defaults:
+  - /model@model: wam
+
+model:
+  variant: ${coupling.single.${space.use.kind}.variant}
+  variant_config: ${coupling.single.${space.use.kind}.variant_config}
+  loss:
+    lambda_video: ${coupling.single.${space.use.kind}.lambda_video}
+
+coupling:
+  name: none
+  single:
+    native:  # the world Transformer denoises the space's own latents (Wan2.2 VAE)
+      variant: predictive_prefill
+      lambda_video: 1.0
+      variant_config:
+        action_condition_sigma: 1.0
+        action_condition_denoise_steps: 0
+        action_condition_schedule_steps: 50
+    encoder:  # the world Transformer denoises the encoder's state (no VAE latent is encoded or predicted)
+      # (oc.select: the unused template still resolves when the full config is saved)
+      variant: future_state
+      lambda_video: 0.0
+      variant_config:
+        state_protocol: wam1
+        state_topology: shared
+        state_space: dino  # name kept from the code: "an encoder state instead of VAE latents"
+        loss_lambda_vfm: 1.0
+        enable_dino_state_loss: true
+        action_condition_dino_mode: full
+        dino_future_target_mode: correct
+        action_condition_sigma: 1.0
+        action_condition_denoise_steps: 0
+        action_condition_schedule_steps: 50
+        state_projection_config: ${oc.select:space.use.projection,null}
+        shared_adapter_config:
+          state_dim: ${oc.select:space.use.projection.output_dim,null}
+          hidden_dim: ${model.video_dit_config.hidden_dim}
+          eps: 1.0e-06
+          zero_init_input: false
+        state_teacher_config: ${oc.select:space.use.teacher,null}
+        state_profile_name: ${oc.select:space.use.profile,null}
+        raw_state_normalization_config: ${oc.select:space.use.normalization,null}

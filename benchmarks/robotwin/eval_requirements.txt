@@ -1,0 +1,19 @@
+# Simulator packages of RoboTwin 2.0, installed on top of the training environment:
+#   pip install -r benchmarks/robotwin/eval_requirements.txt -c benchmarks/robotwin/eval_constraints.txt \
+#     --extra-index-url https://download.pytorch.org/whl/cu128
+# NEVER `pip install -r third_party/RoboTwin/script/requirements.txt` — it pins torch==2.4.1,
+# huggingface_hub==0.25.0, scipy==1.10.1 etc. and clobbers the training stack. cuRobo is installed separately
+# (benchmarks/robotwin/README.md); pytorch3d is not needed.
+setuptools<81
+sapien==3.0.0b1
+mplib==0.2.1
+toppra
+transforms3d==0.4.2
+trimesh==4.4.3
+open3d==0.18.0
+gymnasium==0.29.1
+scipy
+h5py
+pydantic
+zarr
+pyglet

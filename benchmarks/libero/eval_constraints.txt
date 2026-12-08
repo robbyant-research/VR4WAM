@@ -1,0 +1,12 @@
+# Constraints protecting the VR4WAM venv pins while installing the LIBERO sim deps.
+# Use:  pip install -r eval_requirements.txt -c eval_constraints.txt
+# NEVER `pip install -r LIBERO/requirements.txt` — it pins transformers==4.21.1 etc. and
+# clobbers the training stack.
+torch==2.7.1+cu128
+torchvision==0.22.1+cu128
+transformers==4.49.0
+hydra-core==1.3.2
+einops==0.8.1
+wandb==0.23.1
+mujoco==3.3.2
+numpy<2

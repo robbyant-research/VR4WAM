@@ -1,0 +1,82 @@
+# @package _global_
+# Fine-tune a pretrained model on RoboCasa-GR1 (24 tabletop tasks of a Fourier GR-1 with dexterous hands): 29-D joint
+# actions, relative to the chunk-start state on the arms and the waist; one ego view on the three-view canvas of
+# pretraining (the two bottom views are empty); color jitter. 50k steps at global batch 256.
+# Data: scripts/data/convert_robocasa_gr1_to_lerobot.py; evaluated with benchmarks/robocasa_gr1.
+defaults:
+  - override /init: finetune
+
+benchmark:
+  name: robocasa_gr1_finetune
+  cameras: {num: 3, layout: robotwin}
+  interface_dir: data/pretrain
+  native_tokenizer_teacher: native_tokenizer_robotwin
+  factory: {scratch: vr4wam.research.robocasa_gr1_finetune.create_robocasa_gr1_random_backbones, wan22: null, finetune: vr4wam.research.robocasa_gr1_finetune.create_robocasa_gr1_vr4wam}
+batch_size: 8
+checkpoint:
+  skip_periodic_terminal: true
+  state: {save_every: 10000, shared_dir: null}
+eval_every: 0
+max_steps: 50000
+num_epochs: 1000
+num_workers: 8
+save_every: 5000
+wandb: {group: robocasa_gr1_finetune}
+weight_decay: 0.01
+model: {action_interface: relative_joint}
+data:
+  train:
+    _target_: vr4wam.datasets.lerobot.robocasa_gr1_joint29.build_robocasa_gr1_joint29_dataset
+    action_video_freq_ratio: 4
+    camera_key: null
+    color_jitter: {brightness: 0.2, contrast: 0.2, enabled: true, saturation: 0.2}
+    concat_multi_camera: robotwin
+    context_len: 128
+    dataset_dirs: [./data/robocasa_gr1/robocasa_gr1_joint29_lerobot_v20]
+    global_sample_stride: 1
+    is_training_set: true
+    num_frames: 33
+    pretrained_norm_stats: null
+    processor:
+      _target_: vr4wam.datasets.lerobot.processors.robocasa_gr1_joint29_processor.RoboCasaGR1Joint29Processor
+      action_output_dim: 29
+      action_state_merger: {_target_: vr4wam.datasets.lerobot.transforms.action_state_merger.ConcatLeftAlign, action_target_dim: 29,
+        state_target_dim: 29}
+      action_state_transforms:
+      - {_target_: vr4wam.datasets.lerobot.robocasa_gr1_joint29.RelativeJoint29KeepHandsTransform}
+      delta_action_dim_mask: null
+      norm_default_mode: min/max
+      norm_exception_mode: null
+      num_obs_steps: 33
+      num_output_cameras: 3
+      proprio_output_dim: 29
+      shape_meta:
+        action:
+        - {key: default, raw_shape: 29, shape: 29}
+        images:
+        - key: ego_view
+          raw_shape: [3, 256, 256]
+          shape: [3, 256, 256]
+        state:
+        - {key: default, raw_shape: 29, shape: 29}
+      train_transforms:
+      - {_target_: vr4wam.datasets.lerobot.transforms.image.ToTensor}
+      use_stepwise_action_norm: true
+      val_transforms:
+      - {_target_: vr4wam.datasets.lerobot.transforms.image.ToTensor}
+    shape_meta:
+      action:
+      - {key: default, raw_shape: 29, shape: 29}
+      images:
+      - key: ego_view
+        raw_shape: [3, 256, 256]
+        shape: [3, 256, 256]
+      state:
+      - {key: default, raw_shape: 29, shape: 29}
+    skip_padding_as_possible: false
+    strict_loading: false
+    text_embedding_cache_dir: ./data/text_embeds_cache/robocasa_gr1
+    val_set_proportion: 0.0
+    video_backend: pyav
+    video_size: [384, 320]
+  val: null

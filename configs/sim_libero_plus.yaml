@@ -1,0 +1,116 @@
+# @package _global_
+#
+# LIBERO-Plus OOD-robustness eval (arXiv 2510.13626, sylvestf/LIBERO-plus, CVPR 2026).
+# A perturbed-OOD extension of LIBERO: the SAME 4 suite names, but each suite's task list
+# is inflated to thousands of perturbed variants (n_tasks 10 -> ~2400; 10,030 total) whose
+# bddl filename suffix (_view_/_light_/_language_/_table_/_add_/_noise_) encodes the
+# perturbation. `task_classification.json` (in the installed libero/libero/benchmark/) tags
+# each task with one of 7 categories x difficulty 1-5.
+#
+# The eval harness is UNCHANGED vs standard LIBERO — eval_libero_single.py already uses
+# `task_suite.get_task_init_states(task_id)` (the LIBERO-Plus override that loads the
+# perturbation variants) and `get_libero_env` resolves bddl via `get_libero_path`. The only
+# protocol changes are here: num_trials=1 (each perturbed variant is its own task) and the
+# per-category aggregation in summarize_results.py (join on task_classification.json).
+#
+# Requires a LIBERO-Plus install (shadowing `libero`, robosuite==1.4.0/bddl==1.0.1) + the
+# ~6.4GB assets.zip unzipped to <repo>/libero/libero/assets + a pre-written ~/.libero/config.yaml.
+# Run in an ISOLATED env (LIBERO-Plus pins transformers/numpy that conflict with vr4wam).
+
+defaults:
+  - train
+  - _self_
+
+ckpt: null
+gpu_id: 0
+
+model:
+  load_text_encoder: true
+  skip_dit_load_from_pretrain: true
+  action_dit_pretrained_path: null
+
+EVALUATION:
+  task_suite_name: libero_spatial
+  task_id: 0
+  # LIBERO-Plus protocol: ONE rollout per task — breadth comes from the 10,030 perturbed
+  # task instances, not 50 trials on a handful of nominal tasks.
+  num_trials: 1
+  # Mark this as a LIBERO-Plus run so summarize_results.py joins task_id -> category/difficulty
+  # via the installed libero/libero/benchmark/task_classification.json (7-dimension breakdown).
+  libero_plus: true
+  # Instruction protocol. The released evaluator takes the instruction from the file name of the perturbed task,
+  # which appends the perturbation's parameters to 8,493 of the 10,030 instructions (the language category is
+  # not affected). `released` keeps that text; `corrected` gives these tasks the training instruction of their
+  # base task (benchmarks/libero/libero_plus_instructions.py). The two never share a result directory.
+  instruction_mode: released
+  output_dir: ./evaluate_results/libero_plus/${space.name}-${coupling.name}/${now:%Y%m%d_%H%M%S}
+
+  # Render backend (MUJOCO_GL). DEFAULT = osmesa (CPU software rasterizer): GPU-independent + DETERMINISTIC
+  # run-to-run (verified same-state cross-process maxdiff=0), so it removes the ~8% task-flip / ±1pt eval
+  # noise that EGL's non-deterministic camera render causes (EGL is a known wontfix mujoco issue). ~1.3x
+  # slower per task but the manager forces render_mode=same_gpu for osmesa (CPU render = no GPU contention =
+  # all GPUs do compute = 2x workers) so wall-clock is ~the same as EGL+split. Needs mesa-libOSMesa (the
+  # bootstrap installs it). Set render_backend=egl to opt back into the fast-but-noisy GPU render.
+  # ⚠️ osmesa pixels != egl pixels -> numbers shift between backends -> compare runs on one backend only.
+  render_backend: osmesa
+
+  # Runtime behavior (identical to sim_libero.yaml).
+  env_num: 1
+  vectorized_batch_infer: false
+  num_steps_wait: 30
+  replan_steps: 10
+  binarize_gripper: true
+  use_action_ensembler: false
+  visualize_future_video: false
+  skip_render_within_replan: true
+  async_video: true
+
+  # Action inference
+  action_horizon: null
+  num_inference_steps: ${eval_num_inference_steps}
+  sigma_shift: null
+  text_cfg_scale: 1.0
+  negative_prompt: ""
+  rand_device: cpu
+  tiled: false
+  # M0 mechanism probe for predictive-prefill only. Keep this key in both
+  # sim_libero configs so the shared eval runner can pass a struct-safe override.
+  predictive_readout_mode: full
+  # Eval-only Fusion path intervention. `off` still builds the teacher payload,
+  # then blocks it before the predictive world-state prefill.
+  fusion_condition_mode: full
+
+  # Optional external inputs
+  dataset_stats_path: null
+  device: cuda
+
+MULTIRUN:
+  create_only: false
+  task_file: null
+  # SAME 4 suite names as standard LIBERO — LIBERO-Plus inflates n_tasks per suite, it does
+  # NOT add new suites (libero_90 stays unperturbed at 90 tasks; excluded here).
+  task_suite_names:
+    - libero_10
+    - libero_goal
+    - libero_spatial
+    - libero_object
+  num_gpus: 8
+  max_tasks_per_gpu: 2
+  # --- infra / parallelization engine (mirror of sim_libero.yaml; does NOT change the eval
+  #     setting — per-task results are bit-identical across engines) ---
+  # persistent: long-lived workers (workers_per_gpu per compute GPU) load the model once and run an
+  #             interleaved shard of the task list.
+  engine: persistent
+  workers_per_gpu: 2
+  cpu_policy: balanced
+  render_mode: split
+  # set per-worker by the persistent manager — do not set by hand.
+  worker_index: 0
+  num_workers: 1
+
+hydra:
+  job:
+    chdir: false
+  run:
+    dir: .
+  output_subdir: null

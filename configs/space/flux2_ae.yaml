@@ -1,0 +1,35 @@
+# Visual space `flux2_ae`: the FLUX.2 autoencoder latent space (128 channels), a second reconstruction space.
+# Select it with space=flux2_ae (primary) or space2=flux2_ae (second space of a coupling).
+# space.interface picks one entry of `interfaces`; `use` is the selected entry and is what the couplings read.
+# Camera count / layout and the directory of fitted interfaces come from the benchmark (configs/benchmark/*.yaml).
+name: flux2_ae
+interface: native  # native (128-D) | pca (matched-width PCA32 control, three-camera benchmarks)
+use: ${.interfaces.${.interface}}
+
+interfaces:
+  native:  # the 128-D latents as the encoder state (encoder exported by scripts/model/export_flux2_encoder.py)
+    kind: encoder
+    teacher:
+      name: ${benchmark.native_tokenizer_teacher}
+      profile: flux2_ae
+      model_id: null
+      compute_dtype: float32
+    profile: null
+    projection: {mode: identity, input_dim: 128, output_dim: 128, artifact_path: null}
+    normalization: null
+    entry: ???  # couplings need a 32-D interface: space.interface=pca (or space2.interface=pca)
+  pca:
+    kind: encoder
+    teacher:
+      name: tokenizer_latent_native_views
+      profile: flux2_ae
+      model_id: checkpoints/native_tokenizers/flux2_ae/encoder.jit
+      compute_dtype: float32
+      multicam: per_camera
+      num_cameras: ${benchmark.cameras.num}
+      camera_layout: ${benchmark.cameras.layout}
+      cache_mode: 'off'
+    profile: agibot_flux2_ae_latent
+    projection: {mode: pca, input_dim: 128, output_dim: 32, artifact_path: '${benchmark.interface_dir}/flux2_ae_latent/pca/encoder.pt'}
+    normalization: null
+    entry: {name: '${..profile}', encoder_artifact: '${..projection.artifact_path}', target_mode: online, projection_kind: pca}

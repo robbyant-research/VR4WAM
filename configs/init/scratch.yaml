@@ -1,0 +1,9 @@
+# @package _global_
+# Train both backbones from scratch: every native weight of the world Transformer and the action expert is
+# re-initialized from model.random_video_seed / random_action_seed. Frozen encoders and interfaces stay frozen.
+model:
+  _target_: ${benchmark.factory.scratch}
+  random_video_seed: 42
+  random_action_seed: 42
+init:
+  name: scratch

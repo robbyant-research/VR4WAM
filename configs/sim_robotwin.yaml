@@ -1,0 +1,54 @@
+# @package _global_
+
+defaults:
+  - train
+  - _self_
+
+ckpt: null
+gpu_id: 0
+
+model:
+  load_text_encoder: true
+  skip_dit_load_from_pretrain: true
+  action_dit_pretrained_path: null
+  redirect_common_files: false
+
+EVALUATION:
+  robotwin_root: third_party/RoboTwin
+  policy_name: vr4wam_policy
+  task_name: null
+  task_config: demo_randomized
+  instruction_type: unseen
+  eval_num_episodes: 100
+  task_num_shards: 1
+  task_shard_index: 0
+  output_dir: ./evaluate_results/robotwin/${space.name}-${coupling.name}/${now:%Y%m%d_%H%M%S}
+
+  # Action inference
+  action_horizon: null
+  replan_steps: 24
+  num_inference_steps: ${eval_num_inference_steps}
+  sigma_shift: null
+  text_cfg_scale: 1.0
+  negative_prompt: ""
+  rand_device: cpu
+  tiled: false
+  timing_enabled: false
+  image_preprocess_mode: train_equivalent  # the two resize stages of training; legacy_direct resizes directly
+  skip_get_obs_within_replan: true
+
+  # Runtime inputs
+  dataset_stats_path: null
+  device: cuda
+
+MULTIRUN:
+  enabled: false
+  num_gpus: 8
+  max_tasks_per_gpu: 2
+
+hydra:
+  job:
+    chdir: false
+  run:
+    dir: .
+  output_subdir: null

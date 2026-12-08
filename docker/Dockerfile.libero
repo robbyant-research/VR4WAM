@@ -1,0 +1,30 @@
+# LIBERO / LIBERO-Plus evaluation: the training image plus the LIBERO simulator stack (robosuite 1.4.0, bddl 1.0.1 and
+# mujoco 3.3.2, the version the released LIBERO data was recorded with) and OSMesa for deterministic CPU rendering.
+# LIBERO and LIBERO-Plus both install the `libero` package, so build one image per benchmark:
+#   docker build -f docker/Dockerfile.libero -t vr4wam:libero .
+#   docker build -f docker/Dockerfile.libero --build-arg LIBERO_REPO=https://github.com/sylvestf/LIBERO-plus \
+#       -t vr4wam:libero-plus .
+# LIBERO-Plus also needs its scene assets (see its README); ImageMagick, Wand and scikit-image below serve its
+# sensor-noise perturbations.
+ARG BASE=vr4wam:train
+FROM ${BASE}
+ARG LIBERO_REPO=https://github.com/Lifelong-Robot-Learning/LIBERO
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        libosmesa6-dev libgl1-mesa-dev libglfw3 imagemagick libmagickwand-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# The constraints keep the training pins (torch, transformers, numpy < 2); never install LIBERO's requirements.txt.
+COPY benchmarks/libero/eval_requirements.txt benchmarks/libero/eval_constraints.txt /tmp/
+RUN uv pip install -r /tmp/eval_requirements.txt -c /tmp/eval_constraints.txt \
+        --extra-index-url https://download.pytorch.org/whl/cu128 --index-strategy unsafe-best-match \
+    && git clone --depth 1 "$LIBERO_REPO" /opt/libero
+
+# The checkout goes on the path: it has no top-level libero/__init__.py, so `pip install -e` installs no importable
+# package. LIBERO asks one question on its first import and writes its path file; answer it here, in a directory
+# that does not depend on the user the container runs as.
+ENV PYTHONPATH=/opt/libero:${PYTHONPATH} \
+    LIBERO_CONFIG_PATH=/opt/libero_config \
+    MUJOCO_GL=osmesa \
+    PYOPENGL_PLATFORM=osmesa
+RUN echo N | python -c "import libero.libero" && test -s /opt/libero_config/config.yaml

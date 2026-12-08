@@ -1,0 +1,27 @@
+# Visual space `wan_vae`: the Wan2.2 VAE latent space (48 channels), the native space of the world Transformer.
+# Select it with space=wan_vae (primary) or space2=wan_vae (second space of a coupling).
+# space.interface picks one entry of `interfaces`; `use` is the selected entry and is what the couplings read.
+# Camera count / layout and the directory of fitted interfaces come from the benchmark (configs/benchmark/*.yaml).
+name: wan_vae
+interface: native  # native | pca (matched-width PCA32 control, three-camera benchmarks)
+use: ${.interfaces.${.interface}}
+
+interfaces:
+  native:  # the world Transformer denoises the VAE latents with its own patch embedding and head
+    kind: native
+    entry: {name: wan_vae}
+  pca:  # the VAE latents as an encoder state, reduced to 32-D by PCA (scripts/data/fit_single_space_pca.py)
+    kind: encoder
+    teacher:
+      name: wan_vae_native_views
+      model_id: checkpoints/wan22_vae/Wan2.2_VAE.pth
+      input_size: 224
+      compute_dtype: bfloat16
+      multicam: per_camera
+      num_cameras: ${benchmark.cameras.num}
+      camera_layout: ${benchmark.cameras.layout}
+      cache_mode: 'off'
+    profile: agibot_wan_vae_latent
+    projection: {mode: pca, input_dim: 48, output_dim: 32, artifact_path: '${benchmark.interface_dir}/wan_vae_latent/pca/encoder.pt'}
+    normalization: null
+    entry: {name: '${..profile}', encoder_artifact: '${..projection.artifact_path}', target_mode: online, projection_kind: pca}

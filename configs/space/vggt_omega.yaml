@@ -1,0 +1,84 @@
+# Visual space `vggt_omega`: VGGT-Omega 1B at 512 px, layer-11 tokens of both streams (2048-D per patch), temporal blocks.
+# Select it with space=vggt_omega (primary) or space2=vggt_omega (second space of a coupling).
+# space.interface picks one entry of `interfaces`; `use` is the selected entry and is what the couplings read.
+# Camera count / layout and the directory of fitted interfaces come from the benchmark (configs/benchmark/*.yaml).
+name: vggt_omega
+interface: pca  # pca | raw | svae
+use: ${.interfaces.${.interface}}
+
+# The frozen encoder (a "teacher": it produces states and is never trained).
+encoder:
+  name: ${..teacher_names.${benchmark.cameras.layout}}
+  model_id: checkpoints/vggt_omega_1b_512.pt
+  out_dim: 2048
+  input_size: 512
+  patch_size: 16
+  feature_layers: [11]
+  available_feature_layers: [4, 11, 17, 23]
+  feature_stream: both
+  temporal_mode: vae_block
+  current_repeat_views: 4
+  compute_dtype: bfloat16
+  multicam: per_camera
+  num_cameras: ${benchmark.cameras.num}
+  camera_layout: ${benchmark.cameras.layout}
+  cache_mode: 'off'
+teacher_names: {horizontal: vggt, robotwin: vggt_native_views}
+profile: ${.profiles.${benchmark.cameras.layout}}
+profiles: {horizontal: vggt_temporal, robotwin: agibot_vggt_temporal}
+svae_normalize_after_resample: {horizontal: false, robotwin: true}  # three-camera S-VAEs normalize the pooled canvas
+
+interfaces:
+  pca:  # 32-D PCA fitted on the benchmark's training data (scripts/data/fit_single_space_pca.py)
+    kind: encoder
+    teacher: ${...encoder}
+    profile: ${...profile}
+    projection: {mode: pca, input_dim: 2048, output_dim: 32, artifact_path: '${benchmark.interface_dir}/vggt_omega/pca/encoder.pt'}
+    normalization: null
+    entry: {name: '${..profile}', encoder_artifact: '${..projection.artifact_path}', target_mode: online, projection_kind: pca}
+  raw:  # the full 2048-D features ("RAE" style), per-channel normalized; single space only
+    kind: encoder
+    teacher: ${...raw_by_layout.${benchmark.cameras.layout}.teacher}
+    profile: ${...raw_by_layout.${benchmark.cameras.layout}.profile}
+    projection: {mode: identity, input_dim: 2048, output_dim: 2048, artifact_path: null}
+    normalization: ${...raw_by_layout.${benchmark.cameras.layout}.normalization}
+    entry: ???  # couplings need a 32-D interface (pca or svae)
+  svae:  # 32-D S-VAE trained on the benchmark's training data (scripts/training/train_single_space_svae.py)
+    kind: encoder
+    teacher: ${...encoder}
+    profile: ${...profile}
+    projection:
+      mode: semantic_vae
+      input_dim: 2048
+      output_dim: 32
+      artifact_path: ${benchmark.interface_dir}/vggt_omega/svae/encoder.pt
+      model_dim: 768
+      num_heads: 12
+      num_layers: 3
+      intermediate_size: 3072
+      num_views: ${benchmark.cameras.num}
+      view_layout: horizontal
+      output_view_layout: ${benchmark.cameras.layout}
+      resample_mode: adaptive_avg
+      normalize_after_resample: ${....svae_normalize_after_resample.${benchmark.cameras.layout}}
+    normalization: null
+    entry: {name: '${..profile}', encoder_artifact: '${..projection.artifact_path}', target_mode: online, projection_kind: semantic_vae}
+# The raw interface z-scores every channel with training statistics written by
+# scripts/data/fit_raw_normalization.py. Three-camera benchmarks apply them in the model, after the cameras are
+# pooled into one canvas; on LIBERO the frozen feature reader applies them to each camera's pooled 7x7 grid.
+raw_by_layout:
+  horizontal:
+    teacher:
+      name: single_space_repa
+      profile_name: ${....profiles.horizontal}
+      projection_mode: raw
+      out_dim: ${....encoder.out_dim}
+      model_id: ${....encoder.model_id}
+      raw_normalization_artifact: ${benchmark.interface_dir}/vggt_omega/raw/normalization.pt
+    profile: null
+    normalization: null
+  robotwin:
+    teacher: ${...encoder}
+    profile: ${...profile}
+    normalization:
+      artifact_path: ${benchmark.interface_dir}/vggt_omega/raw/normalization.pt

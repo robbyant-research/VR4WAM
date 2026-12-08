@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.env
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+# local weights, data and outputs (repository root only)
+/checkpoints/
+/data/
+/runs/
+/outputs/
+/wandb/
+/evaluate_results/
+# simulators cloned for evaluation (see benchmarks/*/README.md)
+/third_party/

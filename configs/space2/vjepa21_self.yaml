@@ -1,0 +1,5 @@
+# V-JEPA 2.1 a second time, under an alias, to pair the space with itself (the paper's same-space control):
+#   space=vjepa21 space2=vjepa21_self coupling=fusion
+defaults:
+  - /space/vjepa21@_here_
+profiles: {horizontal: null, robotwin: agibot_vjepa21_self}

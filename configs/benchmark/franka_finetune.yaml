@@ -1,0 +1,124 @@
+# @package _global_
+# Fine-tune a pretrained model on a real Franka FR3 dual-arm task (our own teleoperated data, not released):
+# LeRobot export converted by scripts/data/prepare_franka_eef16.py, relative canonical actions. 10k steps.
+defaults:
+  - override /init: finetune
+
+benchmark:
+  name: franka_finetune
+  cameras: {num: 3, layout: robotwin}
+  interface_dir: data/pretrain
+  native_tokenizer_teacher: native_tokenizer_robotwin
+  factory: {scratch: vr4wam.research.robotwin_c2r.create_robotwin26_random_backbones, wan22: null, finetune: vr4wam.research.robotwin_c2r.create_robotwin26_vr4wam}
+batch_size: 4
+eval_every: 0
+franka:
+  task: pick_screw  # pick_screw | insert_tube
+  tasks:
+    pick_screw: {dataset_dirs: [data/franka/pick_screw_eef16], train_episodes: 50, text_cache: data/franka/text-pick-screw-t5-128,
+                 export_protocol: franka_fr3_eef16_tcp_xyzw_gello_command_v1}
+    insert_tube: {dataset_dirs: [data/franka/insert_tube_eef16], train_episodes: 46, text_cache: data/franka/text-insert-tube-t5-128,
+                  export_protocol: franka_fr3_eef16_hand_tcp_xyzw_next_pose_v1}
+  canonical_frame:
+  - [1.0, 0.0, 0.0, 0.0]
+  - [0.0, 1.0, 0.0, 0.0]
+  - [0.0, 0.0, 1.0, 0.0]
+  - [0.0, 0.0, 0.0, 1.0]
+  dataset_dirs: ${.tasks.${.task}.dataset_dirs}
+  episode_subset_seed: 42
+  export_protocol: ${.tasks.${.task}.export_protocol}
+  quaternion_order: xyzw
+  stats_path: null
+  text_cache: ${.tasks.${.task}.text_cache}
+  train_episodes: ${.tasks.${.task}.train_episodes}
+max_steps: 10000
+num_epochs: 10000
+num_workers: 8
+save_every: 1000
+wandb: {group: franka_finetune}
+weight_decay: 0.01
+model: {action_interface: relative_canonical}
+data:
+  train:
+    _target_: vr4wam.datasets.lerobot.franka.build_franka_eef_dataset
+    action_video_freq_ratio: 4
+    camera_key: null
+    concat_multi_camera: robotwin
+    context_len: 128
+    dataset_dirs: ${franka.dataset_dirs}
+    episode_subset_seed: 42
+    episodes_per_task: ${franka.train_episodes}
+    global_sample_stride: 1
+    is_training_set: true
+    num_frames: 33
+    pretrained_norm_stats: null
+    processor:
+      _target_: vr4wam.datasets.lerobot.processors.vr4wam_processor.VR4WAMProcessor
+      action_output_dim: 26
+      action_state_merger: {_target_: vr4wam.datasets.lerobot.transforms.action_state_merger.ConcatLeftAlign, action_target_dim: 26,
+        state_target_dim: 20}
+      action_state_transforms:
+      - _target_: vr4wam.datasets.lerobot.transforms.robotwin_eef.EEF16ToRelativeCanonical
+        canonical_base:
+        - [1.0, 0.0, 0.0, 0.0]
+        - [0.0, 1.0, 0.0, 0.0]
+        - [0.0, 0.0, 1.0, 0.0]
+        - [0.0, 0.0, 0.0, 1.0]
+        canonical_tcp:
+        - [1.0, 0.0, 0.0, 0.0]
+        - [0.0, 1.0, 0.0, 0.0]
+        - [0.0, 0.0, 1.0, 0.0]
+        - [0.0, 0.0, 0.0, 1.0]
+        quaternion_order: xyzw
+      norm_default_mode: z-score
+      norm_exception_mode: null
+      num_obs_steps: 33
+      num_output_cameras: 3
+      proprio_output_dim: 20
+      shape_meta:
+        action:
+        - {key: default, raw_shape: 16, shape: 20}
+        images:
+        - key: head
+          raw_shape: [3, 480, 640]
+          shape: [3, 240, 320]
+        - key: left
+          raw_shape: [3, 480, 640]
+          shape: [3, 240, 320]
+        - key: right
+          raw_shape: [3, 480, 640]
+          shape: [3, 240, 320]
+        state:
+        - {key: default, raw_shape: 16, shape: 20}
+      train_transforms:
+      - {_target_: vr4wam.datasets.lerobot.transforms.image.ToTensor}
+      - _target_: torchvision.transforms.Resize
+        size: [240, 320]
+      use_stepwise_action_norm: true
+      val_transforms:
+      - {_target_: vr4wam.datasets.lerobot.transforms.image.ToTensor}
+      - _target_: torchvision.transforms.Resize
+        size: [240, 320]
+    quaternion_order: xyzw
+    shape_meta:
+      action:
+      - {key: default, raw_shape: 16, shape: 20}
+      images:
+      - key: head
+        raw_shape: [3, 480, 640]
+        shape: [3, 240, 320]
+      - key: left
+        raw_shape: [3, 480, 640]
+        shape: [3, 240, 320]
+      - key: right
+        raw_shape: [3, 480, 640]
+        shape: [3, 240, 320]
+      state:
+      - {key: default, raw_shape: 16, shape: 20}
+    skip_padding_as_possible: false
+    strict_loading: false
+    text_embedding_cache_dir: ${franka.text_cache}
+    val_set_proportion: 0
+    video_backend: pyav
+    video_size: [384, 320]
+  val: null

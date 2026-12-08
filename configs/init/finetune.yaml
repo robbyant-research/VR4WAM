@@ -1,0 +1,8 @@
+# @package _global_
+# Fine-tune a pretrained world-action model: pass finetune_checkpoint=<path to the released weights> (training refuses
+# to start without it). The space(s) and coupling must match the checkpoint (see the model table in README.md).
+model:
+  _target_: ${benchmark.factory.finetune}
+  skip_dit_load_from_pretrain: true
+init:
+  name: finetune

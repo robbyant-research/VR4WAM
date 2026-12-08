@@ -1,0 +1,85 @@
+# @package _global_
+
+# Training entry point (scripts/train.py). Compose a run from four choices:
+#   benchmark=<b>   data, schedule and evaluation protocol    configs/benchmark/
+#   space=<s>       the (primary) visual space (wan_vae)      configs/space/
+#   space2=<s>      optional second space                     configs/space2/ (same files as space/)
+#   coupling=<c>    how two spaces are combined (none = one)  configs/coupling/
+# and optionally init=<scratch|wan22|finetune> (configs/init/). Examples:
+#   bash scripts/train.sh 8 benchmark=robotwin space=vjepa21
+#   bash scripts/train.sh 8 benchmark=robotwin space=vjepa21 space2=wan_vae coupling=feature_forcing
+#   bash scripts/train.sh 8 benchmark=agibot space=dinov3 space.interface=svae
+defaults:
+  - _self_
+  - space: wan_vae
+  - space2: none
+  - coupling: none
+  - init: scratch
+  - benchmark: ???   # last: a benchmark may change the init (the *_finetune benchmarks select init=finetune)
+
+
+output_dir: ./runs/${benchmark.name}/${now:%Y-%m-%d}_${now:%H-%M-%S}
+
+# dataloading
+batch_size: 2
+num_workers: 4
+
+# Optional cache of the frozen Wan2.2 VAE latents (scripts/data/precompute_video_latents.py). `off` encodes
+# online; `read` needs a complete cache whose signature matches the data and the VAE.
+video_latent_cache:
+  mode: "off"
+  dir: null
+  shard_size: 512          # rows per cache shard
+  max_open_shards: 64      # memory-mapped shards kept open per training process
+  prefetch_in_workers: false  # let DataLoader workers read cached rows ahead
+  omit_raw_video: false    # skip RGB decoding when only the cached latents are needed
+
+# scheduler
+lr_scheduler_type: "cosine"
+learning_rate: 1.0e-4
+num_epochs: 1
+max_steps: null
+log_every: 10
+training_flops:
+  enabled: true
+  profile_steps: 3
+  profile_every: 1000
+save_every: 100
+eval_every: 50
+eval_num_inference_steps: 10
+
+# training
+gradient_accumulation_steps: 1
+mixed_precision: "bf16" # one of: [no, fp16, bf16]
+# Independent RNG streams. Keep model/injection init fixed across compared runs;
+# vary only `seed` for training-seed replication.
+model_init_seed: 42
+injection_init_seed: 42
+seed: 42 # data order, diffusion noise, and other stochastic training operations
+max_grad_norm: 1.0
+weight_decay: 0.0
+resume: null
+finetune_checkpoint: null  # weights to start from with init=finetune (the *_finetune benchmarks); resets the proprio encoder
+
+# wandb
+wandb:
+  enabled: false
+  workspace: null
+  project: vr4wam
+  name: train
+  group: null
+  mode: online
+
+checkpoint:
+  save_optimizer_state: true   # write the full training state (accelerator.save_state) at every save; false = weights only
+  state:                       # full-training-state resume points (resume=<state dir>)
+    save_every: 0              # >0: also write the full state every N optimizer steps, independent of save_every
+    shared_dir: null           # optional absolute state root, e.g. on a filesystem every node sees (multi-node resume);
+                               # null keeps output_dir/checkpoints/state
+
+hydra:
+  job:
+    chdir: false
+  run:
+    dir: .
+  output_subdir: null

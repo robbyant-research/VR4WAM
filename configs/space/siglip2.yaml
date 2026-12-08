@@ -1,0 +1,80 @@
+# Visual space `siglip2`: SigLIP 2 Large/16 at 256 px, blocks 5/11/17/23 concatenated (4 x 1024 = 4096-D per patch).
+# Select it with space=siglip2 (primary) or space2=siglip2 (second space of a coupling).
+# space.interface picks one entry of `interfaces`; `use` is the selected entry and is what the couplings read.
+# Camera count / layout and the directory of fitted interfaces come from the benchmark (configs/benchmark/*.yaml).
+name: siglip2
+interface: pca  # pca | raw | svae
+use: ${.interfaces.${.interface}}
+
+# The frozen encoder (a "teacher": it produces states and is never trained).
+encoder:
+  name: ${..teacher_names.${benchmark.cameras.layout}}
+  model_id: checkpoints/siglip2-large-patch16-256
+  out_dim: 4096
+  input_size: 256
+  patch_size: 16
+  intermediate_layers: [5, 11, 17, 23]
+  frame_target_mode: block_mean
+  multicam: per_camera
+  num_cameras: ${benchmark.cameras.num}
+  camera_layout: ${benchmark.cameras.layout}
+  cache_mode: 'off'
+teacher_names: {horizontal: siglip, robotwin: siglip_native_views}
+profile: ${.profiles.${benchmark.cameras.layout}}
+profiles: {horizontal: siglip_4l, robotwin: agibot_siglip_4l}
+svae_normalize_after_resample: {horizontal: false, robotwin: true}  # three-camera S-VAEs normalize the pooled canvas
+
+interfaces:
+  pca:  # 32-D PCA fitted on the benchmark's training data (scripts/data/fit_single_space_pca.py)
+    kind: encoder
+    teacher: ${...encoder}
+    profile: ${...profile}
+    projection: {mode: pca, input_dim: 4096, output_dim: 32, artifact_path: '${benchmark.interface_dir}/siglip2/pca/encoder.pt'}
+    normalization: null
+    entry: {name: '${..profile}', encoder_artifact: '${..projection.artifact_path}', target_mode: online, projection_kind: pca}
+  raw:  # the full 4096-D features ("RAE" style), per-channel normalized; single space only
+    kind: encoder
+    teacher: ${...raw_by_layout.${benchmark.cameras.layout}.teacher}
+    profile: ${...raw_by_layout.${benchmark.cameras.layout}.profile}
+    projection: {mode: identity, input_dim: 4096, output_dim: 4096, artifact_path: null}
+    normalization: ${...raw_by_layout.${benchmark.cameras.layout}.normalization}
+    entry: ???  # couplings need a 32-D interface (pca or svae)
+  svae:  # 32-D S-VAE trained on the benchmark's training data (scripts/training/train_single_space_svae.py)
+    kind: encoder
+    teacher: ${...encoder}
+    profile: ${...profile}
+    projection:
+      mode: semantic_vae
+      input_dim: 4096
+      output_dim: 32
+      artifact_path: ${benchmark.interface_dir}/siglip2/svae/encoder.pt
+      model_dim: 768
+      num_heads: 12
+      num_layers: 3
+      intermediate_size: 3072
+      num_views: ${benchmark.cameras.num}
+      view_layout: horizontal
+      output_view_layout: ${benchmark.cameras.layout}
+      resample_mode: adaptive_avg
+      normalize_after_resample: ${....svae_normalize_after_resample.${benchmark.cameras.layout}}
+    normalization: null
+    entry: {name: '${..profile}', encoder_artifact: '${..projection.artifact_path}', target_mode: online, projection_kind: semantic_vae}
+# The raw interface z-scores every channel with training statistics written by
+# scripts/data/fit_raw_normalization.py. Three-camera benchmarks apply them in the model, after the cameras are
+# pooled into one canvas; on LIBERO the frozen feature reader applies them to each camera's pooled 7x7 grid.
+raw_by_layout:
+  horizontal:
+    teacher:
+      name: single_space_repa
+      profile_name: ${....profiles.horizontal}
+      projection_mode: raw
+      out_dim: ${....encoder.out_dim}
+      model_id: ${....encoder.model_id}
+      raw_normalization_artifact: ${benchmark.interface_dir}/siglip2/raw/normalization.pt
+    profile: null
+    normalization: null
+  robotwin:
+    teacher: ${...encoder}
+    profile: ${...profile}
+    normalization:
+      artifact_path: ${benchmark.interface_dir}/siglip2/raw/normalization.pt

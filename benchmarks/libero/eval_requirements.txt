@@ -1,0 +1,18 @@
+# Simulator packages of LIBERO, LIBERO-Plus and LIBERO-PRO, installed on top of the training environment:
+#   pip install -r benchmarks/libero/eval_requirements.txt -c benchmarks/libero/eval_constraints.txt \
+#     --extra-index-url https://download.pytorch.org/whl/cu128
+# NEVER `pip install -r LIBERO/requirements.txt` — it pins transformers==4.21.1 etc. and clobbers the training stack.
+robosuite==1.4.0
+mujoco==3.3.2
+bddl==1.0.1
+# LIBERO's environments use the reset/step API of gym before 0.26.
+gym==0.25.2
+# Imported by LIBERO or robosuite, but not declared as dependencies by their packages.
+future==1.0.0
+easydict==1.13
+cloudpickle==3.1.2
+matplotlib==3.10.9
+termcolor==2.5.0
+# Sensor-noise perturbations of LIBERO-Plus.
+Wand==0.7.2
+scikit-image==0.25.2
