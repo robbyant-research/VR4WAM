@@ -8,7 +8,7 @@
 <p align="center"><strong>Exploring Visual Representations for World–Action Models</strong></p>
 
 <p align="center">
-  <a href="https://robbyant-research.github.io/VR4WAM/"><img src="https://img.shields.io/badge/Project%20Page-ROBBYANT--RESEARCH.GITHUB.IO-blue?style=flat&amp;logo=github" alt="Project Page"></a>
+  <a href="https://robbyant-research.github.io/VR4WAM/"><img src="https://img.shields.io/badge/Project-Page-blue?style=flat&amp;logo=github" alt="Project Page"></a>
   <a href="https://robbyant-research.github.io/VR4WAM/VR4WAM.pdf"><img src="https://img.shields.io/badge/Paper-PDF-b31b1b?style=flat&amp;logo=adobeacrobatreader&amp;logoColor=white" alt="Paper PDF"></a>
   <img src="https://img.shields.io/badge/arXiv-coming%20soon-red?style=flat&amp;logo=arxiv" alt="Paper on arXiv: coming soon">
   <a href="https://huggingface.co/Robbyant-Research/VR4WAM"><img src="https://img.shields.io/badge/HuggingFace-Models-orange?style=flat&amp;logo=huggingface" alt="Models on Hugging Face"></a>
