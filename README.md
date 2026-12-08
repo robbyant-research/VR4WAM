@@ -35,10 +35,6 @@ scratch while only the visual space changes. The repository consists of:
 - **The pretrained models:** pretraining on large-scale bimanual data, and fine-tuning of the pretrained models on
   the simulation benchmarks and on two real robots.
 
-<p align="center">
-  <img src="assets/model.svg" width="100%" alt="The world–action model: a frozen encoder turns the frames into visual states; the world Transformer predicts the future states and, in a second pass, conditions the action expert, which denoises the actions">
-</p>
-
 A frozen encoder turns the frames into visual states. The world Transformer learns to predict the future states,
 and the action expert, which reads the world Transformer at every layer, denoises the action chunk.
 
