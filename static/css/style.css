@@ -86,15 +86,18 @@ sup { line-height: 0; }
 
 /* ---------------- layout ---------------- */
 .page {
-  max-width: 1180px;
+  max-width: 1380px;
   margin: 0 auto;
   padding-inline: 20px;
   display: grid;
-  grid-template-columns: 190px minmax(0, 1fr);
-  gap: 40px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, var(--wide)) minmax(0, 1fr);
+  column-gap: 32px;
 }
 
 .toc {
+  width: 100%;
+  max-width: 170px;
+  justify-self: end;
   position: sticky;
   top: 28px;
   align-self: start;
@@ -282,8 +285,8 @@ pre { background: var(--panel); border: 1px solid var(--panel-border); border-ra
 footer { text-align: center; color: var(--faint); font-family: var(--sans); font-size: 12.5px; padding-block: 56px 44px; }
 
 /* ---------------- narrow screens ---------------- */
-@media (max-width: 1080px) {
-  .page { grid-template-columns: minmax(0, 1fr); gap: 0; }
+@media (max-width: 1240px) {
+  .page { grid-template-columns: minmax(0, 1fr); column-gap: 0; }
   .toc { display: none; }
 }
 @media (max-width: 640px) {
