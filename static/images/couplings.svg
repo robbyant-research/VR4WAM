@@ -2,19 +2,6 @@
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
 <svg xmlns:xlink="http://www.w3.org/1999/xlink" width="486pt" height="95.315pt" viewBox="0 0.000 486 95.315" xmlns="http://www.w3.org/2000/svg" version="1.1">
- <metadata>
-  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
-   <cc:Work>
-    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:format>image/svg+xml</dc:format>
-    <dc:creator>
-     <cc:Agent>
-      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
-     </cc:Agent>
-    </dc:creator>
-   </cc:Work>
-  </rdf:RDF>
- </metadata>
  <defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
@@ -846,1714 +833,1461 @@ z
    </g>
    <g id="text_1">
     <!-- REPA -->
-    <g style="fill: #3561c6" transform="translate(37.341938 19.746952) scale(0.075 -0.075)">
+    <g style="fill: #3561c6" transform="translate(38.062641 19.906034) scale(0.075 -0.075)">
      <defs>
-      <path id="Arial-BoldMT-35" d="M 469 0
-L 469 4581
-L 2416 4581
-Q 3150 4581 3483 4457
-Q 3816 4334 4016 4018
-Q 4216 3703 4216 3297
-Q 4216 2781 3912 2445
-Q 3609 2109 3006 2022
-Q 3306 1847 3501 1637
-Q 3697 1428 4028 894
-L 4588 0
-L 3481 0
-L 2813 997
-Q 2456 1531 2325 1670
-Q 2194 1809 2047 1861
-Q 1900 1913 1581 1913
-L 1394 1913
-L 1394 0
-L 469 0
+      <path id="IBMPlexSans-SmBld-2f" d="M 1370 1722
+L 2170 1722
+L 3002 0
+L 3942 0
+L 3027 1818
+C 3578 2003 3859 2470 3859 3085
+C 3859 3930 3354 4467 2541 4467
+L 525 4467
+L 525 0
+L 1370 0
+L 1370 1722
 z
-M 1394 2644
-L 2078 2644
-Q 2744 2644 2909 2700
-Q 3075 2756 3169 2893
-Q 3263 3031 3263 3238
-Q 3263 3469 3139 3611
-Q 3016 3753 2791 3791
-Q 2678 3806 2116 3806
-L 1394 3806
-L 1394 2644
+M 1370 2432
+L 1370 3731
+L 2458 3731
+C 2784 3731 2982 3558 2982 3232
+L 2982 2938
+C 2982 2611 2784 2432 2458 2432
+L 1370 2432
 z
 " transform="scale(0.015625)"/>
-      <path id="Arial-BoldMT-28" d="M 466 0
-L 466 4581
-L 3863 4581
-L 3863 3806
-L 1391 3806
-L 1391 2791
-L 3691 2791
-L 3691 2019
-L 1391 2019
-L 1391 772
-L 3950 772
-L 3950 0
-L 466 0
+      <path id="IBMPlexSans-SmBld-22" d="M 3469 0
+L 3469 749
+L 1370 749
+L 1370 1888
+L 3226 1888
+L 3226 2637
+L 1370 2637
+L 1370 3718
+L 3469 3718
+L 3469 4467
+L 525 4467
+L 525 0
+L 3469 0
 z
 " transform="scale(0.015625)"/>
-      <path id="Arial-BoldMT-33" d="M 466 0
-L 466 4581
-L 1950 4581
-Q 2794 4581 3050 4513
-Q 3444 4409 3709 4064
-Q 3975 3719 3975 3172
-Q 3975 2750 3822 2462
-Q 3669 2175 3433 2011
-Q 3197 1847 2953 1794
-Q 2622 1728 1994 1728
-L 1391 1728
-L 1391 0
-L 466 0
+      <path id="IBMPlexSans-SmBld-2d" d="M 1370 0
+L 1370 1702
+L 2534 1702
+C 3360 1702 3859 2253 3859 3085
+C 3859 3910 3360 4467 2534 4467
+L 525 4467
+L 525 0
+L 1370 0
 z
-M 1391 3806
-L 1391 2506
-L 1897 2506
-Q 2444 2506 2628 2578
-Q 2813 2650 2917 2803
-Q 3022 2956 3022 3159
-Q 3022 3409 2875 3571
-Q 2728 3734 2503 3775
-Q 2338 3806 1838 3806
-L 1391 3806
+M 1370 3731
+L 2458 3731
+C 2784 3731 2982 3558 2982 3232
+L 2982 2938
+C 2982 2611 2784 2432 2458 2432
+L 1370 2432
+L 1370 3731
 z
 " transform="scale(0.015625)"/>
-      <path id="Arial-BoldMT-24" d="M 4597 0
-L 3591 0
-L 3191 1041
-L 1359 1041
-L 981 0
-L 0 0
-L 1784 4581
-L 2763 4581
-L 4597 0
+      <path id="IBMPlexSans-SmBld-1e" d="M 4166 0
+L 2682 4467
+L 1632 4467
+L 134 0
+L 992 0
+L 1344 1139
+L 2931 1139
+L 3290 0
+L 4166 0
 z
-M 2894 1813
-L 2263 3513
-L 1644 1813
-L 2894 1813
+M 2726 1862
+L 1549 1862
+L 2118 3699
+L 2150 3699
+L 2726 1862
 z
 " transform="scale(0.015625)"/>
      </defs>
-     <use xlink:href="#Arial-BoldMT-35"/>
-     <use xlink:href="#Arial-BoldMT-28" transform="translate(72.21875 0)"/>
-     <use xlink:href="#Arial-BoldMT-33" transform="translate(138.921875 0)"/>
-     <use xlink:href="#Arial-BoldMT-24" transform="translate(198.203125 0)"/>
+     <use xlink:href="#IBMPlexSans-SmBld-2f"/>
+     <use xlink:href="#IBMPlexSans-SmBld-22" transform="translate(66.40625 0)"/>
+     <use xlink:href="#IBMPlexSans-SmBld-2d" transform="translate(126.40625 0)"/>
+     <use xlink:href="#IBMPlexSans-SmBld-1e" transform="translate(184 0)"/>
     </g>
    </g>
    <g id="text_2">
     <!-- Feature Forcing -->
-    <g style="fill: #a3631d" transform="translate(114.8112 19.746879) scale(0.075 -0.075)">
+    <g style="fill: #a3631d" transform="translate(116.057489 19.906034) scale(0.075 -0.075)">
      <defs>
-      <path id="Arial-BoldMT-29" d="M 472 0
-L 472 4581
-L 3613 4581
-L 3613 3806
-L 1397 3806
-L 1397 2722
-L 3309 2722
-L 3309 1947
-L 1397 1947
-L 1397 0
-L 472 0
+      <path id="IBMPlexSans-SmBld-23" d="M 1370 0
+L 1370 1888
+L 3136 1888
+L 3136 2637
+L 1370 2637
+L 1370 3718
+L 3398 3718
+L 3398 4467
+L 525 4467
+L 525 0
+L 1370 0
 z
 " transform="scale(0.015625)"/>
-      <path id="Arial-BoldMT-48" d="M 2381 1056
-L 3256 909
-Q 3088 428 2723 176
-Q 2359 -75 1813 -75
-Q 947 -75 531 491
-Q 203 944 203 1634
-Q 203 2459 634 2926
-Q 1066 3394 1725 3394
-Q 2466 3394 2894 2905
-Q 3322 2416 3303 1406
-L 1103 1406
-Q 1113 1016 1316 798
-Q 1519 581 1822 581
-Q 2028 581 2168 693
-Q 2309 806 2381 1056
+      <path id="IBMPlexSans-SmBld-6" d="M 1824 -77
+C 2445 -77 2931 160 3206 538
+L 2765 1030
+C 2560 768 2317 576 1914 576
+C 1376 576 1101 902 1101 1382
+L 1101 1466
+L 3322 1466
+L 3322 1734
+C 3322 2650 2842 3418 1798 3418
+C 819 3418 250 2733 250 1677
+C 250 608 838 -77 1824 -77
 z
-M 2431 1944
-Q 2422 2325 2234 2523
-Q 2047 2722 1778 2722
-Q 1491 2722 1303 2513
-Q 1116 2303 1119 1944
-L 2431 1944
+M 1811 2803
+C 2234 2803 2470 2490 2470 2029
+L 2470 1971
+L 1101 1971
+L 1101 2022
+C 1101 2483 1382 2803 1811 2803
 z
 " transform="scale(0.015625)"/>
-      <path id="Arial-BoldMT-44" d="M 1116 2306
-L 319 2450
-Q 453 2931 781 3162
-Q 1109 3394 1756 3394
-Q 2344 3394 2631 3255
-Q 2919 3116 3036 2902
-Q 3153 2688 3153 2116
-L 3144 1091
-Q 3144 653 3186 445
-Q 3228 238 3344 0
-L 2475 0
-Q 2441 88 2391 259
-Q 2369 338 2359 363
-Q 2134 144 1878 34
-Q 1622 -75 1331 -75
-Q 819 -75 523 203
-Q 228 481 228 906
-Q 228 1188 362 1408
-Q 497 1628 739 1745
-Q 981 1863 1438 1950
-Q 2053 2066 2291 2166
-L 2291 2253
-Q 2291 2506 2166 2614
-Q 2041 2722 1694 2722
-Q 1459 2722 1328 2630
-Q 1197 2538 1116 2306
+      <path id="IBMPlexSans-SmBld-1" d="M 1299 -77
+C 1798 -77 2163 147 2272 576
+L 2310 576
+C 2362 230 2579 0 2931 0
+L 3386 0
+L 3386 653
+L 3053 653
+L 3053 2227
+C 3053 2989 2573 3418 1670 3418
+C 998 3418 608 3162 365 2778
+L 851 2342
+C 1011 2573 1229 2765 1613 2765
+C 2048 2765 2234 2547 2234 2176
+L 2234 1933
+L 1664 1933
+C 755 1933 237 1594 237 909
+C 237 314 621 -77 1299 -77
 z
-M 2291 1594
-Q 2122 1538 1756 1459
-Q 1391 1381 1278 1306
-Q 1106 1184 1106 997
-Q 1106 813 1243 678
-Q 1381 544 1594 544
-Q 1831 544 2047 700
-Q 2206 819 2256 991
-Q 2291 1103 2291 1419
-L 2291 1594
+M 1574 518
+C 1254 518 1069 653 1069 922
+L 1069 1030
+C 1069 1293 1280 1440 1709 1440
+L 2234 1440
+L 2234 998
+C 2234 685 1939 518 1574 518
 z
 " transform="scale(0.015625)"/>
-      <path id="Arial-BoldMT-57" d="M 1981 3319
-L 1981 2619
-L 1381 2619
-L 1381 1281
-Q 1381 875 1398 808
-Q 1416 741 1477 697
-Q 1538 653 1625 653
-Q 1747 653 1978 738
-L 2053 56
-Q 1747 -75 1359 -75
-Q 1122 -75 931 4
-Q 741 84 652 211
-Q 563 338 528 553
-Q 500 706 500 1172
-L 500 2619
-L 97 2619
-L 97 3319
-L 500 3319
-L 500 3978
-L 1381 4491
-L 1381 3319
-L 1981 3319
+      <path id="IBMPlexSans-SmBld-17" d="M 1517 0
+L 2106 0
+L 2106 653
+L 1472 653
+L 1472 2688
+L 2157 2688
+L 2157 3341
+L 1472 3341
+L 1472 4256
+L 736 4256
+L 736 3686
+C 736 3456 659 3341 416 3341
+L 160 3341
+L 160 2688
+L 653 2688
+L 653 851
+C 653 307 954 0 1517 0
 z
 " transform="scale(0.015625)"/>
-      <path id="Arial-BoldMT-58" d="M 2644 0
-L 2644 497
-Q 2463 231 2167 78
-Q 1872 -75 1544 -75
-Q 1209 -75 943 72
-Q 678 219 559 484
-Q 441 750 441 1219
-L 441 3319
-L 1319 3319
-L 1319 1794
-Q 1319 1094 1367 936
-Q 1416 778 1544 686
-Q 1672 594 1869 594
-Q 2094 594 2272 717
-Q 2450 841 2515 1023
-Q 2581 1206 2581 1919
-L 2581 3319
-L 3459 3319
-L 3459 0
-L 2644 0
+      <path id="IBMPlexSans-SmBld-18" d="M 2470 0
+L 3290 0
+L 3290 3341
+L 2470 3341
+L 2470 1133
+C 2470 774 2144 602 1818 602
+C 1427 602 1254 851 1254 1312
+L 1254 3341
+L 435 3341
+L 435 1229
+C 435 397 819 -77 1504 -77
+C 2054 -77 2323 224 2438 557
+L 2470 557
+L 2470 0
 z
 " transform="scale(0.015625)"/>
-      <path id="Arial-BoldMT-55" d="M 1300 0
-L 422 0
-L 422 3319
-L 1238 3319
-L 1238 2847
-Q 1447 3181 1614 3287
-Q 1781 3394 1994 3394
-Q 2294 3394 2572 3228
-L 2300 2463
-Q 2078 2606 1888 2606
-Q 1703 2606 1575 2504
-Q 1447 2403 1373 2137
-Q 1300 1872 1300 1025
-L 1300 0
+      <path id="IBMPlexSans-SmBld-15" d="M 1293 0
+L 1293 2048
+C 1293 2413 1581 2566 2131 2566
+L 2387 2566
+L 2387 3341
+L 2208 3341
+C 1677 3341 1408 3002 1325 2650
+L 1293 2650
+L 1293 3341
+L 474 3341
+L 474 0
+L 1293 0
 z
 " transform="scale(0.015625)"/>
-      <path id="Arial-BoldMT-3" transform="scale(0.015625)"/>
-      <path id="Arial-BoldMT-52" d="M 256 1706
-Q 256 2144 472 2553
-Q 688 2963 1083 3178
-Q 1478 3394 1966 3394
-Q 2719 3394 3200 2905
-Q 3681 2416 3681 1669
-Q 3681 916 3195 420
-Q 2709 -75 1972 -75
-Q 1516 -75 1102 131
-Q 688 338 472 736
-Q 256 1134 256 1706
+      <path id="IBMPlexSans-SmBld-3e1" transform="scale(0.015625)"/>
+      <path id="IBMPlexSans-SmBld-12" d="M 1798 -77
+C 2758 -77 3354 602 3354 1677
+C 3354 2746 2758 3418 1798 3418
+C 845 3418 250 2746 250 1677
+C 250 602 845 -77 1798 -77
 z
-M 1156 1659
-Q 1156 1166 1390 903
-Q 1625 641 1969 641
-Q 2313 641 2545 903
-Q 2778 1166 2778 1666
-Q 2778 2153 2545 2415
-Q 2313 2678 1969 2678
-Q 1625 2678 1390 2415
-Q 1156 2153 1156 1659
+M 1798 582
+C 1376 582 1107 858 1107 1363
+L 1107 1984
+C 1107 2483 1376 2758 1798 2758
+C 2227 2758 2496 2483 2496 1984
+L 2496 1363
+C 2496 858 2227 582 1798 582
 z
 " transform="scale(0.015625)"/>
-      <path id="Arial-BoldMT-46" d="M 3353 2338
-L 2488 2181
-Q 2444 2441 2289 2572
-Q 2134 2703 1888 2703
-Q 1559 2703 1364 2476
-Q 1169 2250 1169 1719
-Q 1169 1128 1367 884
-Q 1566 641 1900 641
-Q 2150 641 2309 783
-Q 2469 925 2534 1272
-L 3397 1125
-Q 3263 531 2881 228
-Q 2500 -75 1859 -75
-Q 1131 -75 698 384
-Q 266 844 266 1656
-Q 266 2478 700 2936
-Q 1134 3394 1875 3394
-Q 2481 3394 2839 3133
-Q 3197 2872 3353 2338
+      <path id="IBMPlexSans-SmBld-4" d="M 1792 -77
+C 2438 -77 2906 218 3123 806
+L 2496 1107
+C 2374 806 2182 582 1792 582
+C 1338 582 1107 896 1107 1363
+L 1107 1971
+C 1107 2438 1338 2758 1792 2758
+C 2144 2758 2355 2554 2432 2272
+L 3104 2573
+C 2906 3098 2464 3418 1792 3418
+C 806 3418 250 2746 250 1677
+C 250 602 806 -77 1792 -77
 z
 " transform="scale(0.015625)"/>
-      <path id="Arial-BoldMT-4c" d="M 459 3769
-L 459 4581
-L 1338 4581
-L 1338 3769
-L 459 3769
+      <path id="IBMPlexSans-SmBld-c" d="M 883 3827
+C 1216 3827 1363 4000 1363 4237
+L 1363 4365
+C 1363 4602 1216 4774 883 4774
+C 544 4774 403 4602 403 4365
+L 403 4237
+C 403 4000 544 3827 883 3827
 z
-M 459 0
-L 459 3319
-L 1338 3319
-L 1338 0
-L 459 0
-z
-" transform="scale(0.015625)"/>
-      <path id="Arial-BoldMT-51" d="M 3478 0
-L 2600 0
-L 2600 1694
-Q 2600 2231 2544 2389
-Q 2488 2547 2361 2634
-Q 2234 2722 2056 2722
-Q 1828 2722 1647 2597
-Q 1466 2472 1398 2265
-Q 1331 2059 1331 1503
-L 1331 0
-L 453 0
-L 453 3319
-L 1269 3319
-L 1269 2831
-Q 1703 3394 2363 3394
-Q 2653 3394 2893 3289
-Q 3134 3184 3257 3021
-Q 3381 2859 3429 2653
-Q 3478 2447 3478 2063
-L 3478 0
+M 474 0
+L 1293 0
+L 1293 3341
+L 474 3341
+L 474 0
 z
 " transform="scale(0.015625)"/>
-      <path id="Arial-BoldMT-4a" d="M 378 -219
-L 1381 -341
-Q 1406 -516 1497 -581
-Q 1622 -675 1891 -675
-Q 2234 -675 2406 -572
-Q 2522 -503 2581 -350
-Q 2622 -241 2622 53
-L 2622 538
-Q 2228 0 1628 0
-Q 959 0 569 566
-Q 263 1013 263 1678
-Q 263 2513 664 2953
-Q 1066 3394 1663 3394
-Q 2278 3394 2678 2853
-L 2678 3319
-L 3500 3319
-L 3500 341
-Q 3500 -247 3403 -537
-Q 3306 -828 3131 -993
-Q 2956 -1159 2664 -1253
-Q 2372 -1347 1925 -1347
-Q 1081 -1347 728 -1058
-Q 375 -769 375 -325
-Q 375 -281 378 -219
+      <path id="IBMPlexSans-SmBld-11" d="M 1293 0
+L 1293 2208
+C 1293 2566 1619 2746 1958 2746
+C 2349 2746 2509 2502 2509 2029
+L 2509 0
+L 3328 0
+L 3328 2112
+C 3328 2944 2944 3418 2259 3418
+C 1741 3418 1459 3142 1325 2784
+L 1293 2784
+L 1293 3341
+L 474 3341
+L 474 0
+L 1293 0
 z
-M 1163 1728
-Q 1163 1200 1367 954
-Q 1572 709 1872 709
-Q 2194 709 2416 961
-Q 2638 1213 2638 1706
-Q 2638 2222 2425 2472
-Q 2213 2722 1888 2722
-Q 1572 2722 1367 2476
-Q 1163 2231 1163 1728
+" transform="scale(0.015625)"/>
+      <path id="IBMPlexSans-SmBld-8" d="M 3488 -282
+C 3488 320 3136 672 2317 672
+L 1421 672
+C 1126 672 986 755 986 922
+C 986 1069 1094 1165 1222 1222
+C 1370 1184 1542 1165 1734 1165
+C 2643 1165 3117 1613 3117 2285
+C 3117 2694 2944 3021 2598 3213
+L 2598 3302
+L 3309 3302
+L 3309 3930
+L 2790 3930
+C 2483 3930 2317 3770 2317 3443
+L 2317 3334
+C 2150 3392 1939 3418 1734 3418
+C 832 3418 352 2963 352 2285
+C 352 1843 557 1498 960 1312
+L 960 1286
+C 640 1216 346 1043 346 698
+C 346 429 499 211 774 141
+L 774 70
+C 403 13 179 -198 179 -570
+C 179 -1062 608 -1357 1734 -1357
+C 3014 -1357 3488 -979 3488 -282
+z
+M 2720 -378
+C 2720 -659 2483 -794 1952 -794
+L 1542 -794
+C 1030 -794 838 -640 838 -384
+C 838 -250 890 -128 1011 -38
+L 2150 -38
+C 2566 -38 2720 -166 2720 -378
+z
+M 1734 1722
+C 1344 1722 1133 1901 1133 2234
+L 1133 2342
+C 1133 2682 1344 2854 1734 2854
+C 2125 2854 2336 2682 2336 2342
+L 2336 2234
+C 2336 1901 2125 1722 1734 1722
 z
 " transform="scale(0.015625)"/>
      </defs>
-     <use xlink:href="#Arial-BoldMT-29"/>
-     <use xlink:href="#Arial-BoldMT-48" transform="translate(61.078125 0)"/>
-     <use xlink:href="#Arial-BoldMT-44" transform="translate(116.6875 0)"/>
-     <use xlink:href="#Arial-BoldMT-57" transform="translate(172.296875 0)"/>
-     <use xlink:href="#Arial-BoldMT-58" transform="translate(205.59375 0)"/>
-     <use xlink:href="#Arial-BoldMT-55" transform="translate(266.671875 0)"/>
-     <use xlink:href="#Arial-BoldMT-48" transform="translate(305.59375 0)"/>
-     <use xlink:href="#Arial-BoldMT-3" transform="translate(361.203125 0)"/>
-     <use xlink:href="#Arial-BoldMT-29" transform="translate(388.984375 0)"/>
-     <use xlink:href="#Arial-BoldMT-52" transform="translate(450.0625 0)"/>
-     <use xlink:href="#Arial-BoldMT-55" transform="translate(511.140625 0)"/>
-     <use xlink:href="#Arial-BoldMT-46" transform="translate(550.0625 0)"/>
-     <use xlink:href="#Arial-BoldMT-4c" transform="translate(605.671875 0)"/>
-     <use xlink:href="#Arial-BoldMT-51" transform="translate(633.453125 0)"/>
-     <use xlink:href="#Arial-BoldMT-4a" transform="translate(694.53125 0)"/>
+     <use xlink:href="#IBMPlexSans-SmBld-23"/>
+     <use xlink:href="#IBMPlexSans-SmBld-6" transform="translate(54.703125 0)"/>
+     <use xlink:href="#IBMPlexSans-SmBld-1" transform="translate(110.5 0)"/>
+     <use xlink:href="#IBMPlexSans-SmBld-17" transform="translate(166 0)"/>
+     <use xlink:href="#IBMPlexSans-SmBld-18" transform="translate(203.40625 0)"/>
+     <use xlink:href="#IBMPlexSans-SmBld-15" transform="translate(262.203125 0)"/>
+     <use xlink:href="#IBMPlexSans-SmBld-6" transform="translate(301 0)"/>
+     <use xlink:href="#IBMPlexSans-SmBld-3e1" transform="translate(356.796875 0)"/>
+     <use xlink:href="#IBMPlexSans-SmBld-23" transform="translate(380.390625 0)"/>
+     <use xlink:href="#IBMPlexSans-SmBld-12" transform="translate(435.09375 0)"/>
+     <use xlink:href="#IBMPlexSans-SmBld-15" transform="translate(491.390625 0)"/>
+     <use xlink:href="#IBMPlexSans-SmBld-4" transform="translate(530.1875 0)"/>
+     <use xlink:href="#IBMPlexSans-SmBld-c" transform="translate(581.484375 0)"/>
+     <use xlink:href="#IBMPlexSans-SmBld-11" transform="translate(609.078125 0)"/>
+     <use xlink:href="#IBMPlexSans-SmBld-8" transform="translate(667.875 0)"/>
     </g>
    </g>
    <g id="text_3">
     <!-- Fusion -->
-    <g style="fill: #447934" transform="translate(234.900788 19.746952) scale(0.075 -0.075)">
+    <g style="fill: #447934" transform="translate(235.69239 19.906034) scale(0.075 -0.075)">
      <defs>
-      <path id="Arial-BoldMT-56" d="M 150 947
-L 1031 1081
-Q 1088 825 1259 692
-Q 1431 559 1741 559
-Q 2081 559 2253 684
-Q 2369 772 2369 919
-Q 2369 1019 2306 1084
-Q 2241 1147 2013 1200
-Q 950 1434 666 1628
-Q 272 1897 272 2375
-Q 272 2806 612 3100
-Q 953 3394 1669 3394
-Q 2350 3394 2681 3172
-Q 3013 2950 3138 2516
-L 2309 2363
-Q 2256 2556 2107 2659
-Q 1959 2763 1684 2763
-Q 1338 2763 1188 2666
-Q 1088 2597 1088 2488
-Q 1088 2394 1175 2328
-Q 1294 2241 1995 2081
-Q 2697 1922 2975 1691
-Q 3250 1456 3250 1038
-Q 3250 581 2869 253
-Q 2488 -75 1741 -75
-Q 1063 -75 667 200
-Q 272 475 150 947
+      <path id="IBMPlexSans-SmBld-16" d="M 1568 -77
+C 2400 -77 2944 371 2944 1018
+C 2944 1574 2592 1901 1862 2003
+L 1523 2048
+C 1210 2099 1088 2202 1088 2426
+C 1088 2630 1242 2771 1594 2771
+C 1920 2771 2202 2618 2394 2413
+L 2874 2893
+C 2554 3226 2221 3418 1568 3418
+C 806 3418 301 3008 301 2362
+C 301 1754 698 1440 1414 1350
+L 1747 1306
+C 2042 1267 2157 1146 2157 954
+C 2157 717 1990 570 1600 570
+C 1222 570 928 742 685 1024
+L 186 538
+C 518 154 934 -77 1568 -77
 z
 " transform="scale(0.015625)"/>
      </defs>
-     <use xlink:href="#Arial-BoldMT-29"/>
-     <use xlink:href="#Arial-BoldMT-58" transform="translate(61.078125 0)"/>
-     <use xlink:href="#Arial-BoldMT-56" transform="translate(122.15625 0)"/>
-     <use xlink:href="#Arial-BoldMT-4c" transform="translate(177.765625 0)"/>
-     <use xlink:href="#Arial-BoldMT-52" transform="translate(205.546875 0)"/>
-     <use xlink:href="#Arial-BoldMT-51" transform="translate(266.625 0)"/>
+     <use xlink:href="#IBMPlexSans-SmBld-23"/>
+     <use xlink:href="#IBMPlexSans-SmBld-18" transform="translate(55.203125 0)"/>
+     <use xlink:href="#IBMPlexSans-SmBld-16" transform="translate(114 0)"/>
+     <use xlink:href="#IBMPlexSans-SmBld-c" transform="translate(163.90625 0)"/>
+     <use xlink:href="#IBMPlexSans-SmBld-12" transform="translate(191.5 0)"/>
+     <use xlink:href="#IBMPlexSans-SmBld-11" transform="translate(247.796875 0)"/>
     </g>
    </g>
    <g id="text_4">
     <!-- Joint Attention -->
-    <g style="fill: #367aaa" transform="translate(316.541339 19.746952) scale(0.075 -0.075)">
+    <g style="fill: #367aaa" transform="translate(316.8888 19.906034) scale(0.075 -0.075)">
      <defs>
-      <path id="Arial-BoldMT-2d" d="M 2119 4581
-L 3041 4581
-L 3041 1681
-Q 3041 1113 2941 806
-Q 2806 406 2453 164
-Q 2100 -78 1522 -78
-Q 844 -78 478 301
-Q 113 681 109 1416
-L 981 1516
-Q 997 1122 1097 959
-Q 1247 713 1553 713
-Q 1863 713 1991 889
-Q 2119 1066 2119 1622
-L 2119 4581
+      <path id="IBMPlexSans-SmBld-27" d="M 736 4467
+L 736 3776
+L 2144 3776
+L 2144 1312
+C 2144 877 1901 672 1568 672
+C 1222 672 1024 896 947 1274
+L 166 1114
+C 294 403 749 -70 1574 -70
+C 2445 -70 2989 454 2989 1254
+L 2989 4467
+L 736 4467
 z
 " transform="scale(0.015625)"/>
      </defs>
-     <use xlink:href="#Arial-BoldMT-2d"/>
-     <use xlink:href="#Arial-BoldMT-52" transform="translate(55.609375 0)"/>
-     <use xlink:href="#Arial-BoldMT-4c" transform="translate(116.6875 0)"/>
-     <use xlink:href="#Arial-BoldMT-51" transform="translate(144.46875 0)"/>
-     <use xlink:href="#Arial-BoldMT-57" transform="translate(205.546875 0)"/>
-     <use xlink:href="#Arial-BoldMT-3" transform="translate(238.84375 0)"/>
-     <use xlink:href="#Arial-BoldMT-24" transform="translate(262.921875 0)"/>
-     <use xlink:href="#Arial-BoldMT-57" transform="translate(335.140625 0)"/>
-     <use xlink:href="#Arial-BoldMT-57" transform="translate(368.4375 0)"/>
-     <use xlink:href="#Arial-BoldMT-48" transform="translate(401.734375 0)"/>
-     <use xlink:href="#Arial-BoldMT-51" transform="translate(457.34375 0)"/>
-     <use xlink:href="#Arial-BoldMT-57" transform="translate(518.421875 0)"/>
-     <use xlink:href="#Arial-BoldMT-4c" transform="translate(551.71875 0)"/>
-     <use xlink:href="#Arial-BoldMT-52" transform="translate(579.5 0)"/>
-     <use xlink:href="#Arial-BoldMT-51" transform="translate(640.578125 0)"/>
+     <use xlink:href="#IBMPlexSans-SmBld-27"/>
+     <use xlink:href="#IBMPlexSans-SmBld-12" transform="translate(54.5 0)"/>
+     <use xlink:href="#IBMPlexSans-SmBld-c" transform="translate(110.796875 0)"/>
+     <use xlink:href="#IBMPlexSans-SmBld-11" transform="translate(138.390625 0)"/>
+     <use xlink:href="#IBMPlexSans-SmBld-17" transform="translate(197.1875 0)"/>
+     <use xlink:href="#IBMPlexSans-SmBld-3e1" transform="translate(234.59375 0)"/>
+     <use xlink:href="#IBMPlexSans-SmBld-1e" transform="translate(258.1875 0)"/>
+     <use xlink:href="#IBMPlexSans-SmBld-17" transform="translate(323.890625 0)"/>
+     <use xlink:href="#IBMPlexSans-SmBld-17" transform="translate(360.703125 0)"/>
+     <use xlink:href="#IBMPlexSans-SmBld-6" transform="translate(397.703125 0)"/>
+     <use xlink:href="#IBMPlexSans-SmBld-11" transform="translate(453.5 0)"/>
+     <use xlink:href="#IBMPlexSans-SmBld-17" transform="translate(512.296875 0)"/>
+     <use xlink:href="#IBMPlexSans-SmBld-c" transform="translate(549.703125 0)"/>
+     <use xlink:href="#IBMPlexSans-SmBld-12" transform="translate(577.296875 0)"/>
+     <use xlink:href="#IBMPlexSans-SmBld-11" transform="translate(633.59375 0)"/>
     </g>
    </g>
    <g id="text_5">
     <!-- Multi-expert -->
-    <g style="fill: #6b6b6b" transform="translate(417.267632 19.746952) scale(0.075 -0.075)">
+    <g style="fill: #6b6b6b" transform="translate(416.87564 19.906034) scale(0.075 -0.075)">
      <defs>
-      <path id="Arial-BoldMT-30" d="M 453 0
-L 453 4581
-L 1838 4581
-L 2669 1456
-L 3491 4581
-L 4878 4581
-L 4878 0
-L 4019 0
-L 4019 3606
-L 3109 0
-L 2219 0
-L 1313 3606
-L 1313 0
-L 453 0
+      <path id="IBMPlexSans-SmBld-2a" d="M 525 0
+L 1325 0
+L 1325 3206
+L 1350 3206
+L 1696 2496
+L 2611 806
+L 3526 2496
+L 3872 3206
+L 3898 3206
+L 3898 0
+L 4698 0
+L 4698 4467
+L 3782 4467
+L 2650 2285
+L 2624 2285
+L 1478 4467
+L 525 4467
+L 525 0
 z
 " transform="scale(0.015625)"/>
-      <path id="Arial-BoldMT-4f" d="M 459 0
-L 459 4581
-L 1338 4581
-L 1338 0
-L 459 0
+      <path id="IBMPlexSans-SmBld-f" d="M 1734 0
+L 1734 653
+L 1293 653
+L 1293 4736
+L 474 4736
+L 474 806
+C 474 294 736 0 1293 0
+L 1734 0
 z
 " transform="scale(0.015625)"/>
-      <path id="Arial-BoldMT-10" d="M 359 1222
-L 359 2100
-L 2084 2100
-L 2084 1222
-L 359 1222
+      <path id="IBMPlexSans-SmBld-52" d="M 2202 1542
+L 2202 2355
+L 371 2355
+L 371 1542
+L 2202 1542
 z
 " transform="scale(0.015625)"/>
-      <path id="Arial-BoldMT-5b" d="M 38 0
-L 1234 1709
-L 88 3319
-L 1159 3319
-L 1747 2406
-L 2366 3319
-L 3397 3319
-L 2272 1747
-L 3500 0
-L 2422 0
-L 1747 1028
-L 1066 0
-L 38 0
+      <path id="IBMPlexSans-SmBld-1b" d="M 122 0
+L 992 0
+L 1696 1152
+L 1722 1152
+L 2426 0
+L 3360 0
+L 2221 1683
+L 3354 3341
+L 2483 3341
+L 1798 2234
+L 1773 2234
+L 1082 3341
+L 147 3341
+L 1261 1696
+L 122 0
 z
 " transform="scale(0.015625)"/>
-      <path id="Arial-BoldMT-53" d="M 434 3319
-L 1253 3319
-L 1253 2831
-Q 1413 3081 1684 3237
-Q 1956 3394 2288 3394
-Q 2866 3394 3269 2941
-Q 3672 2488 3672 1678
-Q 3672 847 3265 386
-Q 2859 -75 2281 -75
-Q 2006 -75 1782 34
-Q 1559 144 1313 409
-L 1313 -1263
-L 434 -1263
-L 434 3319
+      <path id="IBMPlexSans-SmBld-13" d="M 474 -1280
+L 1293 -1280
+L 1293 557
+L 1318 557
+C 1446 179 1798 -77 2240 -77
+C 3085 -77 3552 557 3552 1677
+C 3552 2790 3085 3418 2240 3418
+C 1798 3418 1440 3174 1318 2790
+L 1293 2790
+L 1293 3341
+L 474 3341
+L 474 -1280
 z
-M 1303 1716
-Q 1303 1156 1525 889
-Q 1747 622 2066 622
-Q 2372 622 2575 867
-Q 2778 1113 2778 1672
-Q 2778 2194 2568 2447
-Q 2359 2700 2050 2700
-Q 1728 2700 1515 2451
-Q 1303 2203 1303 1716
+M 1978 602
+C 1587 602 1293 800 1293 1146
+L 1293 2208
+C 1293 2534 1587 2746 1978 2746
+C 2400 2746 2694 2432 2694 1958
+L 2694 1382
+C 2694 909 2400 602 1978 602
 z
 " transform="scale(0.015625)"/>
      </defs>
-     <use xlink:href="#Arial-BoldMT-30"/>
-     <use xlink:href="#Arial-BoldMT-58" transform="translate(83.296875 0)"/>
-     <use xlink:href="#Arial-BoldMT-4f" transform="translate(144.375 0)"/>
-     <use xlink:href="#Arial-BoldMT-57" transform="translate(172.15625 0)"/>
-     <use xlink:href="#Arial-BoldMT-4c" transform="translate(205.453125 0)"/>
-     <use xlink:href="#Arial-BoldMT-10" transform="translate(233.234375 0)"/>
-     <use xlink:href="#Arial-BoldMT-48" transform="translate(266.53125 0)"/>
-     <use xlink:href="#Arial-BoldMT-5b" transform="translate(322.140625 0)"/>
-     <use xlink:href="#Arial-BoldMT-53" transform="translate(377.75 0)"/>
-     <use xlink:href="#Arial-BoldMT-48" transform="translate(438.828125 0)"/>
-     <use xlink:href="#Arial-BoldMT-55" transform="translate(494.4375 0)"/>
-     <use xlink:href="#Arial-BoldMT-57" transform="translate(533.359375 0)"/>
+     <use xlink:href="#IBMPlexSans-SmBld-2a"/>
+     <use xlink:href="#IBMPlexSans-SmBld-18" transform="translate(81.59375 0)"/>
+     <use xlink:href="#IBMPlexSans-SmBld-f" transform="translate(140.390625 0)"/>
+     <use xlink:href="#IBMPlexSans-SmBld-17" transform="translate(169.296875 0)"/>
+     <use xlink:href="#IBMPlexSans-SmBld-c" transform="translate(206.703125 0)"/>
+     <use xlink:href="#IBMPlexSans-SmBld-52" transform="translate(234.296875 0)"/>
+     <use xlink:href="#IBMPlexSans-SmBld-6" transform="translate(275.5 0)"/>
+     <use xlink:href="#IBMPlexSans-SmBld-1b" transform="translate(329.796875 0)"/>
+     <use xlink:href="#IBMPlexSans-SmBld-13" transform="translate(384.203125 0)"/>
+     <use xlink:href="#IBMPlexSans-SmBld-6" transform="translate(444.203125 0)"/>
+     <use xlink:href="#IBMPlexSans-SmBld-15" transform="translate(500 0)"/>
+     <use xlink:href="#IBMPlexSans-SmBld-17" transform="translate(539.703125 0)"/>
     </g>
    </g>
    <g id="text_6">
     <g id="patch_78">
-     <path d="M 62.056655 10.443901
-L 128.572655 10.443901
-L 128.572655 0.728513
-L 62.056655 0.728513
+     <path d="M 61.918655 10.623207
+L 128.710655 10.623207
+L 128.710655 0.549207
+L 61.918655 0.549207
 z
 " style="fill: #ffffff"/>
     </g>
     <!-- $B$ as a training target -->
-    <g style="fill: #1f2329" transform="translate(63.643655 7.338901) scale(0.069 -0.069)">
+    <g style="fill: #1f2329" transform="translate(63.505655 7.518207) scale(0.069 -0.069)">
      <defs>
-      <path id="TimesNewRomanPS-ItalicMT-25" d="M 947 4122
-L 991 4238
-L 2503 4238
-Q 2884 4238 3182 4119
-Q 3481 4000 3629 3787
-Q 3778 3575 3778 3338
-Q 3778 2972 3514 2676
-Q 3250 2381 2653 2241
-Q 3038 2097 3219 1859
-Q 3400 1622 3400 1338
-Q 3400 1022 3237 734
-Q 3075 447 2820 287
-Q 2566 128 2206 53
-Q 1950 0 1406 0
-L -147 0
-L -106 116
-Q 138 122 225 163
-Q 350 216 403 303
-Q 478 422 603 847
-L 1363 3413
-Q 1459 3738 1459 3869
-Q 1459 3984 1373 4051
-Q 1288 4119 1047 4119
-Q 994 4119 947 4122
+      <path id="IBMPlexSerif-Italic-1f" d="M -134 0
+L 2118 0
+C 2918 0 3507 742 3507 1434
+C 3507 1875 3258 2182 2816 2304
+L 2829 2336
+C 3469 2509 3872 3002 3872 3610
+C 3872 4179 3520 4467 2925 4467
+L 973 4467
+L 909 4205
+L 1363 4205
+L 384 262
+L -70 262
+L -134 0
 z
-M 1581 2363
-Q 1784 2356 1875 2356
-Q 2525 2356 2842 2639
-Q 3159 2922 3159 3347
-Q 3159 3669 2965 3848
-Q 2772 4028 2347 4028
-Q 2234 4028 2059 3991
-L 1581 2363
+M 1402 2163
+L 2387 2163
+C 2765 2163 2963 1933 2963 1587
+C 2963 1440 2899 1203 2861 1075
+C 2733 608 2387 288 1920 288
+L 934 288
+L 1402 2163
 z
-M 966 275
-Q 1303 231 1494 231
-Q 1981 231 2357 525
-Q 2734 819 2734 1322
-Q 2734 1706 2501 1922
-Q 2269 2138 1750 2138
-Q 1650 2138 1506 2128
-L 966 275
+M 1901 4179
+L 2803 4179
+C 3181 4179 3334 3949 3334 3674
+C 3334 3526 3270 3296 3238 3181
+C 3136 2765 2790 2451 2368 2451
+L 1472 2451
+L 1901 4179
 z
 " transform="scale(0.015625)"/>
-      <path id="ArialMT-3" transform="scale(0.015625)"/>
-      <path id="ArialMT-44" d="M 2588 409
-Q 2275 144 1986 34
-Q 1697 -75 1366 -75
-Q 819 -75 525 192
-Q 231 459 231 875
-Q 231 1119 342 1320
-Q 453 1522 633 1644
-Q 813 1766 1038 1828
-Q 1203 1872 1538 1913
-Q 2219 1994 2541 2106
-Q 2544 2222 2544 2253
-Q 2544 2597 2384 2738
-Q 2169 2928 1744 2928
-Q 1347 2928 1158 2789
-Q 969 2650 878 2297
-L 328 2372
-Q 403 2725 575 2942
-Q 747 3159 1072 3276
-Q 1397 3394 1825 3394
-Q 2250 3394 2515 3294
-Q 2781 3194 2906 3042
-Q 3031 2891 3081 2659
-Q 3109 2516 3109 2141
-L 3109 1391
-Q 3109 606 3145 398
-Q 3181 191 3288 0
-L 2700 0
-Q 2613 175 2588 409
+      <path id="IBMPlexSans-3e1" transform="scale(0.015625)"/>
+      <path id="IBMPlexSans-1" d="M 3232 0
+L 3232 448
+L 2854 448
+L 2854 2266
+C 2854 2963 2381 3379 1587 3379
+C 992 3379 595 3085 416 2733
+L 723 2445
+C 902 2746 1165 2938 1562 2938
+C 2086 2938 2342 2682 2342 2214
+L 2342 1888
+L 1690 1888
+C 730 1888 282 1542 282 922
+C 282 307 691 -77 1389 -77
+C 1850 -77 2202 134 2342 538
+L 2374 538
+C 2413 230 2566 0 2944 0
+L 3232 0
 z
-M 2541 1666
-Q 2234 1541 1622 1453
-Q 1275 1403 1131 1340
-Q 988 1278 909 1158
-Q 831 1038 831 891
-Q 831 666 1001 516
-Q 1172 366 1500 366
-Q 1825 366 2078 508
-Q 2331 650 2450 897
-Q 2541 1088 2541 1459
-L 2541 1666
+M 1472 358
+C 1075 358 819 544 819 870
+L 819 1005
+C 819 1325 1082 1504 1664 1504
+L 2342 1504
+L 2342 960
+C 2342 621 1978 358 1472 358
 z
 " transform="scale(0.015625)"/>
-      <path id="ArialMT-56" d="M 197 991
-L 753 1078
-Q 800 744 1014 566
-Q 1228 388 1613 388
-Q 2000 388 2187 545
-Q 2375 703 2375 916
-Q 2375 1106 2209 1216
-Q 2094 1291 1634 1406
-Q 1016 1563 777 1677
-Q 538 1791 414 1992
-Q 291 2194 291 2438
-Q 291 2659 392 2848
-Q 494 3038 669 3163
-Q 800 3259 1026 3326
-Q 1253 3394 1513 3394
-Q 1903 3394 2198 3281
-Q 2494 3169 2634 2976
-Q 2775 2784 2828 2463
-L 2278 2388
-Q 2241 2644 2061 2787
-Q 1881 2931 1553 2931
-Q 1166 2931 1000 2803
-Q 834 2675 834 2503
-Q 834 2394 903 2306
-Q 972 2216 1119 2156
-Q 1203 2125 1616 2013
-Q 2213 1853 2448 1751
-Q 2684 1650 2818 1456
-Q 2953 1263 2953 975
-Q 2953 694 2789 445
-Q 2625 197 2315 61
-Q 2006 -75 1616 -75
-Q 969 -75 630 194
-Q 291 463 197 991
+      <path id="IBMPlexSans-16" d="M 1536 -77
+C 2291 -77 2758 314 2758 954
+C 2758 1453 2477 1773 1747 1882
+L 1491 1920
+C 1082 1984 858 2112 858 2432
+C 858 2746 1082 2944 1504 2944
+C 1926 2944 2208 2746 2355 2541
+L 2694 2848
+C 2426 3181 2074 3379 1542 3379
+C 870 3379 365 3059 365 2406
+C 365 1792 819 1542 1427 1453
+L 1690 1414
+C 2125 1350 2266 1152 2266 896
+C 2266 557 2010 358 1574 358
+C 1158 358 851 544 595 864
+L 230 570
+C 525 179 928 -77 1536 -77
 z
 " transform="scale(0.015625)"/>
-      <path id="ArialMT-57" d="M 1650 503
-L 1731 6
-Q 1494 -44 1306 -44
-Q 1000 -44 831 53
-Q 663 150 594 308
-Q 525 466 525 972
-L 525 2881
-L 113 2881
-L 113 3319
-L 525 3319
-L 525 4141
-L 1084 4478
-L 1084 3319
-L 1650 3319
-L 1650 2881
-L 1084 2881
-L 1084 941
-Q 1084 700 1114 631
-Q 1144 563 1211 522
-Q 1278 481 1403 481
-Q 1497 481 1650 503
+      <path id="IBMPlexSans-17" d="M 1914 0
+L 1914 448
+L 1242 448
+L 1242 2854
+L 1965 2854
+L 1965 3302
+L 1242 3302
+L 1242 4218
+L 781 4218
+L 781 3603
+C 781 3379 710 3302 493 3302
+L 186 3302
+L 186 2854
+L 730 2854
+L 730 544
+C 730 224 922 0 1274 0
+L 1914 0
 z
 " transform="scale(0.015625)"/>
-      <path id="ArialMT-55" d="M 416 0
-L 416 3319
-L 922 3319
-L 922 2816
-Q 1116 3169 1280 3281
-Q 1444 3394 1641 3394
-Q 1925 3394 2219 3213
-L 2025 2691
-Q 1819 2813 1613 2813
-Q 1428 2813 1281 2702
-Q 1134 2591 1072 2394
-Q 978 2094 978 1738
-L 978 0
-L 416 0
+      <path id="IBMPlexSans-15" d="M 1056 0
+L 1056 2240
+C 1056 2554 1389 2790 1939 2790
+L 2240 2790
+L 2240 3302
+L 2042 3302
+C 1504 3302 1203 3008 1088 2694
+L 1056 2694
+L 1056 3302
+L 544 3302
+L 544 0
+L 1056 0
 z
 " transform="scale(0.015625)"/>
-      <path id="ArialMT-4c" d="M 425 3934
-L 425 4581
-L 988 4581
-L 988 3934
-L 425 3934
+      <path id="IBMPlexSans-c" d="M 800 4077
+C 1018 4077 1114 4192 1114 4365
+L 1114 4448
+C 1114 4621 1018 4736 800 4736
+C 582 4736 486 4621 486 4448
+L 486 4365
+C 486 4192 582 4077 800 4077
 z
-M 425 0
-L 425 3319
-L 988 3319
-L 988 0
-L 425 0
-z
-" transform="scale(0.015625)"/>
-      <path id="ArialMT-51" d="M 422 0
-L 422 3319
-L 928 3319
-L 928 2847
-Q 1294 3394 1984 3394
-Q 2284 3394 2536 3286
-Q 2788 3178 2913 3003
-Q 3038 2828 3088 2588
-Q 3119 2431 3119 2041
-L 3119 0
-L 2556 0
-L 2556 2019
-Q 2556 2363 2490 2533
-Q 2425 2703 2258 2804
-Q 2091 2906 1866 2906
-Q 1506 2906 1245 2678
-Q 984 2450 984 1813
-L 984 0
-L 422 0
+M 544 0
+L 1056 0
+L 1056 3302
+L 544 3302
+L 544 0
 z
 " transform="scale(0.015625)"/>
-      <path id="ArialMT-4a" d="M 319 -275
-L 866 -356
-Q 900 -609 1056 -725
-Q 1266 -881 1628 -881
-Q 2019 -881 2231 -725
-Q 2444 -569 2519 -288
-Q 2563 -116 2559 434
-Q 2191 0 1641 0
-Q 956 0 581 494
-Q 206 988 206 1678
-Q 206 2153 378 2554
-Q 550 2956 876 3175
-Q 1203 3394 1644 3394
-Q 2231 3394 2613 2919
-L 2613 3319
-L 3131 3319
-L 3131 450
-Q 3131 -325 2973 -648
-Q 2816 -972 2473 -1159
-Q 2131 -1347 1631 -1347
-Q 1038 -1347 672 -1080
-Q 306 -813 319 -275
-z
-M 784 1719
-Q 784 1066 1043 766
-Q 1303 466 1694 466
-Q 2081 466 2343 764
-Q 2606 1063 2606 1700
-Q 2606 2309 2336 2618
-Q 2066 2928 1684 2928
-Q 1309 2928 1046 2623
-Q 784 2319 784 1719
+      <path id="IBMPlexSans-11" d="M 1056 0
+L 1056 2291
+C 1056 2714 1453 2918 1862 2918
+C 2355 2918 2611 2618 2611 2029
+L 2611 0
+L 3123 0
+L 3123 2118
+C 3123 2918 2694 3379 2016 3379
+C 1523 3379 1242 3136 1082 2765
+L 1056 2765
+L 1056 3302
+L 544 3302
+L 544 0
+L 1056 0
 z
 " transform="scale(0.015625)"/>
-      <path id="ArialMT-48" d="M 2694 1069
-L 3275 997
-Q 3138 488 2766 206
-Q 2394 -75 1816 -75
-Q 1088 -75 661 373
-Q 234 822 234 1631
-Q 234 2469 665 2931
-Q 1097 3394 1784 3394
-Q 2450 3394 2872 2941
-Q 3294 2488 3294 1666
-Q 3294 1616 3291 1516
-L 816 1516
-Q 847 969 1125 678
-Q 1403 388 1819 388
-Q 2128 388 2347 550
-Q 2566 713 2694 1069
+      <path id="IBMPlexSans-8" d="M 3328 -365
+C 3328 179 2976 512 2157 512
+L 1453 512
+C 1152 512 947 563 947 762
+C 947 966 1165 1075 1382 1133
+C 1478 1114 1594 1101 1702 1101
+C 2458 1101 2950 1568 2950 2240
+C 2950 2592 2810 2886 2573 3091
+L 2573 3302
+L 3200 3302
+L 3200 3750
+L 2707 3750
+C 2432 3750 2323 3565 2323 3309
+L 2323 3251
+C 2144 3334 1933 3379 1696 3379
+C 947 3379 454 2912 454 2240
+C 454 1779 685 1414 1075 1229
+L 1075 1203
+C 742 1120 506 960 506 627
+C 506 403 614 256 800 166
+L 800 96
+C 474 6 275 -186 275 -544
+C 275 -1062 698 -1357 1728 -1357
+C 2790 -1357 3328 -1043 3328 -365
 z
-M 847 1978
-L 2700 1978
-Q 2663 2397 2488 2606
-Q 2219 2931 1791 2931
-Q 1403 2931 1139 2672
-Q 875 2413 847 1978
+M 2848 -403
+C 2848 -762 2515 -941 1946 -941
+L 1472 -941
+C 954 -941 755 -704 755 -416
+C 755 -211 851 -64 1062 32
+L 2163 32
+C 2675 32 2848 -141 2848 -403
+z
+M 1702 1510
+C 1267 1510 992 1715 992 2150
+L 992 2330
+C 992 2765 1267 2970 1702 2970
+C 2138 2970 2413 2765 2413 2330
+L 2413 2150
+C 2413 1715 2138 1510 1702 1510
+z
+" transform="scale(0.015625)"/>
+      <path id="IBMPlexSans-6" d="M 1786 -77
+C 2406 -77 2880 230 3091 678
+L 2726 941
+C 2554 576 2234 371 1818 371
+C 1203 371 838 800 838 1370
+L 838 1523
+L 3213 1523
+L 3213 1766
+C 3213 2701 2669 3379 1786 3379
+C 890 3379 301 2701 301 1651
+C 301 602 890 -77 1786 -77
+z
+M 1786 2950
+C 2310 2950 2662 2560 2662 1978
+L 2662 1907
+L 838 1907
+L 838 1952
+C 838 2528 1229 2950 1786 2950
 z
 " transform="scale(0.015625)"/>
      </defs>
-     <use xlink:href="#TimesNewRomanPS-ItalicMT-25" transform="translate(0 0.421875)"/>
-     <use xlink:href="#ArialMT-3" transform="translate(61.083984 0.421875)"/>
-     <use xlink:href="#ArialMT-44" transform="translate(88.867188 0.421875)"/>
-     <use xlink:href="#ArialMT-56" transform="translate(144.482422 0.421875)"/>
-     <use xlink:href="#ArialMT-3" transform="translate(194.482422 0.421875)"/>
-     <use xlink:href="#ArialMT-44" transform="translate(222.265625 0.421875)"/>
-     <use xlink:href="#ArialMT-3" transform="translate(277.880859 0.421875)"/>
-     <use xlink:href="#ArialMT-57" transform="translate(305.664062 0.421875)"/>
-     <use xlink:href="#ArialMT-55" transform="translate(333.447266 0.421875)"/>
-     <use xlink:href="#ArialMT-44" transform="translate(366.748047 0.421875)"/>
-     <use xlink:href="#ArialMT-4c" transform="translate(422.363281 0.421875)"/>
-     <use xlink:href="#ArialMT-51" transform="translate(444.580078 0.421875)"/>
-     <use xlink:href="#ArialMT-4c" transform="translate(500.195312 0.421875)"/>
-     <use xlink:href="#ArialMT-51" transform="translate(522.412109 0.421875)"/>
-     <use xlink:href="#ArialMT-4a" transform="translate(578.027344 0.421875)"/>
-     <use xlink:href="#ArialMT-3" transform="translate(633.642578 0.421875)"/>
-     <use xlink:href="#ArialMT-57" transform="translate(661.425781 0.421875)"/>
-     <use xlink:href="#ArialMT-44" transform="translate(689.208984 0.421875)"/>
-     <use xlink:href="#ArialMT-55" transform="translate(744.824219 0.421875)"/>
-     <use xlink:href="#ArialMT-4a" transform="translate(778.125 0.421875)"/>
-     <use xlink:href="#ArialMT-48" transform="translate(833.740234 0.421875)"/>
-     <use xlink:href="#ArialMT-57" transform="translate(889.355469 0.421875)"/>
+     <use xlink:href="#IBMPlexSerif-Italic-1f"/>
+     <use xlink:href="#IBMPlexSans-3e1" transform="translate(61.699936 0)"/>
+     <use xlink:href="#IBMPlexSans-1" transform="translate(85.299911 0)"/>
+     <use xlink:href="#IBMPlexSans-16" transform="translate(138.69986 0)"/>
+     <use xlink:href="#IBMPlexSans-3e1" transform="translate(187.399811 0)"/>
+     <use xlink:href="#IBMPlexSans-1" transform="translate(210.999786 0)"/>
+     <use xlink:href="#IBMPlexSans-3e1" transform="translate(264.399734 0)"/>
+     <use xlink:href="#IBMPlexSans-17" transform="translate(287.99971 0)"/>
+     <use xlink:href="#IBMPlexSans-15" transform="translate(323.09967 0)"/>
+     <use xlink:href="#IBMPlexSans-1" transform="translate(359.799637 0)"/>
+     <use xlink:href="#IBMPlexSans-c" transform="translate(413.199585 0)"/>
+     <use xlink:href="#IBMPlexSans-11" transform="translate(438.199554 0)"/>
+     <use xlink:href="#IBMPlexSans-c" transform="translate(494.999496 0)"/>
+     <use xlink:href="#IBMPlexSans-11" transform="translate(519.999466 0)"/>
+     <use xlink:href="#IBMPlexSans-8" transform="translate(576.799408 0)"/>
+     <use xlink:href="#IBMPlexSans-3e1" transform="translate(629.599365 0)"/>
+     <use xlink:href="#IBMPlexSans-17" transform="translate(653.199341 0)"/>
+     <use xlink:href="#IBMPlexSans-1" transform="translate(688.299301 0)"/>
+     <use xlink:href="#IBMPlexSans-15" transform="translate(741.699249 0)"/>
+     <use xlink:href="#IBMPlexSans-8" transform="translate(778.399216 0)"/>
+     <use xlink:href="#IBMPlexSans-6" transform="translate(831.199173 0)"/>
+     <use xlink:href="#IBMPlexSans-17" transform="translate(886.099121 0)"/>
     </g>
    </g>
    <g id="text_7">
     <g id="patch_79">
-     <path d="M 321.290948 10.410951
-L 364.415948 10.410951
-L 364.415948 0.761463
-L 321.290948 0.761463
+     <path d="M 321.359948 10.623207
+L 364.346948 10.623207
+L 364.346948 0.549207
+L 321.359948 0.549207
 z
 " style="fill: #ffffff"/>
     </g>
     <!-- $B$ as an input -->
-    <g style="fill: #1f2329" transform="translate(322.877948 7.371851) scale(0.069 -0.069)">
+    <g style="fill: #1f2329" transform="translate(322.946948 7.518207) scale(0.069 -0.069)">
      <defs>
-      <path id="ArialMT-53" d="M 422 -1272
-L 422 3319
-L 934 3319
-L 934 2888
-Q 1116 3141 1344 3267
-Q 1572 3394 1897 3394
-Q 2322 3394 2647 3175
-Q 2972 2956 3137 2557
-Q 3303 2159 3303 1684
-Q 3303 1175 3120 767
-Q 2938 359 2589 142
-Q 2241 -75 1856 -75
-Q 1575 -75 1351 44
-Q 1128 163 984 344
-L 984 -1272
-L 422 -1272
+      <path id="IBMPlexSans-13" d="M 544 -1280
+L 1056 -1280
+L 1056 538
+L 1082 538
+C 1280 128 1594 -77 2048 -77
+C 2874 -77 3392 595 3392 1651
+C 3392 2707 2874 3379 2048 3379
+C 1594 3379 1254 3181 1082 2765
+L 1056 2765
+L 1056 3302
+L 544 3302
+L 544 -1280
 z
-M 931 1641
-Q 931 1000 1190 694
-Q 1450 388 1819 388
-Q 2194 388 2461 705
-Q 2728 1022 2728 1688
-Q 2728 2322 2467 2637
-Q 2206 2953 1844 2953
-Q 1484 2953 1207 2617
-Q 931 2281 931 1641
+M 1907 384
+C 1440 384 1056 627 1056 1056
+L 1056 2285
+C 1056 2650 1440 2918 1907 2918
+C 2483 2918 2842 2522 2842 1933
+L 2842 1370
+C 2842 781 2483 384 1907 384
 z
 " transform="scale(0.015625)"/>
-      <path id="ArialMT-58" d="M 2597 0
-L 2597 488
-Q 2209 -75 1544 -75
-Q 1250 -75 995 37
-Q 741 150 617 320
-Q 494 491 444 738
-Q 409 903 409 1263
-L 409 3319
-L 972 3319
-L 972 1478
-Q 972 1038 1006 884
-Q 1059 663 1231 536
-Q 1403 409 1656 409
-Q 1909 409 2131 539
-Q 2353 669 2445 892
-Q 2538 1116 2538 1541
-L 2538 3319
-L 3100 3319
-L 3100 0
-L 2597 0
+      <path id="IBMPlexSans-18" d="M 2579 0
+L 3091 0
+L 3091 3302
+L 2579 3302
+L 2579 1018
+C 2579 582 2182 384 1779 384
+C 1286 384 1024 685 1024 1274
+L 1024 3302
+L 512 3302
+L 512 1184
+C 512 384 947 -77 1626 -77
+C 2176 -77 2426 224 2554 538
+L 2579 538
+L 2579 0
 z
 " transform="scale(0.015625)"/>
      </defs>
-     <use xlink:href="#TimesNewRomanPS-ItalicMT-25" transform="translate(0 0.421875)"/>
-     <use xlink:href="#ArialMT-3" transform="translate(61.083984 0.421875)"/>
-     <use xlink:href="#ArialMT-44" transform="translate(88.867188 0.421875)"/>
-     <use xlink:href="#ArialMT-56" transform="translate(144.482422 0.421875)"/>
-     <use xlink:href="#ArialMT-3" transform="translate(194.482422 0.421875)"/>
-     <use xlink:href="#ArialMT-44" transform="translate(222.265625 0.421875)"/>
-     <use xlink:href="#ArialMT-51" transform="translate(277.880859 0.421875)"/>
-     <use xlink:href="#ArialMT-3" transform="translate(333.496094 0.421875)"/>
-     <use xlink:href="#ArialMT-4c" transform="translate(361.279297 0.421875)"/>
-     <use xlink:href="#ArialMT-51" transform="translate(383.496094 0.421875)"/>
-     <use xlink:href="#ArialMT-53" transform="translate(439.111328 0.421875)"/>
-     <use xlink:href="#ArialMT-58" transform="translate(494.726562 0.421875)"/>
-     <use xlink:href="#ArialMT-57" transform="translate(550.341797 0.421875)"/>
+     <use xlink:href="#IBMPlexSerif-Italic-1f"/>
+     <use xlink:href="#IBMPlexSans-3e1" transform="translate(61.699936 0)"/>
+     <use xlink:href="#IBMPlexSans-1" transform="translate(85.299911 0)"/>
+     <use xlink:href="#IBMPlexSans-16" transform="translate(138.69986 0)"/>
+     <use xlink:href="#IBMPlexSans-3e1" transform="translate(187.399811 0)"/>
+     <use xlink:href="#IBMPlexSans-1" transform="translate(210.999786 0)"/>
+     <use xlink:href="#IBMPlexSans-11" transform="translate(264.399734 0)"/>
+     <use xlink:href="#IBMPlexSans-3e1" transform="translate(321.199677 0)"/>
+     <use xlink:href="#IBMPlexSans-c" transform="translate(344.799652 0)"/>
+     <use xlink:href="#IBMPlexSans-11" transform="translate(369.799622 0)"/>
+     <use xlink:href="#IBMPlexSans-13" transform="translate(426.599564 0)"/>
+     <use xlink:href="#IBMPlexSans-18" transform="translate(484.599503 0)"/>
+     <use xlink:href="#IBMPlexSans-17" transform="translate(541.399445 0)"/>
     </g>
    </g>
    <g id="text_8">
     <!-- A -->
-    <g style="fill: #1f2329" transform="translate(17.837414 33.312551) scale(0.079 -0.079)">
+    <g style="fill: #1f2329" transform="translate(17.730023 33.634414) scale(0.079 -0.079)">
      <defs>
-      <path id="TimesNewRomanPS-ItalicMT-24" d="M 3297 4334
-L 2975 809
-Q 2950 563 2950 484
-Q 2950 359 2997 294
-Q 3056 203 3157 159
-Q 3259 116 3500 116
-L 3466 0
-L 1797 0
-L 1831 116
-L 1903 116
-Q 2106 116 2234 203
-Q 2325 263 2375 400
-Q 2409 497 2441 856
-L 2491 1394
-L 1278 1394
-L 847 809
-Q 700 613 662 527
-Q 625 441 625 366
-Q 625 266 706 194
-Q 788 122 975 116
-L 941 0
-L -313 0
-L -278 116
-Q -47 125 129 270
-Q 306 416 656 891
-L 3188 4334
-L 3297 4334
+      <path id="IBMPlexSerif-Italic-1e" d="M -352 0
+L 877 0
+L 941 262
+L 448 262
+L 1126 1478
+L 2720 1478
+L 2803 262
+L 2317 262
+L 2253 0
+L 3603 0
+L 3667 262
+L 3334 262
+L 3021 4467
+L 2483 4467
+L 45 262
+L -288 262
+L -352 0
 z
-M 2678 3294
-L 1450 1622
-L 2516 1622
-L 2678 3294
+M 2522 3955
+L 2560 3955
+L 2707 1754
+L 1274 1754
+L 2522 3955
 z
 " transform="scale(0.015625)"/>
      </defs>
-     <use xlink:href="#TimesNewRomanPS-ItalicMT-24"/>
+     <use xlink:href="#IBMPlexSerif-Italic-1e"/>
     </g>
    </g>
    <g id="text_9">
     <!-- World DiT -->
-    <g style="fill: #1f2329" transform="translate(29.827879 61.009698) scale(0.064 -0.064)">
+    <g style="fill: #1f2329" transform="translate(29.962879 61.145448) scale(0.064 -0.064)">
      <defs>
-      <path id="ArialMT-3a" d="M 1294 0
-L 78 4581
-L 700 4581
-L 1397 1578
-Q 1509 1106 1591 641
-Q 1766 1375 1797 1488
-L 2669 4581
-L 3400 4581
-L 4056 2263
-Q 4303 1400 4413 641
-Q 4500 1075 4641 1638
-L 5359 4581
-L 5969 4581
-L 4713 0
-L 4128 0
-L 3163 3491
-Q 3041 3928 3019 4028
-Q 2947 3713 2884 3491
-L 1913 0
-L 1294 0
+      <path id="IBMPlexSans-34" d="M 1811 0
+L 2406 2227
+L 2829 3866
+L 2842 3866
+L 3251 2227
+L 3834 0
+L 4429 0
+L 5574 4467
+L 5024 4467
+L 4518 2317
+L 4134 653
+L 4115 653
+L 3699 2317
+L 3155 4467
+L 2541 4467
+L 1978 2317
+L 1562 646
+L 1549 646
+L 1178 2317
+L 698 4467
+L 128 4467
+L 1216 0
+L 1811 0
 z
 " transform="scale(0.015625)"/>
-      <path id="ArialMT-52" d="M 213 1659
-Q 213 2581 725 3025
-Q 1153 3394 1769 3394
-Q 2453 3394 2887 2945
-Q 3322 2497 3322 1706
-Q 3322 1066 3130 698
-Q 2938 331 2570 128
-Q 2203 -75 1769 -75
-Q 1072 -75 642 372
-Q 213 819 213 1659
+      <path id="IBMPlexSans-12" d="M 1792 -77
+C 2675 -77 3283 602 3283 1651
+C 3283 2701 2675 3379 1792 3379
+C 909 3379 301 2701 301 1651
+C 301 602 909 -77 1792 -77
 z
-M 791 1659
-Q 791 1022 1069 705
-Q 1347 388 1769 388
-Q 2188 388 2466 706
-Q 2744 1025 2744 1678
-Q 2744 2294 2464 2611
-Q 2184 2928 1769 2928
-Q 1347 2928 1069 2612
-Q 791 2297 791 1659
+M 1792 378
+C 1242 378 851 717 851 1414
+L 851 1888
+C 851 2586 1242 2925 1792 2925
+C 2342 2925 2733 2586 2733 1888
+L 2733 1414
+C 2733 717 2342 378 1792 378
 z
 " transform="scale(0.015625)"/>
-      <path id="ArialMT-4f" d="M 409 0
-L 409 4581
-L 972 4581
-L 972 0
-L 409 0
+      <path id="IBMPlexSans-f" d="M 1542 0
+L 1542 448
+L 1056 448
+L 1056 4736
+L 544 4736
+L 544 531
+C 544 224 736 0 1088 0
+L 1542 0
 z
 " transform="scale(0.015625)"/>
-      <path id="ArialMT-47" d="M 2575 0
-L 2575 419
-Q 2259 -75 1647 -75
-Q 1250 -75 917 144
-Q 584 363 401 755
-Q 219 1147 219 1656
-Q 219 2153 384 2558
-Q 550 2963 881 3178
-Q 1213 3394 1622 3394
-Q 1922 3394 2156 3267
-Q 2391 3141 2538 2938
-L 2538 4581
-L 3097 4581
-L 3097 0
-L 2575 0
+      <path id="IBMPlexSans-5" d="M 2656 0
+L 3168 0
+L 3168 4736
+L 2656 4736
+L 2656 2765
+L 2630 2765
+C 2458 3181 2118 3379 1664 3379
+C 838 3379 320 2707 320 1651
+C 320 595 838 -77 1664 -77
+C 2118 -77 2432 128 2630 538
+L 2656 538
+L 2656 0
 z
-M 797 1656
-Q 797 1019 1065 703
-Q 1334 388 1700 388
-Q 2069 388 2326 689
-Q 2584 991 2584 1609
-Q 2584 2291 2321 2609
-Q 2059 2928 1675 2928
-Q 1300 2928 1048 2622
-Q 797 2316 797 1656
+M 1805 384
+C 1229 384 870 781 870 1370
+L 870 1933
+C 870 2522 1229 2918 1805 2918
+C 2272 2918 2656 2650 2656 2285
+L 2656 1056
+C 2656 627 2272 384 1805 384
 z
 " transform="scale(0.015625)"/>
-      <path id="ArialMT-27" d="M 494 0
-L 494 4581
-L 2072 4581
-Q 2606 4581 2888 4516
-Q 3281 4425 3559 4188
-Q 3922 3881 4101 3404
-Q 4281 2928 4281 2316
-Q 4281 1794 4159 1391
-Q 4038 988 3847 723
-Q 3656 459 3429 307
-Q 3203 156 2883 78
-Q 2563 0 2147 0
-L 494 0
+      <path id="IBMPlexSans-21" d="M 595 0
+L 2093 0
+C 3206 0 3923 742 3923 2234
+C 3923 3725 3206 4467 2093 4467
+L 595 4467
+L 595 0
 z
-M 1100 541
-L 2078 541
-Q 2531 541 2789 625
-Q 3047 709 3200 863
-Q 3416 1078 3536 1442
-Q 3656 1806 3656 2325
-Q 3656 3044 3420 3430
-Q 3184 3816 2847 3947
-Q 2603 4041 2063 4041
-L 1100 4041
-L 1100 541
+M 1133 474
+L 1133 3994
+L 2093 3994
+C 2829 3994 3347 3482 3347 2598
+L 3347 1869
+C 3347 986 2829 474 2093 474
+L 1133 474
 z
 " transform="scale(0.015625)"/>
-      <path id="ArialMT-37" d="M 1659 0
-L 1659 4041
-L 150 4041
-L 150 4581
-L 3781 4581
-L 3781 4041
-L 2266 4041
-L 2266 0
-L 1659 0
+      <path id="IBMPlexSans-31" d="M 3520 3994
+L 3520 4467
+L 141 4467
+L 141 3994
+L 1562 3994
+L 1562 0
+L 2099 0
+L 2099 3994
+L 3520 3994
 z
 " transform="scale(0.015625)"/>
      </defs>
-     <use xlink:href="#ArialMT-3a"/>
-     <use xlink:href="#ArialMT-52" transform="translate(92.578125 0)"/>
-     <use xlink:href="#ArialMT-55" transform="translate(148.1875 0)"/>
-     <use xlink:href="#ArialMT-4f" transform="translate(181.484375 0)"/>
-     <use xlink:href="#ArialMT-47" transform="translate(203.703125 0)"/>
-     <use xlink:href="#ArialMT-3" transform="translate(259.3125 0)"/>
-     <use xlink:href="#ArialMT-27" transform="translate(287.09375 0)"/>
-     <use xlink:href="#ArialMT-4c" transform="translate(359.3125 0)"/>
-     <use xlink:href="#ArialMT-37" transform="translate(381.53125 0)"/>
+     <use xlink:href="#IBMPlexSans-34"/>
+     <use xlink:href="#IBMPlexSans-12" transform="translate(87.59375 0)"/>
+     <use xlink:href="#IBMPlexSans-15" transform="translate(143.59375 0)"/>
+     <use xlink:href="#IBMPlexSans-f" transform="translate(180.296875 0)"/>
+     <use xlink:href="#IBMPlexSans-5" transform="translate(207.5 0)"/>
+     <use xlink:href="#IBMPlexSans-3e1" transform="translate(265.5 0)"/>
+     <use xlink:href="#IBMPlexSans-21" transform="translate(289.09375 0)"/>
+     <use xlink:href="#IBMPlexSans-c" transform="translate(356.1875 0)"/>
+     <use xlink:href="#IBMPlexSans-31" transform="translate(381.1875 0)"/>
     </g>
    </g>
    <g id="text_10">
     <!-- Action expert -->
-    <g style="fill: #1f2329" transform="translate(25.315879 86.496767) scale(0.064 -0.064)">
+    <g style="fill: #1f2329" transform="translate(24.778879 86.632517) scale(0.064 -0.064)">
      <defs>
-      <path id="ArialMT-24" d="M -9 0
-L 1750 4581
-L 2403 4581
-L 4278 0
-L 3588 0
-L 3053 1388
-L 1138 1388
-L 634 0
-L -9 0
+      <path id="IBMPlexSans-1e" d="M 3955 0
+L 2394 4467
+L 1709 4467
+L 147 0
+L 691 0
+L 1139 1318
+L 2944 1318
+L 3392 0
+L 3955 0
 z
-M 1313 1881
-L 2866 1881
-L 2388 3150
-Q 2169 3728 2063 4100
-Q 1975 3659 1816 3225
-L 1313 1881
-z
-" transform="scale(0.015625)"/>
-      <path id="ArialMT-46" d="M 2588 1216
-L 3141 1144
-Q 3050 572 2676 248
-Q 2303 -75 1759 -75
-Q 1078 -75 664 370
-Q 250 816 250 1647
-Q 250 2184 428 2587
-Q 606 2991 970 3192
-Q 1334 3394 1763 3394
-Q 2303 3394 2647 3120
-Q 2991 2847 3088 2344
-L 2541 2259
-Q 2463 2594 2264 2762
-Q 2066 2931 1784 2931
-Q 1359 2931 1093 2626
-Q 828 2322 828 1663
-Q 828 994 1084 691
-Q 1341 388 1753 388
-Q 2084 388 2306 591
-Q 2528 794 2588 1216
+M 2810 1792
+L 1267 1792
+L 2022 3968
+L 2054 3968
+L 2810 1792
 z
 " transform="scale(0.015625)"/>
-      <path id="ArialMT-5b" d="M 47 0
-L 1259 1725
-L 138 3319
-L 841 3319
-L 1350 2541
-Q 1494 2319 1581 2169
-Q 1719 2375 1834 2534
-L 2394 3319
-L 3066 3319
-L 1919 1756
-L 3153 0
-L 2463 0
-L 1781 1031
-L 1600 1309
-L 728 0
-L 47 0
+      <path id="IBMPlexSans-4" d="M 1773 -77
+C 2400 -77 2829 230 3040 704
+L 2669 954
+C 2490 576 2189 378 1773 378
+C 1165 378 851 794 851 1370
+L 851 1933
+C 851 2509 1165 2925 1773 2925
+C 2176 2925 2458 2726 2579 2387
+L 3008 2605
+C 2816 3059 2426 3379 1773 3379
+C 845 3379 301 2707 301 1651
+C 301 595 845 -77 1773 -77
+z
+" transform="scale(0.015625)"/>
+      <path id="IBMPlexSans-1b" d="M 134 0
+L 704 0
+L 1632 1293
+L 1651 1293
+L 2509 0
+L 3110 0
+L 1920 1702
+L 3085 3302
+L 2515 3302
+L 1645 2074
+L 1626 2074
+L 787 3302
+L 186 3302
+L 1357 1664
+L 134 0
 z
 " transform="scale(0.015625)"/>
      </defs>
-     <use xlink:href="#ArialMT-24"/>
-     <use xlink:href="#ArialMT-46" transform="translate(66.703125 0)"/>
-     <use xlink:href="#ArialMT-57" transform="translate(116.703125 0)"/>
-     <use xlink:href="#ArialMT-4c" transform="translate(144.484375 0)"/>
-     <use xlink:href="#ArialMT-52" transform="translate(166.703125 0)"/>
-     <use xlink:href="#ArialMT-51" transform="translate(222.3125 0)"/>
-     <use xlink:href="#ArialMT-3" transform="translate(277.921875 0)"/>
-     <use xlink:href="#ArialMT-48" transform="translate(305.703125 0)"/>
-     <use xlink:href="#ArialMT-5b" transform="translate(361.3125 0)"/>
-     <use xlink:href="#ArialMT-53" transform="translate(411.3125 0)"/>
-     <use xlink:href="#ArialMT-48" transform="translate(466.921875 0)"/>
-     <use xlink:href="#ArialMT-55" transform="translate(522.53125 0)"/>
-     <use xlink:href="#ArialMT-57" transform="translate(555.828125 0)"/>
+     <use xlink:href="#IBMPlexSans-1e"/>
+     <use xlink:href="#IBMPlexSans-4" transform="translate(64.09375 0)"/>
+     <use xlink:href="#IBMPlexSans-17" transform="translate(114.390625 0)"/>
+     <use xlink:href="#IBMPlexSans-c" transform="translate(149.484375 0)"/>
+     <use xlink:href="#IBMPlexSans-12" transform="translate(174.484375 0)"/>
+     <use xlink:href="#IBMPlexSans-11" transform="translate(230.484375 0)"/>
+     <use xlink:href="#IBMPlexSans-3e1" transform="translate(287.28125 0)"/>
+     <use xlink:href="#IBMPlexSans-6" transform="translate(310.875 0)"/>
+     <use xlink:href="#IBMPlexSans-1b" transform="translate(364.578125 0)"/>
+     <use xlink:href="#IBMPlexSans-13" transform="translate(415.28125 0)"/>
+     <use xlink:href="#IBMPlexSans-6" transform="translate(473.28125 0)"/>
+     <use xlink:href="#IBMPlexSans-15" transform="translate(528.1875 0)"/>
+     <use xlink:href="#IBMPlexSans-17" transform="translate(565.296875 0)"/>
     </g>
    </g>
    <g id="text_11">
     <!-- B -->
-    <g style="fill: #1f2329" transform="translate(86.966724 33.312551) scale(0.079 -0.079)">
-     <use xlink:href="#TimesNewRomanPS-ItalicMT-25"/>
+    <g style="fill: #1f2329" transform="translate(86.942037 33.634414) scale(0.079 -0.079)">
+     <use xlink:href="#IBMPlexSerif-Italic-1f"/>
     </g>
    </g>
    <g id="text_12">
     <!-- align -->
-    <g style="fill: #5a606a" transform="translate(77.857759 57.589314) scale(0.06 -0.06)">
-     <use xlink:href="#ArialMT-44"/>
-     <use xlink:href="#ArialMT-4f" transform="translate(55.609375 0)"/>
-     <use xlink:href="#ArialMT-4c" transform="translate(77.828125 0)"/>
-     <use xlink:href="#ArialMT-4a" transform="translate(100.046875 0)"/>
-     <use xlink:href="#ArialMT-51" transform="translate(155.65625 0)"/>
+    <g style="fill: #5a606a" transform="translate(77.857759 57.716638) scale(0.06 -0.06)">
+     <use xlink:href="#IBMPlexSans-1"/>
+     <use xlink:href="#IBMPlexSans-f" transform="translate(53.40625 0)"/>
+     <use xlink:href="#IBMPlexSans-c" transform="translate(80.609375 0)"/>
+     <use xlink:href="#IBMPlexSans-8" transform="translate(105.609375 0)"/>
+     <use xlink:href="#IBMPlexSans-11" transform="translate(158.40625 0)"/>
     </g>
    </g>
    <g id="text_13">
     <!-- λ -->
-    <g style="fill: #1f2329" transform="translate(80.33657 52.340722) scale(0.079 -0.079)">
+    <g style="fill: #1f2329" transform="translate(80.167461 52.662431) scale(0.079 -0.079)">
      <defs>
-      <path id="TimesNewRomanPS-ItalicMT-21c" d="M 353 0
-L -200 0
-L 1747 2800
-L 1756 3328
-Q 1756 3806 1661 3945
-Q 1566 4084 1419 4084
-Q 1138 4084 1047 3609
-L 934 3609
-Q 975 3978 1139 4211
-Q 1303 4444 1525 4444
-Q 1722 4444 1817 4283
-Q 1913 4122 1913 3716
-Q 1913 3669 1909 3588
-L 1825 950
-Q 1822 903 1822 866
-Q 1822 328 2159 328
-Q 2447 328 2497 700
-L 2609 700
-Q 2606 384 2464 173
-Q 2322 -38 2084 -38
-Q 1663 -38 1663 519
-Q 1663 550 1669 728
-L 1716 1981
-L 353 0
+      <path id="IBMPlexSerif-Italic-236" d="M -288 0
+L 352 0
+L 1613 2765
+L 1664 2765
+L 1773 314
+C 1786 32 1920 -77 2125 -77
+C 2266 -77 2387 -32 2560 128
+L 2880 435
+L 2758 589
+L 2374 301
+L 2298 339
+C 2285 454 2266 595 2253 723
+L 1920 3898
+C 1850 4589 1568 4787 1107 4787
+L 941 4787
+L 826 4320
+L 966 4320
+C 1210 4320 1370 4224 1472 3776
+L 1600 3206
+L -288 0
 z
 " transform="scale(0.015625)"/>
      </defs>
-     <use xlink:href="#TimesNewRomanPS-ItalicMT-21c"/>
+     <use xlink:href="#IBMPlexSerif-Italic-236"/>
     </g>
    </g>
    <g id="text_14">
     <!-- A -->
-    <g style="fill: #1f2329" transform="translate(202.880518 33.312551) scale(0.079 -0.079)">
-     <use xlink:href="#TimesNewRomanPS-ItalicMT-24"/>
+    <g style="fill: #1f2329" transform="translate(202.773127 33.634414) scale(0.079 -0.079)">
+     <use xlink:href="#IBMPlexSerif-Italic-1e"/>
     </g>
    </g>
    <g id="text_15">
     <!-- B -->
-    <g style="fill: #1f2329" transform="translate(286.673621 33.312551) scale(0.079 -0.079)">
-     <use xlink:href="#TimesNewRomanPS-ItalicMT-25"/>
+    <g style="fill: #1f2329" transform="translate(286.648933 33.634414) scale(0.079 -0.079)">
+     <use xlink:href="#IBMPlexSerif-Italic-1f"/>
     </g>
    </g>
    <g id="text_16">
     <!-- + -->
-    <g style="fill: #1f2329" transform="translate(245.028624 44.335298) scale(0.074 -0.074)">
+    <g style="fill: #1f2329" transform="translate(244.969655 44.492259) scale(0.074 -0.074)">
      <defs>
-      <path id="ArialMT-e" d="M 1603 741
-L 1603 1997
-L 356 1997
-L 356 2522
-L 1603 2522
-L 1603 3769
-L 2134 3769
-L 2134 2522
-L 3381 2522
-L 3381 1997
-L 2134 1997
-L 2134 741
-L 1603 741
+      <path id="IBMPlexSans-8e" d="M 2163 397
+L 2163 1734
+L 3411 1734
+L 3411 2170
+L 2163 2170
+L 2163 3507
+L 1677 3507
+L 1677 2170
+L 429 2170
+L 429 1734
+L 1677 1734
+L 1677 397
+L 2163 397
 z
 " transform="scale(0.015625)"/>
      </defs>
-     <use xlink:href="#ArialMT-e"/>
+     <use xlink:href="#IBMPlexSans-8e"/>
     </g>
    </g>
    <g id="text_17">
     <!-- P -->
-    <g style="fill: #1f2329" transform="translate(228.991576 40.429115) scale(0.07 -0.07)">
+    <g style="fill: #1f2329" transform="translate(229.08892 40.71431) scale(0.07 -0.07)">
      <defs>
-      <path id="TimesNewRomanPS-ItalicMT-33" d="M 1000 4238
-L 2669 4238
-Q 3325 4238 3650 3955
-Q 3975 3672 3975 3266
-Q 3975 2944 3769 2641
-Q 3563 2338 3156 2148
-Q 2750 1959 2278 1959
-Q 1984 1959 1531 2066
-L 1194 909
-Q 1075 497 1075 366
-Q 1075 266 1159 200
-Q 1244 134 1563 116
-L 1531 0
-L -153 0
-L -119 116
-Q 213 116 342 230
-Q 472 344 622 859
-L 1322 3272
-Q 1447 3706 1447 3853
-Q 1447 3963 1358 4034
-Q 1269 4106 966 4122
-L 1000 4238
+      <path id="IBMPlexSerif-Italic-2d" d="M -134 0
+L 1446 0
+L 1510 262
+L 928 262
+L 1382 2074
+L 2349 2074
+C 3654 2074 3872 3187 3872 3622
+C 3872 4160 3507 4467 2899 4467
+L 973 4467
+L 909 4205
+L 1363 4205
+L 384 262
+L -70 262
+L -134 0
 z
-M 1584 2263
-Q 1938 2172 2153 2172
-Q 2494 2172 2773 2312
-Q 3053 2453 3211 2734
-Q 3369 3016 3369 3319
-Q 3369 3634 3175 3818
-Q 2981 4003 2588 4003
-Q 2375 4003 2072 3950
-L 1584 2263
+M 1901 4179
+L 2829 4179
+C 3174 4179 3341 3962 3341 3654
+C 3341 3488 3264 3226 3238 3117
+C 3130 2682 2790 2362 2362 2362
+L 1453 2362
+L 1901 4179
 z
 " transform="scale(0.015625)"/>
      </defs>
-     <use xlink:href="#TimesNewRomanPS-ItalicMT-33"/>
+     <use xlink:href="#IBMPlexSerif-Italic-2d"/>
     </g>
    </g>
    <g id="text_18">
     <!-- A -->
-    <g style="fill: #1f2329" transform="translate(231.740932 41.586409) scale(0.06 -0.06)">
-     <use xlink:href="#TimesNewRomanPS-ItalicMT-24"/>
+    <g style="fill: #1f2329" transform="translate(231.65937 41.830862) scale(0.06 -0.06)">
+     <use xlink:href="#IBMPlexSerif-Italic-1e"/>
     </g>
    </g>
    <g id="text_19">
     <!-- P -->
-    <g style="fill: #1f2329" transform="translate(257.620886 40.429115) scale(0.07 -0.07)">
-     <use xlink:href="#TimesNewRomanPS-ItalicMT-33"/>
+    <g style="fill: #1f2329" transform="translate(257.71823 40.71431) scale(0.07 -0.07)">
+     <use xlink:href="#IBMPlexSerif-Italic-2d"/>
     </g>
    </g>
    <g id="text_20">
     <!-- B -->
-    <g style="fill: #1f2329" transform="translate(260.370242 41.586409) scale(0.06 -0.06)">
-     <use xlink:href="#TimesNewRomanPS-ItalicMT-25"/>
+    <g style="fill: #1f2329" transform="translate(260.351492 41.830862) scale(0.06 -0.06)">
+     <use xlink:href="#IBMPlexSerif-Italic-1f"/>
     </g>
    </g>
    <g id="text_21">
     <!-- World DiT -->
-    <g style="fill: #1f2329" transform="translate(233.026155 61.009698) scale(0.064 -0.064)">
-     <use xlink:href="#ArialMT-3a"/>
-     <use xlink:href="#ArialMT-52" transform="translate(92.578125 0)"/>
-     <use xlink:href="#ArialMT-55" transform="translate(148.1875 0)"/>
-     <use xlink:href="#ArialMT-4f" transform="translate(181.484375 0)"/>
-     <use xlink:href="#ArialMT-47" transform="translate(203.703125 0)"/>
-     <use xlink:href="#ArialMT-3" transform="translate(259.3125 0)"/>
-     <use xlink:href="#ArialMT-27" transform="translate(287.09375 0)"/>
-     <use xlink:href="#ArialMT-4c" transform="translate(359.3125 0)"/>
-     <use xlink:href="#ArialMT-37" transform="translate(381.53125 0)"/>
+    <g style="fill: #1f2329" transform="translate(233.161155 61.145448) scale(0.064 -0.064)">
+     <use xlink:href="#IBMPlexSans-34"/>
+     <use xlink:href="#IBMPlexSans-12" transform="translate(87.59375 0)"/>
+     <use xlink:href="#IBMPlexSans-15" transform="translate(143.59375 0)"/>
+     <use xlink:href="#IBMPlexSans-f" transform="translate(180.296875 0)"/>
+     <use xlink:href="#IBMPlexSans-5" transform="translate(207.5 0)"/>
+     <use xlink:href="#IBMPlexSans-3e1" transform="translate(265.5 0)"/>
+     <use xlink:href="#IBMPlexSans-21" transform="translate(289.09375 0)"/>
+     <use xlink:href="#IBMPlexSans-c" transform="translate(356.1875 0)"/>
+     <use xlink:href="#IBMPlexSans-31" transform="translate(381.1875 0)"/>
     </g>
    </g>
    <g id="text_22">
     <!-- Action expert -->
-    <g style="fill: #1f2329" transform="translate(228.514155 86.496767) scale(0.064 -0.064)">
-     <use xlink:href="#ArialMT-24"/>
-     <use xlink:href="#ArialMT-46" transform="translate(66.703125 0)"/>
-     <use xlink:href="#ArialMT-57" transform="translate(116.703125 0)"/>
-     <use xlink:href="#ArialMT-4c" transform="translate(144.484375 0)"/>
-     <use xlink:href="#ArialMT-52" transform="translate(166.703125 0)"/>
-     <use xlink:href="#ArialMT-51" transform="translate(222.3125 0)"/>
-     <use xlink:href="#ArialMT-3" transform="translate(277.921875 0)"/>
-     <use xlink:href="#ArialMT-48" transform="translate(305.703125 0)"/>
-     <use xlink:href="#ArialMT-5b" transform="translate(361.3125 0)"/>
-     <use xlink:href="#ArialMT-53" transform="translate(411.3125 0)"/>
-     <use xlink:href="#ArialMT-48" transform="translate(466.921875 0)"/>
-     <use xlink:href="#ArialMT-55" transform="translate(522.53125 0)"/>
-     <use xlink:href="#ArialMT-57" transform="translate(555.828125 0)"/>
+    <g style="fill: #1f2329" transform="translate(227.977155 86.632517) scale(0.064 -0.064)">
+     <use xlink:href="#IBMPlexSans-1e"/>
+     <use xlink:href="#IBMPlexSans-4" transform="translate(64.09375 0)"/>
+     <use xlink:href="#IBMPlexSans-17" transform="translate(114.390625 0)"/>
+     <use xlink:href="#IBMPlexSans-c" transform="translate(149.484375 0)"/>
+     <use xlink:href="#IBMPlexSans-12" transform="translate(174.484375 0)"/>
+     <use xlink:href="#IBMPlexSans-11" transform="translate(230.484375 0)"/>
+     <use xlink:href="#IBMPlexSans-3e1" transform="translate(287.28125 0)"/>
+     <use xlink:href="#IBMPlexSans-6" transform="translate(310.875 0)"/>
+     <use xlink:href="#IBMPlexSans-1b" transform="translate(364.578125 0)"/>
+     <use xlink:href="#IBMPlexSans-13" transform="translate(415.28125 0)"/>
+     <use xlink:href="#IBMPlexSans-6" transform="translate(473.28125 0)"/>
+     <use xlink:href="#IBMPlexSans-15" transform="translate(528.1875 0)"/>
+     <use xlink:href="#IBMPlexSans-17" transform="translate(565.296875 0)"/>
     </g>
    </g>
    <g id="text_23">
     <!-- A -->
-    <g style="fill: #1f2329" transform="translate(312.509828 33.312551) scale(0.079 -0.079)">
-     <use xlink:href="#TimesNewRomanPS-ItalicMT-24"/>
+    <g style="fill: #1f2329" transform="translate(312.402437 33.634414) scale(0.079 -0.079)">
+     <use xlink:href="#IBMPlexSerif-Italic-1e"/>
     </g>
    </g>
    <g id="text_24">
     <!-- B -->
-    <g style="fill: #1f2329" transform="translate(368.371897 33.312551) scale(0.079 -0.079)">
-     <use xlink:href="#TimesNewRomanPS-ItalicMT-25"/>
+    <g style="fill: #1f2329" transform="translate(368.347209 33.634414) scale(0.079 -0.079)">
+     <use xlink:href="#IBMPlexSerif-Italic-1f"/>
     </g>
    </g>
    <g id="text_25">
     <!-- World DiT -->
-    <g style="fill: #1f2329" transform="translate(328.689948 54.376078) scale(0.064 -0.064)">
-     <use xlink:href="#ArialMT-3a"/>
-     <use xlink:href="#ArialMT-52" transform="translate(92.578125 0)"/>
-     <use xlink:href="#ArialMT-55" transform="translate(148.1875 0)"/>
-     <use xlink:href="#ArialMT-4f" transform="translate(181.484375 0)"/>
-     <use xlink:href="#ArialMT-47" transform="translate(203.703125 0)"/>
-     <use xlink:href="#ArialMT-3" transform="translate(259.3125 0)"/>
-     <use xlink:href="#ArialMT-27" transform="translate(287.09375 0)"/>
-     <use xlink:href="#ArialMT-4c" transform="translate(359.3125 0)"/>
-     <use xlink:href="#ArialMT-37" transform="translate(381.53125 0)"/>
+    <g style="fill: #1f2329" transform="translate(328.824948 54.511828) scale(0.064 -0.064)">
+     <use xlink:href="#IBMPlexSans-34"/>
+     <use xlink:href="#IBMPlexSans-12" transform="translate(87.59375 0)"/>
+     <use xlink:href="#IBMPlexSans-15" transform="translate(143.59375 0)"/>
+     <use xlink:href="#IBMPlexSans-f" transform="translate(180.296875 0)"/>
+     <use xlink:href="#IBMPlexSans-5" transform="translate(207.5 0)"/>
+     <use xlink:href="#IBMPlexSans-3e1" transform="translate(265.5 0)"/>
+     <use xlink:href="#IBMPlexSans-21" transform="translate(289.09375 0)"/>
+     <use xlink:href="#IBMPlexSans-c" transform="translate(356.1875 0)"/>
+     <use xlink:href="#IBMPlexSans-31" transform="translate(381.1875 0)"/>
     </g>
    </g>
    <g id="text_26">
     <!-- last $k$ layers -->
-    <g style="fill: #5a606a" transform="translate(327.163448 68.907703) scale(0.06 -0.06)">
+    <g style="fill: #5a606a" transform="translate(326.773448 69.063621) scale(0.06 -0.06)">
      <defs>
-      <path id="TimesNewRomanPS-ItalicMT-4e" d="M 1831 4444
-L 944 1372
-L 1300 1675
-Q 1884 2169 2059 2406
-Q 2116 2484 2116 2525
-Q 2116 2553 2097 2578
-Q 2078 2603 2023 2618
-Q 1969 2634 1831 2634
-L 1722 2634
-L 1756 2753
-L 3122 2753
-L 3091 2634
-Q 2856 2622 2686 2561
-Q 2516 2500 2356 2381
-Q 2041 2147 1941 2056
-L 1672 1819
-Q 1741 1594 1841 1191
-Q 2009 522 2069 397
-Q 2128 272 2191 272
-Q 2244 272 2316 325
-Q 2478 444 2663 703
-L 2772 625
-Q 2431 197 2250 61
-Q 2069 -75 1919 -75
-Q 1788 -75 1716 28
-Q 1591 213 1300 1481
-L 872 1109
-L 550 0
-L 63 0
-L 1100 3566
-L 1188 3869
-Q 1203 3947 1203 4006
-Q 1203 4081 1145 4131
-Q 1088 4181 978 4181
-Q 906 4181 750 4150
-L 750 4259
-L 1831 4444
+      <path id="IBMPlexSerif-Italic-e" d="M 2317 -77
+C 2522 -77 2637 26 2918 358
+L 3386 902
+L 3232 1024
+L 2541 333
+L 2477 333
+L 1875 1446
+C 2285 1626 3085 2131 3085 2829
+C 3085 3155 2918 3379 2560 3379
+C 1958 3379 1574 2746 1190 2042
+L 1139 2061
+L 1862 4864
+L 710 4621
+L 659 4397
+L 1235 4397
+L 134 0
+L 646 0
+L 890 966
+C 1139 1952 1920 2970 2381 2970
+C 2509 2970 2586 2899 2586 2726
+C 2586 2336 2170 1792 1363 1376
+L 1958 186
+C 2074 -38 2195 -77 2317 -77
 z
 " transform="scale(0.015625)"/>
-      <path id="ArialMT-5c" d="M 397 -1278
-L 334 -750
-Q 519 -800 656 -800
-Q 844 -800 956 -737
-Q 1069 -675 1141 -563
-Q 1194 -478 1313 -144
-Q 1328 -97 1363 -6
-L 103 3319
-L 709 3319
-L 1400 1397
-Q 1534 1031 1641 628
-Q 1738 1016 1872 1384
-L 2581 3319
-L 3144 3319
-L 1881 -56
-Q 1678 -603 1566 -809
-Q 1416 -1088 1222 -1217
-Q 1028 -1347 759 -1347
-Q 597 -1347 397 -1278
+      <path id="IBMPlexSans-1c" d="M 1779 1056
+L 1600 518
+L 1568 518
+L 1414 1056
+L 621 3302
+L 109 3302
+L 1344 -128
+L 1094 -832
+L 576 -832
+L 576 -1280
+L 838 -1280
+C 1325 -1280 1459 -1165 1606 -768
+L 3085 3302
+L 2579 3302
+L 1779 1056
 z
 " transform="scale(0.015625)"/>
      </defs>
-     <use xlink:href="#ArialMT-4f" transform="translate(0 0.421875)"/>
-     <use xlink:href="#ArialMT-44" transform="translate(22.216797 0.421875)"/>
-     <use xlink:href="#ArialMT-56" transform="translate(77.832031 0.421875)"/>
-     <use xlink:href="#ArialMT-57" transform="translate(127.832031 0.421875)"/>
-     <use xlink:href="#ArialMT-3" transform="translate(155.615234 0.421875)"/>
-     <use xlink:href="#TimesNewRomanPS-ItalicMT-4e" transform="translate(183.398438 0.421875)"/>
-     <use xlink:href="#ArialMT-3" transform="translate(227.783203 0.421875)"/>
-     <use xlink:href="#ArialMT-4f" transform="translate(255.566406 0.421875)"/>
-     <use xlink:href="#ArialMT-44" transform="translate(277.783203 0.421875)"/>
-     <use xlink:href="#ArialMT-5c" transform="translate(333.398438 0.421875)"/>
-     <use xlink:href="#ArialMT-48" transform="translate(383.398438 0.421875)"/>
-     <use xlink:href="#ArialMT-55" transform="translate(439.013672 0.421875)"/>
-     <use xlink:href="#ArialMT-56" transform="translate(472.314453 0.421875)"/>
+     <use xlink:href="#IBMPlexSans-f"/>
+     <use xlink:href="#IBMPlexSans-1" transform="translate(27.199982 0)"/>
+     <use xlink:href="#IBMPlexSans-16" transform="translate(80.59993 0)"/>
+     <use xlink:href="#IBMPlexSans-17" transform="translate(129.299881 0)"/>
+     <use xlink:href="#IBMPlexSans-3e1" transform="translate(164.399841 0)"/>
+     <use xlink:href="#IBMPlexSerif-Italic-e" transform="translate(187.999817 0)"/>
+     <use xlink:href="#IBMPlexSans-3e1" transform="translate(240.999771 0)"/>
+     <use xlink:href="#IBMPlexSans-f" transform="translate(264.599747 0)"/>
+     <use xlink:href="#IBMPlexSans-1" transform="translate(291.799728 0)"/>
+     <use xlink:href="#IBMPlexSans-1c" transform="translate(345.199677 0)"/>
+     <use xlink:href="#IBMPlexSans-6" transform="translate(395.099625 0)"/>
+     <use xlink:href="#IBMPlexSans-15" transform="translate(449.999573 0)"/>
+     <use xlink:href="#IBMPlexSans-16" transform="translate(486.699539 0)"/>
     </g>
    </g>
    <g id="text_27">
     <!-- Action expert -->
-    <g style="fill: #1f2329" transform="translate(324.177948 86.496767) scale(0.064 -0.064)">
-     <use xlink:href="#ArialMT-24"/>
-     <use xlink:href="#ArialMT-46" transform="translate(66.703125 0)"/>
-     <use xlink:href="#ArialMT-57" transform="translate(116.703125 0)"/>
-     <use xlink:href="#ArialMT-4c" transform="translate(144.484375 0)"/>
-     <use xlink:href="#ArialMT-52" transform="translate(166.703125 0)"/>
-     <use xlink:href="#ArialMT-51" transform="translate(222.3125 0)"/>
-     <use xlink:href="#ArialMT-3" transform="translate(277.921875 0)"/>
-     <use xlink:href="#ArialMT-48" transform="translate(305.703125 0)"/>
-     <use xlink:href="#ArialMT-5b" transform="translate(361.3125 0)"/>
-     <use xlink:href="#ArialMT-53" transform="translate(411.3125 0)"/>
-     <use xlink:href="#ArialMT-48" transform="translate(466.921875 0)"/>
-     <use xlink:href="#ArialMT-55" transform="translate(522.53125 0)"/>
-     <use xlink:href="#ArialMT-57" transform="translate(555.828125 0)"/>
+    <g style="fill: #1f2329" transform="translate(323.640948 86.632517) scale(0.064 -0.064)">
+     <use xlink:href="#IBMPlexSans-1e"/>
+     <use xlink:href="#IBMPlexSans-4" transform="translate(64.09375 0)"/>
+     <use xlink:href="#IBMPlexSans-17" transform="translate(114.390625 0)"/>
+     <use xlink:href="#IBMPlexSans-c" transform="translate(149.484375 0)"/>
+     <use xlink:href="#IBMPlexSans-12" transform="translate(174.484375 0)"/>
+     <use xlink:href="#IBMPlexSans-11" transform="translate(230.484375 0)"/>
+     <use xlink:href="#IBMPlexSans-3e1" transform="translate(287.28125 0)"/>
+     <use xlink:href="#IBMPlexSans-6" transform="translate(310.875 0)"/>
+     <use xlink:href="#IBMPlexSans-1b" transform="translate(364.578125 0)"/>
+     <use xlink:href="#IBMPlexSans-13" transform="translate(415.28125 0)"/>
+     <use xlink:href="#IBMPlexSans-6" transform="translate(473.28125 0)"/>
+     <use xlink:href="#IBMPlexSans-15" transform="translate(528.1875 0)"/>
+     <use xlink:href="#IBMPlexSans-17" transform="translate(565.296875 0)"/>
     </g>
    </g>
    <g id="text_28">
     <!-- A -->
-    <g style="fill: #1f2329" transform="translate(400.492586 33.312551) scale(0.079 -0.079)">
-     <use xlink:href="#TimesNewRomanPS-ItalicMT-24"/>
+    <g style="fill: #1f2329" transform="translate(400.385196 33.634414) scale(0.079 -0.079)">
+     <use xlink:href="#IBMPlexSerif-Italic-1e"/>
     </g>
    </g>
    <g id="text_29">
     <!-- B -->
-    <g style="fill: #1f2329" transform="translate(471.716724 33.312551) scale(0.079 -0.079)">
-     <use xlink:href="#TimesNewRomanPS-ItalicMT-25"/>
+    <g style="fill: #1f2329" transform="translate(471.692037 33.634414) scale(0.079 -0.079)">
+     <use xlink:href="#IBMPlexSerif-Italic-1f"/>
     </g>
    </g>
    <g id="text_30">
     <!-- World-A -->
-    <g style="fill: #1f2329" transform="translate(404.674414 61.009698) scale(0.064 -0.064)">
+    <g style="fill: #1f2329" transform="translate(404.412414 61.145448) scale(0.064 -0.064)">
      <defs>
-      <path id="ArialMT-10" d="M 203 1375
-L 203 1941
-L 1931 1941
-L 1931 1375
-L 203 1375
+      <path id="IBMPlexSans-52" d="M 2112 1670
+L 2112 2221
+L 442 2221
+L 442 1670
+L 2112 1670
 z
 " transform="scale(0.015625)"/>
      </defs>
-     <use xlink:href="#ArialMT-3a"/>
-     <use xlink:href="#ArialMT-52" transform="translate(92.578125 0)"/>
-     <use xlink:href="#ArialMT-55" transform="translate(148.1875 0)"/>
-     <use xlink:href="#ArialMT-4f" transform="translate(181.484375 0)"/>
-     <use xlink:href="#ArialMT-47" transform="translate(203.703125 0)"/>
-     <use xlink:href="#ArialMT-10" transform="translate(259.3125 0)"/>
-     <use xlink:href="#ArialMT-24" transform="translate(292.609375 0)"/>
+     <use xlink:href="#IBMPlexSans-34"/>
+     <use xlink:href="#IBMPlexSans-12" transform="translate(87.59375 0)"/>
+     <use xlink:href="#IBMPlexSans-15" transform="translate(143.59375 0)"/>
+     <use xlink:href="#IBMPlexSans-f" transform="translate(180.296875 0)"/>
+     <use xlink:href="#IBMPlexSans-5" transform="translate(207.5 0)"/>
+     <use xlink:href="#IBMPlexSans-52" transform="translate(265.5 0)"/>
+     <use xlink:href="#IBMPlexSans-1e" transform="translate(303.40625 0)"/>
     </g>
    </g>
    <g id="text_31">
     <!-- World-B -->
-    <g style="fill: #1f2329" transform="translate(449.364069 61.009698) scale(0.064 -0.064)">
+    <g style="fill: #1f2329" transform="translate(448.999569 61.145448) scale(0.064 -0.064)">
      <defs>
-      <path id="ArialMT-25" d="M 469 0
-L 469 4581
-L 2188 4581
-Q 2713 4581 3030 4442
-Q 3347 4303 3526 4014
-Q 3706 3725 3706 3409
-Q 3706 3116 3547 2856
-Q 3388 2597 3066 2438
-Q 3481 2316 3704 2022
-Q 3928 1728 3928 1328
-Q 3928 1006 3792 729
-Q 3656 453 3456 303
-Q 3256 153 2954 76
-Q 2653 0 2216 0
-L 469 0
+      <path id="IBMPlexSans-1f" d="M 595 0
+L 2624 0
+C 3283 0 3776 557 3776 1293
+C 3776 2035 3219 2310 2899 2330
+L 2899 2368
+C 3194 2413 3622 2650 3622 3315
+C 3622 4013 3168 4467 2432 4467
+L 595 4467
+L 595 0
 z
-M 1075 2656
-L 2066 2656
-Q 2469 2656 2644 2709
-Q 2875 2778 2992 2937
-Q 3109 3097 3109 3338
-Q 3109 3566 3000 3739
-Q 2891 3913 2687 3977
-Q 2484 4041 1991 4041
-L 1075 4041
-L 1075 2656
+M 1133 2074
+L 2458 2074
+C 2918 2074 3200 1830 3200 1382
+L 3200 1165
+C 3200 717 2918 474 2458 474
+L 1133 474
+L 1133 2074
 z
-M 1075 541
-L 2216 541
-Q 2509 541 2628 563
-Q 2838 600 2978 687
-Q 3119 775 3209 942
-Q 3300 1109 3300 1328
-Q 3300 1584 3169 1773
-Q 3038 1963 2805 2039
-Q 2572 2116 2134 2116
-L 1075 2116
-L 1075 541
+M 1133 3994
+L 2368 3994
+C 2790 3994 3046 3770 3046 3373
+L 3046 3155
+C 3046 2758 2790 2534 2368 2534
+L 1133 2534
+L 1133 3994
 z
 " transform="scale(0.015625)"/>
      </defs>
-     <use xlink:href="#ArialMT-3a"/>
-     <use xlink:href="#ArialMT-52" transform="translate(92.578125 0)"/>
-     <use xlink:href="#ArialMT-55" transform="translate(148.1875 0)"/>
-     <use xlink:href="#ArialMT-4f" transform="translate(181.484375 0)"/>
-     <use xlink:href="#ArialMT-47" transform="translate(203.703125 0)"/>
-     <use xlink:href="#ArialMT-10" transform="translate(259.3125 0)"/>
-     <use xlink:href="#ArialMT-25" transform="translate(292.609375 0)"/>
+     <use xlink:href="#IBMPlexSans-34"/>
+     <use xlink:href="#IBMPlexSans-12" transform="translate(87.59375 0)"/>
+     <use xlink:href="#IBMPlexSans-15" transform="translate(143.59375 0)"/>
+     <use xlink:href="#IBMPlexSans-f" transform="translate(180.296875 0)"/>
+     <use xlink:href="#IBMPlexSans-5" transform="translate(207.5 0)"/>
+     <use xlink:href="#IBMPlexSans-52" transform="translate(265.5 0)"/>
+     <use xlink:href="#IBMPlexSans-1f" transform="translate(305.40625 0)"/>
     </g>
    </g>
    <g id="text_32">
     <!-- Action expert -->
-    <g style="fill: #1f2329" transform="translate(419.841741 86.496767) scale(0.064 -0.064)">
-     <use xlink:href="#ArialMT-24"/>
-     <use xlink:href="#ArialMT-46" transform="translate(66.703125 0)"/>
-     <use xlink:href="#ArialMT-57" transform="translate(116.703125 0)"/>
-     <use xlink:href="#ArialMT-4c" transform="translate(144.484375 0)"/>
-     <use xlink:href="#ArialMT-52" transform="translate(166.703125 0)"/>
-     <use xlink:href="#ArialMT-51" transform="translate(222.3125 0)"/>
-     <use xlink:href="#ArialMT-3" transform="translate(277.921875 0)"/>
-     <use xlink:href="#ArialMT-48" transform="translate(305.703125 0)"/>
-     <use xlink:href="#ArialMT-5b" transform="translate(361.3125 0)"/>
-     <use xlink:href="#ArialMT-53" transform="translate(411.3125 0)"/>
-     <use xlink:href="#ArialMT-48" transform="translate(466.921875 0)"/>
-     <use xlink:href="#ArialMT-55" transform="translate(522.53125 0)"/>
-     <use xlink:href="#ArialMT-57" transform="translate(555.828125 0)"/>
+    <g style="fill: #1f2329" transform="translate(419.304741 86.632517) scale(0.064 -0.064)">
+     <use xlink:href="#IBMPlexSans-1e"/>
+     <use xlink:href="#IBMPlexSans-4" transform="translate(64.09375 0)"/>
+     <use xlink:href="#IBMPlexSans-17" transform="translate(114.390625 0)"/>
+     <use xlink:href="#IBMPlexSans-c" transform="translate(149.484375 0)"/>
+     <use xlink:href="#IBMPlexSans-12" transform="translate(174.484375 0)"/>
+     <use xlink:href="#IBMPlexSans-11" transform="translate(230.484375 0)"/>
+     <use xlink:href="#IBMPlexSans-3e1" transform="translate(287.28125 0)"/>
+     <use xlink:href="#IBMPlexSans-6" transform="translate(310.875 0)"/>
+     <use xlink:href="#IBMPlexSans-1b" transform="translate(364.578125 0)"/>
+     <use xlink:href="#IBMPlexSans-13" transform="translate(415.28125 0)"/>
+     <use xlink:href="#IBMPlexSans-6" transform="translate(473.28125 0)"/>
+     <use xlink:href="#IBMPlexSans-15" transform="translate(528.1875 0)"/>
+     <use xlink:href="#IBMPlexSans-17" transform="translate(565.296875 0)"/>
     </g>
    </g>
    <g id="text_33">
     <!-- A -->
-    <g style="fill: #1f2329" transform="translate(98.837414 33.312551) scale(0.079 -0.079)">
-     <use xlink:href="#TimesNewRomanPS-ItalicMT-24"/>
+    <g style="fill: #1f2329" transform="translate(98.730023 33.634414) scale(0.079 -0.079)">
+     <use xlink:href="#IBMPlexSerif-Italic-1e"/>
     </g>
    </g>
    <g id="text_34">
     <!-- $\hat{B}$ -->
-    <g style="fill: #1f2329" transform="translate(155.361345 34.343639) scale(0.079 -0.079)">
+    <g style="fill: #1f2329" transform="translate(155.361345 34.503414) scale(0.079 -0.079)">
      <defs>
-      <path id="STIXGeneral-Regular-200" d="M -480 3245
-L -698 3245
-L -1478 3904
-L -2253 3245
-L -2470 3245
-L -1677 4314
-L -1280 4314
-L -480 3245
-z
-" transform="scale(0.015625)"/>
-      <path id="STIXGeneral-Italic-25" d="M 832 4179
-L 2432 4179
-Q 3763 4179 3763 3219
-Q 3763 2771 3354 2496
-Q 3136 2349 2643 2246
-L 2643 2240
-Q 3450 1997 3450 1280
-Q 3450 653 2973 326
-Q 2496 0 1690 0
-L -51 0
-L -51 102
-Q 211 141 304 230
-Q 397 320 480 614
-L 1254 3405
-Q 1325 3654 1325 3814
-Q 1325 3955 1229 4003
-Q 1133 4051 832 4077
-L 832 4179
-z
-M 1587 2323
-L 1830 2323
-Q 2458 2323 2787 2572
-Q 3117 2822 3117 3296
-Q 3117 3654 2937 3820
-Q 2758 3987 2368 3987
-Q 2221 3987 2166 3977
-Q 2112 3968 2067 3920
-Q 2022 3872 1990 3757
-L 1587 2323
-z
-M 1523 2118
-L 1318 1357
-Q 1094 506 1094 461
-Q 1094 192 1523 192
-Q 2086 192 2422 473
-Q 2758 755 2758 1280
-Q 2758 1568 2636 1773
-Q 2515 1978 2330 2042
-Q 2112 2118 1523 2118
+      <path id="IBMPlexSans-3ab" d="M -320 4896
+L -1030 3981
+L -749 3782
+L 0 4531
+L 749 3782
+L 1030 3981
+L 320 4896
+L -320 4896
 z
 " transform="scale(0.015625)"/>
      </defs>
-     <use xlink:href="#STIXGeneral-Regular-200" transform="translate(60.868736 27.59375)"/>
-     <use xlink:href="#STIXGeneral-Italic-25" transform="translate(0 0.5)"/>
+     <use xlink:href="#IBMPlexSans-3ab" transform="translate(38.518734 23.5)"/>
+     <use xlink:href="#IBMPlexSerif-Italic-1f" transform="translate(0 0.296875)"/>
     </g>
    </g>
    <g id="text_35">
     <!-- + -->
-    <g style="fill: #1f2329" transform="translate(140.98552 44.335298) scale(0.074 -0.074)">
-     <use xlink:href="#ArialMT-e"/>
+    <g style="fill: #1f2329" transform="translate(140.926552 44.492259) scale(0.074 -0.074)">
+     <use xlink:href="#IBMPlexSans-8e"/>
     </g>
    </g>
    <g id="text_36">
     <!-- World DiT -->
-    <g style="fill: #1f2329" transform="translate(128.983052 61.009698) scale(0.064 -0.064)">
-     <use xlink:href="#ArialMT-3a"/>
-     <use xlink:href="#ArialMT-52" transform="translate(92.578125 0)"/>
-     <use xlink:href="#ArialMT-55" transform="translate(148.1875 0)"/>
-     <use xlink:href="#ArialMT-4f" transform="translate(181.484375 0)"/>
-     <use xlink:href="#ArialMT-47" transform="translate(203.703125 0)"/>
-     <use xlink:href="#ArialMT-3" transform="translate(259.3125 0)"/>
-     <use xlink:href="#ArialMT-27" transform="translate(287.09375 0)"/>
-     <use xlink:href="#ArialMT-4c" transform="translate(359.3125 0)"/>
-     <use xlink:href="#ArialMT-37" transform="translate(381.53125 0)"/>
+    <g style="fill: #1f2329" transform="translate(129.118052 61.145448) scale(0.064 -0.064)">
+     <use xlink:href="#IBMPlexSans-34"/>
+     <use xlink:href="#IBMPlexSans-12" transform="translate(87.59375 0)"/>
+     <use xlink:href="#IBMPlexSans-15" transform="translate(143.59375 0)"/>
+     <use xlink:href="#IBMPlexSans-f" transform="translate(180.296875 0)"/>
+     <use xlink:href="#IBMPlexSans-5" transform="translate(207.5 0)"/>
+     <use xlink:href="#IBMPlexSans-3e1" transform="translate(265.5 0)"/>
+     <use xlink:href="#IBMPlexSans-21" transform="translate(289.09375 0)"/>
+     <use xlink:href="#IBMPlexSans-c" transform="translate(356.1875 0)"/>
+     <use xlink:href="#IBMPlexSans-31" transform="translate(381.1875 0)"/>
     </g>
    </g>
    <g id="text_37">
     <!-- Action expert -->
-    <g style="fill: #1f2329" transform="translate(124.471052 86.496767) scale(0.064 -0.064)">
-     <use xlink:href="#ArialMT-24"/>
-     <use xlink:href="#ArialMT-46" transform="translate(66.703125 0)"/>
-     <use xlink:href="#ArialMT-57" transform="translate(116.703125 0)"/>
-     <use xlink:href="#ArialMT-4c" transform="translate(144.484375 0)"/>
-     <use xlink:href="#ArialMT-52" transform="translate(166.703125 0)"/>
-     <use xlink:href="#ArialMT-51" transform="translate(222.3125 0)"/>
-     <use xlink:href="#ArialMT-3" transform="translate(277.921875 0)"/>
-     <use xlink:href="#ArialMT-48" transform="translate(305.703125 0)"/>
-     <use xlink:href="#ArialMT-5b" transform="translate(361.3125 0)"/>
-     <use xlink:href="#ArialMT-53" transform="translate(411.3125 0)"/>
-     <use xlink:href="#ArialMT-48" transform="translate(466.921875 0)"/>
-     <use xlink:href="#ArialMT-55" transform="translate(522.53125 0)"/>
-     <use xlink:href="#ArialMT-57" transform="translate(555.828125 0)"/>
+    <g style="fill: #1f2329" transform="translate(123.934052 86.632517) scale(0.064 -0.064)">
+     <use xlink:href="#IBMPlexSans-1e"/>
+     <use xlink:href="#IBMPlexSans-4" transform="translate(64.09375 0)"/>
+     <use xlink:href="#IBMPlexSans-17" transform="translate(114.390625 0)"/>
+     <use xlink:href="#IBMPlexSans-c" transform="translate(149.484375 0)"/>
+     <use xlink:href="#IBMPlexSans-12" transform="translate(174.484375 0)"/>
+     <use xlink:href="#IBMPlexSans-11" transform="translate(230.484375 0)"/>
+     <use xlink:href="#IBMPlexSans-3e1" transform="translate(287.28125 0)"/>
+     <use xlink:href="#IBMPlexSans-6" transform="translate(310.875 0)"/>
+     <use xlink:href="#IBMPlexSans-1b" transform="translate(364.578125 0)"/>
+     <use xlink:href="#IBMPlexSans-13" transform="translate(415.28125 0)"/>
+     <use xlink:href="#IBMPlexSans-6" transform="translate(473.28125 0)"/>
+     <use xlink:href="#IBMPlexSans-15" transform="translate(528.1875 0)"/>
+     <use xlink:href="#IBMPlexSans-17" transform="translate(565.296875 0)"/>
     </g>
    </g>
    <g id="text_38">
     <!-- no grad -->
-    <g style="fill: #5a606a" transform="translate(166.839181 74.173365) scale(0.06 -0.06)">
-     <use xlink:href="#ArialMT-51"/>
-     <use xlink:href="#ArialMT-52" transform="translate(55.609375 0)"/>
-     <use xlink:href="#ArialMT-3" transform="translate(111.21875 0)"/>
-     <use xlink:href="#ArialMT-4a" transform="translate(139 0)"/>
-     <use xlink:href="#ArialMT-55" transform="translate(194.609375 0)"/>
-     <use xlink:href="#ArialMT-44" transform="translate(227.90625 0)"/>
-     <use xlink:href="#ArialMT-47" transform="translate(283.515625 0)"/>
+    <g style="fill: #5a606a" transform="translate(166.906212 74.30069) scale(0.06 -0.06)">
+     <use xlink:href="#IBMPlexSans-11"/>
+     <use xlink:href="#IBMPlexSans-12" transform="translate(56.796875 0)"/>
+     <use xlink:href="#IBMPlexSans-3e1" transform="translate(112.796875 0)"/>
+     <use xlink:href="#IBMPlexSans-8" transform="translate(136.390625 0)"/>
+     <use xlink:href="#IBMPlexSans-15" transform="translate(189.1875 0)"/>
+     <use xlink:href="#IBMPlexSans-1" transform="translate(225.484375 0)"/>
+     <use xlink:href="#IBMPlexSans-5" transform="translate(278.890625 0)"/>
     </g>
    </g>
    <g id="text_39">
     <!-- B -->
-    <g style="fill: #1f2329" transform="translate(113.152069 58.450482) scale(0.079 -0.079)">
-     <use xlink:href="#TimesNewRomanPS-ItalicMT-25"/>
+    <g style="fill: #1f2329" transform="translate(113.127382 58.772345) scale(0.079 -0.079)">
+     <use xlink:href="#IBMPlexSerif-Italic-1f"/>
     </g>
    </g>
    <g id="text_40">
     <!-- λ -->
-    <g style="fill: #1f2329" transform="translate(99.888294 74.510981) scale(0.079 -0.079)">
-     <use xlink:href="#TimesNewRomanPS-ItalicMT-21c"/>
+    <g style="fill: #1f2329" transform="translate(99.719185 74.83269) scale(0.079 -0.079)">
+     <use xlink:href="#IBMPlexSerif-Italic-236"/>
     </g>
    </g>
    <g id="text_41">
     <!-- align -->
-    <g style="fill: #5a606a" transform="translate(105.735307 74.173365) scale(0.06 -0.06)">
-     <use xlink:href="#ArialMT-44"/>
-     <use xlink:href="#ArialMT-4f" transform="translate(55.609375 0)"/>
-     <use xlink:href="#ArialMT-4c" transform="translate(77.828125 0)"/>
-     <use xlink:href="#ArialMT-4a" transform="translate(100.046875 0)"/>
-     <use xlink:href="#ArialMT-51" transform="translate(155.65625 0)"/>
+    <g style="fill: #5a606a" transform="translate(105.617182 74.30069) scale(0.06 -0.06)">
+     <use xlink:href="#IBMPlexSans-1"/>
+     <use xlink:href="#IBMPlexSans-f" transform="translate(53.40625 0)"/>
+     <use xlink:href="#IBMPlexSans-c" transform="translate(80.609375 0)"/>
+     <use xlink:href="#IBMPlexSans-8" transform="translate(105.609375 0)"/>
+     <use xlink:href="#IBMPlexSans-11" transform="translate(158.40625 0)"/>
     </g>
    </g>
   </g>
