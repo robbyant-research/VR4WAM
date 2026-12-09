@@ -76,9 +76,11 @@ function legend(id, items) {
 }
 
 // =====================================================================================================
-// §2 The world-action model, with hover notes
+// §2 The world-action model (replaced on the page by the paper's Figure 1 vector SVG; kept guarded)
 function drawModel() {
-  const W = 880, H = 250, svg = svgRoot(document.getElementById("fig-model"), W, H, "The world–action model");
+  const host = document.getElementById("fig-model");
+  if (!host) return;
+  const W = 880, H = 250, svg = svgRoot(host, W, H, "The world–action model");
   const defs = el("defs", {}, svg);
   const m = el("marker", { id: "arr", viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto-start-reverse" }, defs);
   el("path", { d: "M0,1 L9,5 L0,9 z", fill: MUTED }, m);
@@ -171,6 +173,21 @@ function chartMeasure() {
     robotwin: MEASURE.robotwin.map(r => ({ p: r[0], label: r[1], second: r[2], coupling: r[3], loss: r[4], clean: r[5], random: r[6] })),
     liberoPlus: MEASURE.liberoPlus.map(r => ({ p: r[0], label: r[1], second: r[2], coupling: r[3], loss: r[4], plus: r[5] })),
   };
+  // Per-view label offsets [dx, dy, text-anchor] for the six single-space circles (matching Paper Fig. 2)
+  const labelPos = {
+    random: {
+      vjepa: [11, 4, "start"], vggt: [11, 4, "start"], dino: [0, -12, "middle"],
+      siglip: [-11, 4, "end"], flux2: [-11, 4, "end"], wan: [11, 4, "start"],
+    },
+    clean: {
+      vjepa: [11, 5, "start"], vggt: [-11, 14, "end"], dino: [-11, 14, "end"],
+      siglip: [0, -12, "middle"], flux2: [-11, 4, "end"], wan: [-11, 4, "end"],
+    },
+    plus: {
+      vjepa: [11, 4, "start"], vggt: [11, 4, "start"], dino: [0, 18, "middle"],
+      siglip: [-11, 4, "end"], flux2: [-11, 4, "end"], wan: [0, -12, "middle"],
+    },
+  };
   // one persistent node per configuration (keyed by label + coupling), moved on toggle
   const nodes = new Map();
   const keyOf = d => d.label + "|" + (d.coupling || "");
@@ -179,10 +196,14 @@ function chartMeasure() {
     if (nodes.has(k)) return;
     const g = el("g", { class: "mark" }, gPts);
     const s = SPACE[d.p];
+    let lbl = null;
     if (d.coupling) el("circle", { r: 5.2, fill: "var(--paper)", stroke: s.color, "stroke-width": 2 }, g);
-    else el("circle", { r: 7, fill: s.fill, stroke: s.color, "stroke-width": 1.5 }, g);
+    else {
+      el("circle", { r: 7, fill: s.fill, stroke: s.color, "stroke-width": 1.5 }, g);
+      lbl = text(g, 11, 4, s.name, { "font-size": 12, "font-weight": 600, fill: INK, style: "pointer-events:none" });
+    }
     el("circle", { r: 11, class: "hit" }, g);
-    nodes.set(k, { g, d });
+    nodes.set(k, { g, d, lbl });
   });
 
   const views = {
@@ -199,17 +220,23 @@ function chartMeasure() {
     });
     yLabel.textContent = view.label;
     rText.textContent = `r = ${view.r.toFixed(2).replace("-", "−")}`;
-    const data = all[view.set], shown = new Set(data.map(keyOf));
+    const data = all[view.set];
     // least-squares fit
     const n = data.length, mx = data.reduce((a, d) => a + d.loss, 0) / n, my = data.reduce((a, d) => a + d[view.f], 0) / n;
     const b = data.reduce((a, d) => a + (d.loss - mx) * (d[view.f] - my), 0) / data.reduce((a, d) => a + (d.loss - mx) ** 2, 0);
     gFit.innerHTML = "";
     el("line", { x1: x(7.6), y1: y(my + b * (7.6 - mx)), x2: x(9.0), y2: y(my + b * (9.0 - mx)), stroke: "var(--soft-line)", "stroke-width": 1.5, "clip-path": "url(#clipM)" }, gFit);
-    nodes.forEach(({ g, d }, k) => {
+    const lp = labelPos[v] || labelPos.random;
+    nodes.forEach(({ g, d, lbl }, k) => {
       const dd = data.find(e => keyOf(e) === k);
       if (!dd) { g.style.opacity = 0; g.style.pointerEvents = "none"; return; }
       g.style.opacity = 1; g.style.pointerEvents = "";
       g.style.transform = `translate(${x(dd.loss)}px, ${y(dd[view.f])}px)`;
+      if (lbl && lp[dd.p]) {
+        lbl.setAttribute("x", lp[dd.p][0]);
+        lbl.setAttribute("y", lp[dd.p][1]);
+        lbl.setAttribute("text-anchor", lp[dd.p][2]);
+      }
       g.onmouseenter = e => Tip.show(e, `<div class="t">${dd.label}${dd.coupling ? ", " + dd.coupling : ""}</div><div class="m">loss ${dd.loss.toFixed(2)} · success ${fmt(dd[view.f])}%</div>`);
       g.onmousemove = e => Tip.move(e);
       g.onmouseleave = () => Tip.hide();
@@ -217,7 +244,7 @@ function chartMeasure() {
   }
   const clip = el("clipPath", { id: "clipM" }, el("defs", {}, svg));
   el("rect", { x: L, y: T, width: W - L - R, height: H - T - B }, clip);
-  update("clean");
+  update("random");
   legend("leg-measure", [
     ...SPACES.map(s => ["", s.fill, s.name]),
     ["ring", MUTED, "two spaces, coupled (color: primary space)"],

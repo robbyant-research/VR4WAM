@@ -23,13 +23,23 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // segmented toggles: <span class="toggle" data-for="name"><button data-v="...">
+  function selectSota(key) {
+    charts.sota.update(key);
+    const tg = document.getElementById("sota-toggle");
+    if (tg) tg.querySelectorAll("button").forEach(x => x.classList.toggle("on", x.dataset.v === key));
+    document.querySelectorAll(".number[data-sota]").forEach(x => x.classList.toggle("on", x.dataset.sota === key));
+  }
   document.querySelectorAll(".toggle").forEach(tg => {
     tg.addEventListener("click", e => {
       const b = e.target.closest("button");
       if (!b) return;
+      if (tg.dataset.for === "sota") { selectSota(b.dataset.v); return; }
       tg.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
       charts[tg.dataset.for].update(b.dataset.v);
     });
+  });
+  document.querySelectorAll(".number[data-sota]").forEach(card => {
+    card.addEventListener("click", () => selectSota(card.dataset.sota));
   });
 
   // reveal figures as they scroll into view
