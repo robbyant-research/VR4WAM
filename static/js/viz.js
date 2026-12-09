@@ -546,16 +546,20 @@ function chartSota() {
     if (cap) cap.textContent = bm.note;
   }
   update(BENCHMARKS[0].key);
-  legend("leg-sota", [["sq", "var(--pub)", "prior methods"], ...OURS.map(o => ["sq", o.color.toLowerCase(), o.name])]);
+  legend("leg-sota", [["sq", "var(--pub)", "prior methods"], ...OURS.map(o => [o.hatch ? "sq hatch" : "sq", o.color.toLowerCase(), o.name])]);
   return { update };
 }
 
 // §6 real robots: successes of `trials` for the tube groups (left axis), a count of folds for towel folding
 // (its own axis on the right)
 function chartReal() {
-  const models = OURS.map(o => [o.key, o.name, o.color.toLowerCase()]);
+  const models = OURS.map(o => [o.key, o.name, o.color.toLowerCase(), !!o.hatch]);
   const W = 880, H = 290, L = 48, R = 10, T = 16, B = 62, GAP = 76, bw = 30;
   const svg = svgRoot(document.getElementById("fig-real"), W, H, "Real-robot results");
+  const defs = el("defs", {}, svg);
+  const pat = el("pattern", { id: "hatch-real", width: 6, height: 6, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" }, defs);
+  el("rect", { width: 6, height: 6, fill: "#7b45c2" }, pat);
+  el("line", { x1: 0, y1: 0, x2: 0, y2: 6, stroke: "#f5a83d", "stroke-width": 2.4 }, pat);
   const rate = REAL.filter(c => c.trials), count = REAL.filter(c => !c.trials);
   const gw = (W - L - R - (count.length ? GAP : 0)) / REAL.length;
   const xR = L + gw * rate.length + GAP;                       // left edge of the count panel
@@ -574,9 +578,9 @@ function chartReal() {
   const group = (c, gx, y, value, label, tip) => {
     text(svg, gx, H - B + 22, c.name, { "text-anchor": "middle", "font-size": 13, fill: INK, "font-weight": 500 });
     text(svg, gx, H - B + 39, c.platform, { "text-anchor": "middle", "font-size": 12, fill: MUTED });
-    models.forEach(([k, name, color], j) => {
+    models.forEach(([k, name, color, hatch], j) => {
       const s = c.values[k], v = value(s), x0 = gx + (j - models.length / 2) * (bw + 6) + 3, g = el("g", {}, svg);
-      el("rect", { x: x0, y: y(v), width: bw, height: y(0) - y(v), rx: 3, fill: color, class: "growbar v" }, g);
+      el("rect", { x: x0, y: y(v), width: bw, height: y(0) - y(v), rx: 3, fill: hatch ? "url(#hatch-real)" : color, class: "growbar v" }, g);
       text(g, x0 + bw / 2, y(v) - 6, label(s), { "text-anchor": "middle", "font-size": 11.5, fill: k === "ff" ? INK : MUTED, "font-weight": k === "ff" ? 700 : 400 });
       hover(g, `<div class="t">${name}</div><div class="m">${tip(s)}</div>`);
     });
@@ -585,5 +589,5 @@ function chartReal() {
     s => `${c.name} (${c.platform}): ${s} of ${c.trials} trials`));
   count.forEach((c, i) => group(c, xR + gw * i + gw / 2, yCount, s => s, s => String(s),
     s => `${c.name} (${c.platform}): ${s} completed folds over three 400 s rollouts`));
-  legend("leg-real", models.map(([k, n, c]) => ["sq", c, n]));
+  legend("leg-real", models.map(([k, n, c, h]) => [h ? "sq hatch" : "sq", c, n]));
 }

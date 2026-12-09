@@ -72,26 +72,27 @@
     <a class="btn" href="https://huggingface.co/Robbyant-Research/VR4WAM" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5zm0 2.28L18.7 8 12 11.72 5.3 8 12 4.28zM5 9.86l6 3.33v6.53l-6-3.33V9.86zm8 9.86v-6.53l6-3.33v6.53l-6 3.33z"/></svg>Models</a>
     <a class="btn" href="#bibtex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h5v5c0 3-1.6 5.2-4.4 6l-.8-1.6C7.6 15.8 8.4 14.6 8.5 13H6V7zm8 0h5v5c0 3-1.6 5.2-4.4 6l-.8-1.6c1.8-.6 2.6-1.8 2.7-3.4H14V7z"/></svg>BibTeX</a>
   </div>
-
-  <div class="teaser wide" id="teaser">
-    <video src="static/videos/teaser.mp4" poster="static/images/teaser-poster.jpg" controls muted playsinline preload="metadata"></video>
-  </div>
 </header>
 
 <!-- ======================= Overview ======================= -->
-<section class="overview col">
-  <p class="lede">Most world–action models inherit the reconstruction latent of a video generator, built to redraw
-    every pixel. We train the same 6B world–action model from scratch across six visual spaces and five two-space
-    couplings—changing nothing but the visual state—and scale the resulting recipe to 24,454 hours of bimanual robot
-    data.</p>
-  <div class="glance" role="note" aria-label="Suggestions at a glance">
-    <div class="glance-title">Suggestions at a Glance</div>
-    <ol class="glance-list">
-      <li><span class="s">S1.</span><span><b>Measure out of domain:</b> the action loss mainly tracks in-domain success, not generalization.</span><a href="#measure">§3</a></li>
-      <li><span class="s">S2.</span><span><b>Represent, don’t reconstruct:</b> representation latents make the better state.</span><a href="#represent">§4</a></li>
-      <li><span class="s">S3.</span><span><b>Align to a second space:</b> it helps as a training target rather than as an input.</span><a href="#align">§5</a></li>
-      <li><span class="s">S4.</span><span><b>Pretrain with the recipe:</b> the choice of state still matters after pretraining on 24,000 hours.</span><a href="#scale">§6</a></li>
-    </ol>
+<section class="overview">
+  <div class="col">
+    <p class="lede">Most world–action models inherit the reconstruction latent of a video generator, built to redraw
+      every pixel. We train the same 6B world–action model from scratch across six visual spaces and five two-space
+      couplings—changing nothing but the visual state—and scale the resulting recipe to 24,454 hours of bimanual robot
+      data.</p>
+    <div class="glance" role="note" aria-label="Suggestions at a glance">
+      <div class="glance-title">Suggestions at a Glance</div>
+      <ol class="glance-list">
+        <li><span class="s">S1.</span><span><b>Measure out of domain:</b> the action loss mainly tracks in-domain success, not generalization.</span><a href="#measure">§3</a></li>
+        <li><span class="s">S2.</span><span><b>Represent, don’t reconstruct:</b> representation latents make the better state.</span><a href="#represent">§4</a></li>
+        <li><span class="s">S3.</span><span><b>Align to a second space:</b> it helps as a training target rather than as an input.</span><a href="#align">§5</a></li>
+        <li><span class="s">S4.</span><span><b>Pretrain with the recipe:</b> the choice of state still matters after pretraining on 24,000 hours.</span><a href="#scale">§6</a></li>
+      </ol>
+    </div>
+  </div>
+  <div class="teaser wide" id="teaser">
+    <video src="static/videos/teaser.mp4" poster="static/images/teaser-poster.jpg" controls muted playsinline preload="metadata"></video>
   </div>
 </section>
 
@@ -286,9 +287,21 @@
       V-JEPA&nbsp;2.1 and Wan VAE in every test: 15/20 vs. 10/20 and 9/20 in domain, 9/20 vs. 6/20 and 4/20 at new
       positions, and 8 vs. 7 and 5 completed towel folds.</p>
   </div>
-  <div class="fig wide reveal photos">
-    <img src="static/images/tube-photos.jpg" width="1600" height="352" loading="lazy" alt="Inserting a test tube into a rack on dual-arm Franka Research 3">
-    <img src="static/images/towel-photos.jpg" width="2724" height="600" loading="lazy" alt="Grasping, folding, and stacking crumpled towels on dual-arm ARX X5">
+  <div class="fig wide reveal real-showcase">
+    <div class="real-strips">
+      <div class="real-item">
+        <div class="real-lbl"><b>Franka Research 3</b> · Tube insertion (unseen embodiment)</div>
+        <img src="static/images/tube-photos.jpg" width="1600" height="352" loading="lazy" alt="Inserting a test tube into a rack on dual-arm Franka Research 3">
+      </div>
+      <div class="real-item">
+        <div class="real-lbl"><b>ARX X5</b> · Crumpled towel folding &amp; stacking</div>
+        <img src="static/images/towel-photos.jpg" width="2724" height="600" loading="lazy" alt="Grasping, folding, and stacking crumpled towels on dual-arm ARX X5">
+      </div>
+    </div>
+    <div class="real-rollout">
+      <div class="real-lbl"><b>ARX X5</b> · Uncut rollout (6×)</div>
+      <video src="static/videos/arx5-towel-6x.mp4" poster="static/images/arx5-towel-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Continuous autonomous 2-towel rollout on dual-arm ARX X5 at 6x speed"></video>
+    </div>
   </div>
   <div class="fig wide reveal">
     <div class="head"><span class="title">Real-robot evaluation</span></div>
@@ -318,31 +331,36 @@
   <p class="kicker">Thanks</p>
   <h2>Acknowledgements</h2>
   <p class="ack">We thank <a href="https://zhanghe3z.github.io/" target="_blank" rel="noopener">Shangzhan Zhang</a>,
-    <a href="https://knightnemo.github.io/" target="_blank" rel="noopener">Siqiao Huang</a>,
+    <a href="https://waynejin0918.github.io/home/" target="_blank" rel="noopener">Weiyang Jin</a>,
     <a href="https://sh17c.top/" target="_blank" rel="noopener">Yihang Chen</a>,
     <a href="https://ygaojiany.github.io/" target="_blank" rel="noopener">Jian Gao</a>,
     <a href="https://go2heart.github.io/" target="_blank" rel="noopener">Yibin Yan</a>,
     <a href="https://curryx-001.github.io/" target="_blank" rel="noopener">Jiaqi Liao</a>,
-    <a href="https://waynejin0918.github.io/home/" target="_blank" rel="noopener">Weiyang Jin</a>,
     <a href="https://yyyybq.github.io/" target="_blank" rel="noopener">Baiqiao Yin</a>,
     <a href="https://tianyinchen56.github.io/" target="_blank" rel="noopener">Yinchen Tian</a>,
+    <a href="https://knightnemo.github.io/" target="_blank" rel="noopener">Siqiao Huang</a>,
     <a href="https://wayrise.github.io/" target="_blank" rel="noopener">Yuran Wang</a>,
     <a href="https://weilixu.com/" target="_blank" rel="noopener">Weili Xu</a>,
     <a href="https://zehongs.github.io/" target="_blank" rel="noopener">Zehong Shen</a>,
+    Chengyi Gao,
     <a href="https://zaychikliu.github.io/" target="_blank" rel="noopener">Feiyang Liu</a>,
-    and <a href="https://qinlei-xie.github.io/" target="_blank" rel="noopener">Qinlei Xie</a> for helpful discussions and
-    feedback.</p>
+    <a href="https://qinlei-xie.github.io/" target="_blank" rel="noopener">Qinlei Xie</a>,
+    and Huan Li for helpful discussions and feedback.</p>
 </section>
 
 <section class="part col" id="bibtex">
   <p class="kicker">Citation</p>
   <h2>BibTeX</h2>
-<pre><code>@article{dong2026exploring,
+  <div class="bib-wrap">
+    <button type="button" class="copy-btn" id="copy-bib" aria-label="Copy BibTeX to clipboard">Copy</button>
+<pre><code id="bib-code">@article{dong2026exploring,
   title   = {Exploring Visual Representations for World--Action Models},
-  author  = {Dong, Jiacheng and Chen, Lin-Zhuo and Xu, Fangyi and Zhang, Jiayi and Zheng, Kecheng and Xu, Yinghao},
+  author  = {Dong, Jiacheng and Chen, Lin-Zhuo and Xu, Fangyi and
+             Zhang, Jiayi and Zheng, Kecheng and Xu, Yinghao},
   journal = {arXiv preprint arXiv:2612.12528},
   year    = {2026}
 }</code></pre>
+  </div>
 </section>
 
 <footer>© 2026 The authors · Last updated December 2026</footer>
