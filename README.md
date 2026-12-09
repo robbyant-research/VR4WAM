@@ -10,7 +10,7 @@
 <p align="center">
   <a href="https://robbyant-research.github.io/VR4WAM/"><img src="https://img.shields.io/badge/Project-Page-blue?style=flat&amp;logo=github" alt="Project Page"></a>
   <a href="https://robbyant-research.github.io/VR4WAM/VR4WAM.pdf"><img src="https://img.shields.io/badge/Paper-PDF-b31b1b?style=flat&amp;logo=adobeacrobatreader&amp;logoColor=white" alt="Paper PDF"></a>
-  <img src="https://img.shields.io/badge/arXiv-coming%20soon-red?style=flat&amp;logo=arxiv" alt="Paper on arXiv: coming soon">
+  <a href="https://arxiv.org/abs/2612.12528"><img src="https://img.shields.io/badge/arXiv-2612.12528-b31b1b?style=flat&amp;logo=arxiv" alt="Paper on arXiv: 2612.12528"></a>
   <a href="https://huggingface.co/Robbyant-Research/VR4WAM"><img src="https://img.shields.io/badge/HuggingFace-Models-orange?style=flat&amp;logo=huggingface" alt="Models on Hugging Face"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=flat" alt="License: MIT"></a>
 </p>
@@ -40,7 +40,7 @@ and the action expert, which reads the world Transformer at every layer, denoise
 
 ## News
 
-- **[2026-12-08]** 🔥 The VR4WAM code, the pretrained and fine-tuned models and the [technical report](https://robbyant-research.github.io/VR4WAM/VR4WAM.pdf) are released.
+- **[2026-12-08]** 🔥 The VR4WAM code, the pretrained and fine-tuned models and the [technical report](https://robbyant-research.github.io/VR4WAM/VR4WAM.pdf) ([arXiv](https://arxiv.org/abs/2612.12528)) are released.
 
 ## What Can Be Combined
 
@@ -518,7 +518,7 @@ If you use VR4WAM, please cite:
   title   = {Exploring Visual Representations for World--Action Models},
   author  = {Dong, Jiacheng and Chen, Lin-Zhuo and Xu, Fangyi and Zhang, Jiayi and
              Zheng, Kecheng and Xu, Yinghao},
-  journal = {arXiv preprint},
+  journal = {arXiv preprint arXiv:2612.12528},
   year    = {2026}
 }
 ```
