@@ -25,14 +25,41 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="static/css/style.css?v=20261209d">
+  <link rel="stylesheet" href="static/css/style.css?v=20261209f">
 </head>
 <body>
 
-<button class="theme-toggle" type="button" aria-label="Switch between light and dark mode" title="Light / dark mode">
+<button class="theme-toggle desktop-theme-toggle" type="button" aria-label="Switch between light and dark mode" title="Light / dark mode">
   <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
   <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
 </button>
+
+<div class="mobile-bar" id="mobile-bar">
+  <div class="mobile-bar-inner">
+    <a class="mobile-brand" href="#overview">VR4WAM</a>
+    <div class="mobile-bar-actions">
+      <button type="button" class="mobile-toc-btn" id="mobile-toc-btn" aria-expanded="false" aria-controls="mobile-toc-menu">
+        <span class="mobile-toc-prefix">On this page:</span>
+        <span class="mobile-toc-cur" id="mobile-toc-cur">Overview</span>
+        <svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 7.5 10 12l4.5-4.5"/></svg>
+      </button>
+      <button class="theme-toggle mobile-theme-toggle" type="button" aria-label="Switch between light and dark mode" title="Light / dark mode">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-toc-menu" id="mobile-toc-menu" hidden aria-label="Mobile contents">
+    <a href="#overview" class="active">Overview</a>
+    <a href="#setup"><span class="num">§2</span>Setup</a>
+    <a href="#measure"><span class="num">§3</span>Evaluation</a>
+    <a href="#represent"><span class="num">§4</span>Single spaces</a>
+    <a href="#align"><span class="num">§5</span>Two spaces</a>
+    <a href="#scale"><span class="num">§6</span>Scale</a>
+    <a href="#faq">FAQ</a>
+    <a href="#bibtex">Citation</a>
+  </nav>
+</div>
 
 <div class="page">
 
@@ -77,7 +104,23 @@
 
 <!-- ======================= Overview ======================= -->
 <section class="overview">
-  <div class="col">
+  <div class="teaser wide" id="teaser">
+    <div class="teaser-frame">
+      <video id="teaser-video" src="static/videos/teaser.mp4" poster="static/images/teaser-poster.jpg" controls playsinline preload="metadata"></video>
+      <button type="button" class="teaser-overlay" id="teaser-play" aria-label="Play 1 minute 41 second overview video with audio">
+        <span class="teaser-play-btn" aria-hidden="true">
+          <span class="teaser-play-circle">
+            <svg viewBox="0 0 24 24"><path d="M8.5 5.6v12.8L19.2 12z"/></svg>
+          </span>
+          <span class="teaser-play-meta">
+            <span class="teaser-play-label">Watch overview</span>
+            <span class="teaser-play-dur">1:41 · with audio</span>
+          </span>
+        </span>
+      </button>
+    </div>
+  </div>
+  <div class="col overview-body">
     <p class="lede">Most world–action models inherit the reconstruction latent of a video generator, built to redraw
       every pixel. We train the same 6B world–action model from scratch across six visual spaces and five two-space
       couplings—changing nothing but the visual state—and scale the resulting recipe to 24,454 hours of bimanual robot
@@ -91,9 +134,6 @@
         <li><span class="s">S4.</span><span><b>Pretrain with the recipe:</b> the choice of state still matters after pretraining on 24,000 hours.</span><a href="#scale">§6</a></li>
       </ol>
     </div>
-  </div>
-  <div class="teaser wide" id="teaser">
-    <video src="static/videos/teaser.mp4" poster="static/images/teaser-poster.jpg" controls muted playsinline preload="metadata"></video>
   </div>
 </section>
 
@@ -125,21 +165,21 @@
   <div class="fig wide reveal">
     <div class="frames rt">
       <div class="grp"><span class="in">RoboTwin 2.0</span> · clean training distribution vs. domain-randomized test</div>
-      <figure><img src="static/images/frames/robotwin_clean.jpg" alt="Clean RoboTwin scene" loading="lazy"><figcaption>Clean</figcaption></figure>
-      <figure><img src="static/images/frames/robotwin_randomized_1.jpg" alt="Randomized RoboTwin scene" loading="lazy"><figcaption>Randomized</figcaption></figure>
-      <figure><img src="static/images/frames/robotwin_randomized_2.jpg" alt="Randomized RoboTwin scene" loading="lazy"><figcaption>Randomized</figcaption></figure>
-      <figure><img src="static/images/frames/robotwin_randomized_3.jpg" alt="Randomized RoboTwin scene" loading="lazy"><figcaption>Randomized</figcaption></figure>
+      <figure><img src="static/images/frames/robotwin_clean.jpg" width="480" height="360" alt="Clean RoboTwin scene" loading="lazy"><figcaption>Clean</figcaption></figure>
+      <figure><img src="static/images/frames/robotwin_randomized_1.jpg" width="480" height="360" alt="Randomized RoboTwin scene" loading="lazy"><figcaption>Randomized</figcaption></figure>
+      <figure><img src="static/images/frames/robotwin_randomized_2.jpg" width="480" height="360" alt="Randomized RoboTwin scene" loading="lazy"><figcaption>Randomized</figcaption></figure>
+      <figure><img src="static/images/frames/robotwin_randomized_3.jpg" width="480" height="360" alt="Randomized RoboTwin scene" loading="lazy"><figcaption>Randomized</figcaption></figure>
     </div>
     <div class="frames lb" style="margin-top:10px">
       <div class="grp"><span class="in">LIBERO-Plus</span> · original task and seven single-factor perturbations</div>
-      <figure><img src="static/images/frames/libero_original.jpg" alt="Original LIBERO task" loading="lazy"><figcaption>Original</figcaption></figure>
-      <figure><img src="static/images/frames/libero_camera.jpg" alt="Camera viewpoint change" loading="lazy"><figcaption>Camera</figcaption></figure>
-      <figure><img src="static/images/frames/libero_noise.jpg" alt="Sensor noise" loading="lazy"><figcaption>Noise</figcaption></figure>
-      <figure><img src="static/images/frames/libero_background.jpg" alt="Background change" loading="lazy"><figcaption>Background</figcaption></figure>
-      <figure><img src="static/images/frames/libero_light.jpg" alt="Lighting change" loading="lazy"><figcaption>Light</figcaption></figure>
-      <figure><img src="static/images/frames/libero_robot.jpg" alt="Robot initial state change" loading="lazy"><figcaption>Robot</figcaption></figure>
-      <figure><img src="static/images/frames/libero_layout.jpg" alt="Object layout change" loading="lazy"><figcaption>Layout</figcaption></figure>
-      <figure><img src="static/images/frames/libero_language.jpg" alt="Rephrased instruction" loading="lazy"><figcaption>Language</figcaption></figure>
+      <figure><img src="static/images/frames/libero_original.jpg" width="480" height="480" alt="Original LIBERO task" loading="lazy"><figcaption>Original</figcaption></figure>
+      <figure><img src="static/images/frames/libero_camera.jpg" width="480" height="480" alt="Camera viewpoint change" loading="lazy"><figcaption>Camera</figcaption></figure>
+      <figure><img src="static/images/frames/libero_noise.jpg" width="480" height="480" alt="Sensor noise" loading="lazy"><figcaption>Noise</figcaption></figure>
+      <figure><img src="static/images/frames/libero_background.jpg" width="480" height="480" alt="Background change" loading="lazy"><figcaption>Background</figcaption></figure>
+      <figure><img src="static/images/frames/libero_light.jpg" width="480" height="480" alt="Lighting change" loading="lazy"><figcaption>Light</figcaption></figure>
+      <figure><img src="static/images/frames/libero_robot.jpg" width="480" height="480" alt="Robot initial state change" loading="lazy"><figcaption>Robot</figcaption></figure>
+      <figure><img src="static/images/frames/libero_layout.jpg" width="480" height="480" alt="Object layout change" loading="lazy"><figcaption>Layout</figcaption></figure>
+      <figure><img src="static/images/frames/libero_language.jpg" width="480" height="480" alt="Rephrased instruction" loading="lazy"><figcaption>Language</figcaption></figure>
     </div>
   </div>
 </section>
@@ -263,21 +303,26 @@
       prior methods across all four simulation suites.</p>
   </div>
   <div class="fig wide reveal">
-    <div class="head"><span class="title">Pretraining corpus: 24,454 hours across ten dual-arm embodiments</span></div>
+    <div class="head">
+      <span class="title">Pretraining corpus: 24,454 hours across ten dual-arm embodiments</span>
+      <span class="corpus-readout" id="corpus-readout" aria-live="polite">Select or hover an embodiment</span>
+    </div>
     <div class="chart" id="fig-data"></div>
+    <div class="corpus-legend" id="leg-data" aria-label="Pretraining hours by embodiment"></div>
+    <p class="cap corpus-cap" id="cap-data"></p>
   </div>
   <div class="fig wide reveal">
-    <div class="numbers" role="group" aria-label="Click a benchmark card to view full comparison below">
-      <button type="button" class="number on" data-sota="avg"><div class="v">78.0<small>%</small></div><div class="k">RoboTwin 2.0 (clean &amp; rand.)</div><div class="vs">best prior: 71.3% (UniWAM)</div></button>
-      <button type="button" class="number" data-sota="robodojo"><div class="v">20.8</div><div class="k">RoboDojo (memory-free)</div><div class="vs">best prior: 20.1 (Xiaomi-Robotics-1)</div></button>
-      <button type="button" class="number" data-sota="robocasa"><div class="v">70.0<small>%</small></div><div class="k">RoboCasa-Panda (24 tasks)</div><div class="vs">best prior: 67.1% (Cosmos Policy)</div></button>
-      <button type="button" class="number" data-sota="plus"><div class="v">87.1<small>%</small></div><div class="k">LIBERO-Plus (7 perturbations)</div><div class="vs">best prior: 85.7% (π0.5)</div></button>
+    <div class="numbers" role="tablist" aria-label="Select a benchmark to view full comparison below">
+      <button type="button" class="number on" role="tab" aria-selected="true" aria-controls="fig-sota" data-sota="avg"><div class="v">78.0<small>%</small></div><div class="k">RoboTwin 2.0 (clean &amp; rand.)</div><div class="vs">best prior: 71.3% (UniWAM)</div></button>
+      <button type="button" class="number" role="tab" aria-selected="false" aria-controls="fig-sota" data-sota="robodojo"><div class="v">20.8<small>score</small></div><div class="k">RoboDojo (memory-free)</div><div class="vs">best prior: 20.1 score (Xiaomi-Robotics-1)</div></button>
+      <button type="button" class="number" role="tab" aria-selected="false" aria-controls="fig-sota" data-sota="robocasa"><div class="v">70.0<small>%</small></div><div class="k">RoboCasa-Panda (24 tasks)</div><div class="vs">best prior: 67.1% (Cosmos Policy)</div></button>
+      <button type="button" class="number" role="tab" aria-selected="false" aria-controls="fig-sota" data-sota="plus"><div class="v">87.1<small>%</small></div><div class="k">LIBERO-Plus (7 perturbations)</div><div class="vs">best prior: 85.7% (π0.5)</div></button>
     </div>
-    <div class="head">
-      <span class="title" id="sota-title">500k pretrained models vs. published baselines</span>
-      <span class="toggle" data-for="sota" id="sota-toggle"></span>
+    <div class="head sota-head">
+      <span class="title" id="sota-title">RoboTwin 2.0, average · 500k pretrained models vs. baselines</span>
+      <span class="sota-hint">Select a benchmark card above</span>
     </div>
-    <div class="chart" id="fig-sota"></div>
+    <div class="chart" id="fig-sota" role="tabpanel" aria-labelledby="sota-title"></div>
     <div class="legend" id="leg-sota"></div>
     <p class="cap col" id="cap-sota"></p>
   </div>
@@ -314,21 +359,44 @@
 </section>
 
 <!-- ======================= FAQ ======================= -->
-<section class="part col faq" id="faq">
+<section class="part wide backmatter faq" id="faq">
   <p class="kicker">Method notes</p>
   <h2>FAQ</h2>
-  <details><summary>Why train every model from scratch rather than from Wan2.2 weights?</summary>
-    <p>Initializing from a video generator starts the model in that generator's own latent space—lowering Wan VAE's
-      pretraining action loss by 8.3%—which biases the comparison toward reconstruction latents.</p></details>
-  <details><summary>Why project representation features to 32 channels with frozen PCA?</summary>
-    <p>A frozen PCA adds no trainable parameters or encoder-specific tuning, and matches a learned 32-channel S-VAE in
-      our pilots. Reconstruction latents keep their native channels.</p></details>
-  <details><summary>What does Feature Forcing cost at training and inference?</summary>
-    <p>1.34× training compute per step and one extra forward pass of the world Transformer at inference to predict the
-      second space. The second space's encoder never runs at inference.</p></details>
+  <div class="faq-list">
+    <div class="faq-item">
+      <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a-1">
+        <span>Why train every model from scratch rather than from Wan2.2 weights?</span>
+        <span class="faq-icon" aria-hidden="true"></span>
+      </button>
+      <div class="faq-a" id="faq-a-1" hidden>
+        <p>Initializing from a video generator starts the model in that generator's own latent space—lowering Wan VAE's
+          pretraining action loss by 8.3%—which biases the comparison toward reconstruction latents.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a-2">
+        <span>Why project representation features to 32 channels with frozen PCA?</span>
+        <span class="faq-icon" aria-hidden="true"></span>
+      </button>
+      <div class="faq-a" id="faq-a-2" hidden>
+        <p>A frozen PCA adds no trainable parameters or encoder-specific tuning, and matches a learned 32-channel S-VAE in
+          our pilots. Reconstruction latents keep their native channels.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a-3">
+        <span>What does Feature Forcing cost at training and inference?</span>
+        <span class="faq-icon" aria-hidden="true"></span>
+      </button>
+      <div class="faq-a" id="faq-a-3" hidden>
+        <p>1.34× training compute per step and one extra forward pass of the world Transformer at inference to predict the
+          second space. The second space's encoder never runs at inference.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section class="part col" id="acknowledgements">
+<section class="part wide" id="acknowledgements">
   <p class="kicker">Thanks</p>
   <h2>Acknowledgements</h2>
   <p class="ack">We thank <a href="https://zhanghe3z.github.io/" target="_blank" rel="noopener">Shangzhan Zhang</a>,
@@ -349,7 +417,7 @@
     and Huan Li for helpful discussions and feedback.</p>
 </section>
 
-<section class="part col" id="bibtex">
+<section class="part wide" id="bibtex">
   <p class="kicker">Citation</p>
   <h2>BibTeX</h2>
   <div class="bib-wrap">
@@ -365,14 +433,14 @@
   </div>
 </section>
 
-<footer>© 2026 The authors · Last updated December 2026</footer>
+<footer class="wide">© 2026 The authors · Last updated December 2026</footer>
 
 </main>
 </div>
 
 <div class="tip" id="tip"></div>
-<script src="static/js/data.js?v=20261209d"></script>
-<script src="static/js/viz.js?v=20261209d"></script>
-<script src="static/js/main.js?v=20261209d"></script>
+<script src="static/js/data.js?v=20261209f"></script>
+<script src="static/js/viz.js?v=20261209f"></script>
+<script src="static/js/main.js?v=20261209f"></script>
 </body>
 </html>
