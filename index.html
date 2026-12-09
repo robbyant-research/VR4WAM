@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="static/css/style.css?v=20261209e">
+  <link rel="stylesheet" href="static/css/style.css?v=20261209f">
 </head>
 <body>
 
@@ -266,8 +266,9 @@
     <h2>Pretrain with the recipe</h2>
     <p>We pretrain Wan VAE, V-JEPA&nbsp;2.1, and their Feature Forcing coupling from scratch for 500,000 steps on
       24,454 hours of bimanual data across ten embodiments, then fine-tune on unseen benchmarks. V-JEPA&nbsp;2.1 retains
-      a +5.3 point lead over Wan VAE in randomized RoboTwin scenes (67.1% vs. 61.8%), and the coupled model leads
-      prior methods across all four simulation suites.</p>
+      a +5.3 point lead over Wan VAE in randomized RoboTwin scenes (67.1% vs. 61.8%), and the coupled model outperforms
+      models pretrained on either space alone, achieving state-of-the-art results on RoboTwin&nbsp;2.0, RoboCasa, and,
+      among memory-free policies, RoboDojo.</p>
   </div>
   <div class="fig wide reveal">
     <div class="head"><span class="title">Pretraining corpus: 24,454 hours across ten dual-arm embodiments</span></div>
@@ -275,13 +276,13 @@
   </div>
   <div class="fig wide reveal">
     <div class="numbers" role="group" aria-label="Click a benchmark card to view full comparison below">
-      <button type="button" class="number on" data-sota="avg"><div class="v">78.0<small>%</small></div><div class="k">RoboTwin 2.0 (clean &amp; rand.)</div><div class="vs">best prior: 71.3% (UniWAM)</div></button>
-      <button type="button" class="number" data-sota="robodojo"><div class="v">20.8</div><div class="k">RoboDojo (memory-free)</div><div class="vs">best prior: 20.1 (Xiaomi-Robotics-1)</div></button>
-      <button type="button" class="number" data-sota="robocasa"><div class="v">70.0<small>%</small></div><div class="k">RoboCasa-Panda (24 tasks)</div><div class="vs">best prior: 67.1% (Cosmos Policy)</div></button>
-      <button type="button" class="number" data-sota="plus"><div class="v">87.1<small>%</small></div><div class="k">LIBERO-Plus (7 perturbations)</div><div class="vs">best prior: 85.7% (π0.5)</div></button>
+      <button type="button" class="number on" data-sota="avg"><div class="v">78.0<small>%</small></div><div class="k">RoboTwin 2.0 (clean &amp; rand.)</div><div class="vs">Wan VAE 73.8% · V-JEPA 2.1 78.0%</div></button>
+      <button type="button" class="number" data-sota="robodojo"><div class="v">20.8</div><div class="k">RoboDojo (memory-free)</div><div class="vs">Wan VAE 17.8 · V-JEPA 2.1 18.8</div></button>
+      <button type="button" class="number" data-sota="robocasa"><div class="v">70.0<small>%</small></div><div class="k">RoboCasa-Panda (24 tasks)</div><div class="vs">Wan VAE 64.1% · V-JEPA 2.1 62.8%</div></button>
+      <button type="button" class="number" data-sota="plus"><div class="v">87.1<small>%</small></div><div class="k">LIBERO-Plus (7 perturbations)</div><div class="vs">Wan VAE 77.5% · V-JEPA 2.1 78.8%</div></button>
     </div>
     <div class="head">
-      <span class="title" id="sota-title">500k pretrained models vs. published baselines</span>
+      <span class="title" id="sota-title">Fine-tuned after 500k pretraining, alongside prior methods</span>
       <span class="toggle" data-for="sota" id="sota-toggle"></span>
     </div>
     <div class="chart" id="fig-sota"></div>
@@ -380,8 +381,8 @@
 </div>
 
 <div class="tip" id="tip"></div>
-<script src="static/js/data.js?v=20261209e"></script>
-<script src="static/js/viz.js?v=20261209e"></script>
-<script src="static/js/main.js?v=20261209e"></script>
+<script src="static/js/data.js?v=20261209f"></script>
+<script src="static/js/viz.js?v=20261209f"></script>
+<script src="static/js/main.js?v=20261209f"></script>
 </body>
 </html>
