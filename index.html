@@ -30,14 +30,41 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="static/css/style.css?v=20261209f">
+  <link rel="stylesheet" href="static/css/style.css?v=20261209g">
 </head>
 <body>
 
-<button class="theme-toggle" type="button" aria-label="Switch between light and dark mode" title="Light / dark mode">
+<button class="theme-toggle desktop-theme-toggle" type="button" aria-label="Switch between light and dark mode" title="Light / dark mode">
   <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
   <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
 </button>
+
+<div class="mobile-bar" id="mobile-bar">
+  <div class="mobile-bar-inner">
+    <a class="mobile-brand" href="#overview">VR4WAM</a>
+    <div class="mobile-bar-actions">
+      <button type="button" class="mobile-toc-btn" id="mobile-toc-btn" aria-expanded="false" aria-controls="mobile-toc-menu">
+        <span class="mobile-toc-prefix">On this page:</span>
+        <span class="mobile-toc-cur" id="mobile-toc-cur">Overview</span>
+        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <button class="theme-toggle mobile-theme-toggle" type="button" aria-label="Switch between light and dark mode" title="Light / dark mode">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-toc-menu" id="mobile-toc-menu" aria-label="Mobile contents" hidden>
+    <a href="#overview" class="active">Overview</a>
+    <a href="#setup"><span class="num">§2</span>Setup</a>
+    <a href="#measure"><span class="num">§3</span>Evaluation</a>
+    <a href="#represent"><span class="num">§4</span>Single spaces</a>
+    <a href="#align"><span class="num">§5</span>Two spaces</a>
+    <a href="#scale"><span class="num">§6</span>Scale</a>
+    <a href="#faq">FAQ</a>
+    <a href="#bibtex">Citation</a>
+  </nav>
+</div>
 
 <div class="page">
 
@@ -132,21 +159,21 @@
   <div class="fig wide reveal">
     <div class="frames rt">
       <div class="grp"><span class="in">RoboTwin 2.0</span> · clean training distribution vs. domain-randomized test</div>
-      <figure><img src="static/images/frames/robotwin_clean.jpg" alt="Clean RoboTwin scene" loading="lazy"><figcaption>Clean</figcaption></figure>
-      <figure><img src="static/images/frames/robotwin_randomized_1.jpg" alt="Randomized RoboTwin scene" loading="lazy"><figcaption>Randomized</figcaption></figure>
-      <figure><img src="static/images/frames/robotwin_randomized_2.jpg" alt="Randomized RoboTwin scene" loading="lazy"><figcaption>Randomized</figcaption></figure>
-      <figure><img src="static/images/frames/robotwin_randomized_3.jpg" alt="Randomized RoboTwin scene" loading="lazy"><figcaption>Randomized</figcaption></figure>
+      <figure><img src="static/images/frames/robotwin_clean.jpg" width="480" height="360" alt="Clean RoboTwin scene" loading="lazy"><figcaption>Clean</figcaption></figure>
+      <figure><img src="static/images/frames/robotwin_randomized_1.jpg" width="480" height="360" alt="Randomized RoboTwin scene" loading="lazy"><figcaption>Randomized</figcaption></figure>
+      <figure><img src="static/images/frames/robotwin_randomized_2.jpg" width="480" height="360" alt="Randomized RoboTwin scene" loading="lazy"><figcaption>Randomized</figcaption></figure>
+      <figure><img src="static/images/frames/robotwin_randomized_3.jpg" width="480" height="360" alt="Randomized RoboTwin scene" loading="lazy"><figcaption>Randomized</figcaption></figure>
     </div>
     <div class="frames lb" style="margin-top:10px">
       <div class="grp"><span class="in">LIBERO-Plus</span> · original task and seven single-factor perturbations</div>
-      <figure><img src="static/images/frames/libero_original.jpg" alt="Original LIBERO task" loading="lazy"><figcaption>Original</figcaption></figure>
-      <figure><img src="static/images/frames/libero_camera.jpg" alt="Camera viewpoint change" loading="lazy"><figcaption>Camera</figcaption></figure>
-      <figure><img src="static/images/frames/libero_noise.jpg" alt="Sensor noise" loading="lazy"><figcaption>Noise</figcaption></figure>
-      <figure><img src="static/images/frames/libero_background.jpg" alt="Background change" loading="lazy"><figcaption>Background</figcaption></figure>
-      <figure><img src="static/images/frames/libero_light.jpg" alt="Lighting change" loading="lazy"><figcaption>Light</figcaption></figure>
-      <figure><img src="static/images/frames/libero_robot.jpg" alt="Robot initial state change" loading="lazy"><figcaption>Robot</figcaption></figure>
-      <figure><img src="static/images/frames/libero_layout.jpg" alt="Object layout change" loading="lazy"><figcaption>Layout</figcaption></figure>
-      <figure><img src="static/images/frames/libero_language.jpg" alt="Rephrased instruction" loading="lazy"><figcaption>Language</figcaption></figure>
+      <figure><img src="static/images/frames/libero_original.jpg" width="480" height="480" alt="Original LIBERO task" loading="lazy"><figcaption>Original</figcaption></figure>
+      <figure><img src="static/images/frames/libero_camera.jpg" width="480" height="480" alt="Camera viewpoint change" loading="lazy"><figcaption>Camera</figcaption></figure>
+      <figure><img src="static/images/frames/libero_noise.jpg" width="480" height="480" alt="Sensor noise" loading="lazy"><figcaption>Noise</figcaption></figure>
+      <figure><img src="static/images/frames/libero_background.jpg" width="480" height="480" alt="Background change" loading="lazy"><figcaption>Background</figcaption></figure>
+      <figure><img src="static/images/frames/libero_light.jpg" width="480" height="480" alt="Lighting change" loading="lazy"><figcaption>Light</figcaption></figure>
+      <figure><img src="static/images/frames/libero_robot.jpg" width="480" height="480" alt="Robot initial state change" loading="lazy"><figcaption>Robot</figcaption></figure>
+      <figure><img src="static/images/frames/libero_layout.jpg" width="480" height="480" alt="Object layout change" loading="lazy"><figcaption>Layout</figcaption></figure>
+      <figure><img src="static/images/frames/libero_language.jpg" width="480" height="480" alt="Rephrased instruction" loading="lazy"><figcaption>Language</figcaption></figure>
     </div>
   </div>
 </section>
@@ -271,19 +298,24 @@
       among memory-free policies, RoboDojo.</p>
   </div>
   <div class="fig wide reveal">
-    <div class="head"><span class="title">Pretraining corpus: 24,454 hours across ten dual-arm embodiments</span></div>
+    <div class="head">
+      <span class="title">Pretraining corpus: 24,454 hours across ten dual-arm embodiments</span>
+      <span class="corpus-readout" id="corpus-readout" aria-live="polite">Select or hover an embodiment</span>
+    </div>
     <div class="chart" id="fig-data"></div>
+    <div class="corpus-legend" id="leg-data"></div>
+    <p class="cap col" id="cap-data"><b>24,454 hours</b> of bimanual manipulation: 22,358&nbsp;h on real robots (91%) and 2,096&nbsp;h in simulation (9%). RoboTwin&nbsp;2.0, LIBERO, RoboCasa, and RoboDojo are excluded from pretraining.</p>
   </div>
   <div class="fig wide reveal">
-    <div class="numbers" role="group" aria-label="Click a benchmark card to view full comparison below">
-      <button type="button" class="number on" data-sota="avg"><div class="v">78.0<small>%</small></div><div class="k">RoboTwin 2.0 (clean &amp; rand.)</div><div class="vs">Wan VAE 73.8% · V-JEPA 2.1 78.0%</div></button>
-      <button type="button" class="number" data-sota="robodojo"><div class="v">20.8</div><div class="k">RoboDojo (memory-free)</div><div class="vs">Wan VAE 17.8 · V-JEPA 2.1 18.8</div></button>
-      <button type="button" class="number" data-sota="robocasa"><div class="v">70.0<small>%</small></div><div class="k">RoboCasa-Panda (24 tasks)</div><div class="vs">Wan VAE 64.1% · V-JEPA 2.1 62.8%</div></button>
-      <button type="button" class="number" data-sota="plus"><div class="v">87.1<small>%</small></div><div class="k">LIBERO-Plus (7 perturbations)</div><div class="vs">Wan VAE 77.5% · V-JEPA 2.1 78.8%</div></button>
+    <div class="numbers" role="tablist" aria-label="Select a benchmark to view comparison below">
+      <button type="button" role="tab" aria-selected="true" aria-controls="fig-sota" class="number on" data-sota="avg"><div class="v">78.0<small>%</small></div><div class="k">RoboTwin 2.0 (clean &amp; rand.)</div><div class="vs">Wan VAE 73.8% · V-JEPA 2.1 78.0%</div></button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="fig-sota" class="number" data-sota="robodojo"><div class="v">20.8<small>score</small></div><div class="k">RoboDojo (memory-free)</div><div class="vs">Wan VAE 17.8 · V-JEPA 2.1 18.8</div></button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="fig-sota" class="number" data-sota="robocasa"><div class="v">70.0<small>%</small></div><div class="k">RoboCasa-Panda (24 tasks)</div><div class="vs">Wan VAE 64.1% · V-JEPA 2.1 62.8%</div></button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="fig-sota" class="number" data-sota="plus"><div class="v">87.1<small>%</small></div><div class="k">LIBERO-Plus (7 perturbations)</div><div class="vs">Wan VAE 77.5% · V-JEPA 2.1 78.8%</div></button>
     </div>
-    <div class="head">
-      <span class="title" id="sota-title">Fine-tuned after 500k pretraining, alongside prior methods</span>
-      <span class="toggle" data-for="sota" id="sota-toggle"></span>
+    <div class="head sota-head">
+      <span class="title" id="sota-title">RoboTwin 2.0, average of clean &amp; randomized · Fine-tuned after 500k pretraining, alongside prior methods</span>
+      <span class="sota-hint">Click a card above to switch benchmark</span>
     </div>
     <div class="chart" id="fig-sota"></div>
     <div class="legend" id="leg-sota"></div>
@@ -381,8 +413,8 @@
 </div>
 
 <div class="tip" id="tip"></div>
-<script src="static/js/data.js?v=20261209f"></script>
-<script src="static/js/viz.js?v=20261209f"></script>
-<script src="static/js/main.js?v=20261209f"></script>
+<script src="static/js/data.js?v=20261209g"></script>
+<script src="static/js/viz.js?v=20261209g"></script>
+<script src="static/js/main.js?v=20261209g"></script>
 </body>
 </html>

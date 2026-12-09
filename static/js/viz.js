@@ -65,33 +65,38 @@ function moveMark(g, tx, ty) {
 // ---------- tooltip ----------
 const Tip = {
   node: null,
-  show(evt, html) {
+  show(evt, html, opts = {}) {
     this.node = this.node || document.getElementById("tip");
     if (!this.node) return;
     this.node.innerHTML = html;
     this.node.style.opacity = 1;
-    this.move(evt);
+    this.move(evt, opts);
   },
-  move(evt) {
+  move(evt, opts = {}) {
     if (!this.node) return;
     const src = (evt.touches && evt.touches[0]) || evt;
     if (src.pageX === undefined) return;
-    const pad = 14, w = this.node.offsetWidth || 220, vw = document.documentElement.clientWidth;
+    const pad = 14, w = this.node.offsetWidth || 220, h = this.node.offsetHeight || 48;
+    const vw = document.documentElement.clientWidth, vh = window.innerHeight || document.documentElement.clientHeight;
     const scrollX = window.pageXOffset || document.documentElement.scrollLeft || 0;
+    const scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
     let x = src.pageX + pad;
     if (src.clientX + pad + w > vw - 8) x = src.pageX - w - pad;
     x = Math.max(scrollX + 8, Math.min(x, scrollX + vw - w - 8));
+    const placeAbove = opts.above || (src.clientY + pad + h > vh - 12);
+    let y = placeAbove ? (src.pageY - h - pad) : (src.pageY + pad);
+    y = Math.max(scrollY + 8, y);
     this.node.style.left = x + "px";
-    this.node.style.top = (src.pageY + pad) + "px";
+    this.node.style.top = y + "px";
   },
   hide() { if (this.node) this.node.style.opacity = 0; },
 };
-function hover(node, html) {
+function hover(node, html, opts = {}) {
   const get = () => typeof html === "function" ? html() : html;
-  node.addEventListener("mouseenter", e => Tip.show(e, get()));
-  node.addEventListener("mousemove", e => Tip.move(e));
+  node.addEventListener("mouseenter", e => Tip.show(e, get(), opts));
+  node.addEventListener("mousemove", e => Tip.move(e, opts));
   node.addEventListener("mouseleave", () => Tip.hide());
-  node.addEventListener("touchstart", e => { e._tipHit = true; Tip.show(e, get()); }, { passive: true });
+  node.addEventListener("touchstart", e => { e._tipHit = true; Tip.show(e, get(), opts); }, { passive: true });
 }
 
 // ---------- legend helper ----------
@@ -379,9 +384,14 @@ function drawCouplings() {
   const body = document.querySelector("#couplings tbody");
   const yes = '<span class="yes">✓</span>', no = '<span class="no">✗</span>';
   const fam = (f, title) => `<tr class="fam"><td colspan="6">${title}</td></tr>` + COUPLINGS.filter(c => c.family === f).map(c => `
-    <tr><td><span class="nm"><i style="background:${c.color}"></i>${c.name}</span></td><td class="ab">${c.about}</td>
-    <td class="c">${yes}</td><td class="c">${f === "input" ? yes : no}</td><td class="c">${f === "input" ? yes : no}</td>
-    <td class="c">${c.compute.toFixed(2)}×</td></tr>`).join("");
+    <tr>
+      <td class="cell-name"><span class="nm"><i style="background:${c.color}"></i>${c.name}</span></td>
+      <td class="ab cell-mech">${c.about}</td>
+      <td class="c meta" data-label="B target">${yes}</td>
+      <td class="c meta" data-label="B input">${f === "input" ? yes : no}</td>
+      <td class="c meta" data-label="B at test">${f === "input" ? yes : no}</td>
+      <td class="c meta" data-label="Compute">${c.compute.toFixed(2)}×</td>
+    </tr>`).join("");
   body.innerHTML = fam("aligning", "Aligning couplings: B as a training target") + fam("input", "Input couplings: B as an input and a target");
 }
 
@@ -513,32 +523,89 @@ function chartAligned() {
 // =====================================================================================================
 // §6 pretraining data
 function chartData() {
-  const W = 880, H = 112, L = 0, R = 0, total = EMBODIMENTS.reduce((a, e) => a + e[1], 0);
+  const W = 880, H = 52, L = 0, R = 0, total = EMBODIMENTS.reduce((a, e) => a + e[1], 0);
   const svg = svgRoot(document.getElementById("fig-data"), W, H, "Pretraining hours by embodiment");
   const x = lin(0, total, L, W - R);
   const shade = i => { const t = i / (EMBODIMENTS.length - 1); const mix = (a, b) => Math.round(a + (b - a) * t); return `rgb(${mix(47, 196)},${mix(93, 210)},${mix(138, 226)})`; };
+  const segs = [];
   let acc = 0;
   EMBODIMENTS.forEach(([name, h], i) => {
-    const g = el("g", { style: "cursor:pointer" }, svg), x0 = x(acc), w = x(acc + h) - x0;
-    el("rect", { x: x0 + 1, y: 10, width: Math.max(w - 2, 1), height: 36, rx: 3, fill: shade(i) }, g);
+    const g = el("g", { class: "corpus-seg", style: "cursor:pointer" }, svg), x0 = x(acc), w = x(acc + h) - x0;
+    const rect = el("rect", { x: x0 + 1, y: 8, width: Math.max(w - 2, 1), height: 36, rx: 3, fill: shade(i) }, g);
     if (w > name.length * 7 + 16) {  // the name fits inside its segment
-      text(g, x0 + 8, 33, name, { "font-size": 12, fill: i < 5 ? "#fff" : INK, "font-weight": 500 });
+      text(g, x0 + 8, 31, name, { "font-size": 12, fill: i < 5 ? "#fff" : INK, "font-weight": 500, style: "pointer-events:none" });
     }
-    hover(g, `<div class="t">${name}</div><div class="m">${Math.round(h).toLocaleString()} h · ${(100 * h / total).toFixed(0)}% of the data</div>`);
+    const pct = (100 * h / total).toFixed(1);
+    segs.push({ g, rect, name, h, pct, color: shade(i) });
     acc += h;
   });
-  text(svg, 0, 72, `${Math.round(total).toLocaleString()} hours of bimanual manipulation; 22,358 h on real robots (91%), 2,096 h in simulation (9%).`, { "font-size": 13, fill: MUTED });
-  text(svg, 0, 94, "Hover a segment for its embodiment; RoboTwin 2.0, LIBERO, RoboCasa, and RoboDojo are not in the data.", { "font-size": 12, fill: FAINT });
+
+  const legHost = document.getElementById("leg-data");
+  const readout = document.getElementById("corpus-readout");
+  let chips = [];
+  const setActive = idx => {
+    segs.forEach((s, i) => {
+      s.g.classList.toggle("is-dim", idx !== null && i !== idx);
+      s.g.classList.toggle("is-hi", idx === i);
+    });
+    chips.forEach((c, i) => c.classList.toggle("is-hi", idx === i));
+    if (readout) {
+      if (idx === null) {
+        readout.classList.remove("is-active");
+        readout.textContent = "Select or hover an embodiment";
+      } else {
+        const s = segs[idx];
+        readout.classList.add("is-active");
+        readout.innerHTML = `<b>${s.name}</b> · ${Math.round(s.h).toLocaleString()} h (${s.pct}%)`;
+      }
+    }
+  };
+  if (legHost) {
+    legHost.innerHTML = segs.map((s, i) => `
+      <button type="button" class="corpus-chip" data-idx="${i}">
+        <i style="background:${s.color}"></i>
+        <span class="cn">${s.name}</span>
+        <span class="cv">${Math.round(s.h).toLocaleString()} h (${Math.round(100 * s.h / total)}%)</span>
+      </button>`).join("");
+    chips = [...legHost.querySelectorAll(".corpus-chip")];
+    let pinned = null;
+    chips.forEach((chip, i) => {
+      chip.addEventListener("mouseenter", () => setActive(i));
+      chip.addEventListener("mouseleave", () => setActive(pinned));
+      chip.addEventListener("focus", () => setActive(i));
+      chip.addEventListener("blur", () => setActive(pinned));
+      chip.addEventListener("click", () => {
+        pinned = pinned === i ? null : i;
+        setActive(pinned);
+      });
+    });
+    segs.forEach((s, i) => {
+      s.g.addEventListener("mouseenter", () => setActive(i));
+      s.g.addEventListener("mouseleave", () => setActive(pinned));
+      s.g.addEventListener("click", () => {
+        pinned = pinned === i ? null : i;
+        setActive(pinned);
+      });
+    });
+  }
+  const capHost = document.getElementById("cap-data");
+  if (capHost) {
+    capHost.innerHTML = `<b>${Math.round(total).toLocaleString()} hours</b> of bimanual manipulation: 22,358&nbsp;h on real robots (91%) and 2,096&nbsp;h in simulation (9%). RoboTwin&nbsp;2.0, LIBERO, RoboCasa, and RoboDojo are excluded from pretraining.`;
+  }
 }
 
 // §6 benchmarks after pretraining: one view per panel of the report's figure
 function chartSota() {
   const host = document.getElementById("fig-sota");
   const tg = document.getElementById("sota-toggle");
+  const titleEl = document.getElementById("sota-title");
   const cap = document.getElementById("cap-sota");
-  tg.innerHTML = BENCHMARKS.map((b, i) => `<button data-v="${b.key}"${i ? "" : ' class="on"'}>${b.name.replace("RoboTwin 2.0, ", "RoboTwin, ")}</button>`).join("");
+  if (tg) {
+    tg.innerHTML = BENCHMARKS.map((b, i) => `<button data-v="${b.key}"${i ? "" : ' class="on"'}>${b.name.replace("RoboTwin 2.0, ", "RoboTwin, ")}</button>`).join("");
+  }
   function update(key) {
     const bm = BENCHMARKS.find(b => b.key === key);
+    if (titleEl) titleEl.textContent = `${bm.name} · Fine-tuned after 500k pretraining, alongside prior methods`;
     const all = [
       ...OURS.map(o => ({ name: o.name, v: bm.ours[o.key], ours: o })),
       ...Object.entries(bm.published).map(([name, v]) => ({ name, v })),
@@ -551,7 +618,7 @@ function chartSota() {
     const W = 880, rowH = 26, T = 6, B = 40, L = 236, R = 56;   // L fits "VR4WAM (V-JEPA 2.1 + Wan VAE)"
     const H = T + B + rows.length * rowH;
     const svg = svgRoot(host, W, H, bm.name);
-    const max = bm.max, x = lin(0, max, L, W - R), unit = bm.score ? "" : "%";
+    const max = bm.max, x = lin(0, max, L, W - R), unit = bm.score ? " score" : "%";
     const defs = el("defs", {}, svg);
     const pat = el("pattern", { id: "hatch", width: 6, height: 6, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" }, defs);
     el("rect", { width: 6, height: 6, fill: "#7b45c2" }, pat);
