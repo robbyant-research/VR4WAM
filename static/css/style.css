@@ -136,7 +136,7 @@ main { min-width: 0; }
   margin: 0 auto 20px;
   max-width: 780px;
 }
-.authors { font-size: 18.5px; margin: 0 0 5px; }
+.authors { font-size: 18.5px; line-height: 1.55; max-width: 680px; margin: 0 auto 6px; }
 .authors span { white-space: nowrap; margin: 0 9px; }
 .authors sup, .affil sup { font-size: .62em; color: var(--muted); margin-left: 1px; }
 .authors a, .ack a { color: inherit; }
