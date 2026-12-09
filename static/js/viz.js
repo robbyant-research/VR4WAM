@@ -40,29 +40,58 @@ function svgRoot(host, w, h, label) {
 }
 const fmt = v => (Math.round(v * 10) / 10).toFixed(1);
 
+// Smoothly position an SVG <g> using the SVG `transform` attribute (unitless viewBox coordinates) rather than CSS
+// `style.transform = "translate(...px)"`, which mis-scales against viewBox or breaks hit-testing in Safari / WebViews.
+function moveMark(g, tx, ty) {
+  if (g._raf) cancelAnimationFrame(g._raf);
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (g._mx === undefined || reduce) {
+    g._mx = tx; g._my = ty;
+    g.setAttribute("transform", `translate(${tx.toFixed(2)},${ty.toFixed(2)})`);
+    return;
+  }
+  const x0 = g._mx, y0 = g._my, t0 = performance.now(), dur = 420;
+  const step = now => {
+    const u = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - u, 3);
+    g._mx = x0 + (tx - x0) * e;
+    g._my = y0 + (ty - y0) * e;
+    g.setAttribute("transform", `translate(${g._mx.toFixed(2)},${g._my.toFixed(2)})`);
+    if (u < 1) g._raf = requestAnimationFrame(step);
+    else g._raf = 0;
+  };
+  g._raf = requestAnimationFrame(step);
+}
+
 // ---------- tooltip ----------
 const Tip = {
   node: null,
   show(evt, html) {
     this.node = this.node || document.getElementById("tip");
+    if (!this.node) return;
     this.node.innerHTML = html;
     this.node.style.opacity = 1;
     this.move(evt);
   },
   move(evt) {
     if (!this.node) return;
-    const pad = 14, w = this.node.offsetWidth, vw = document.documentElement.clientWidth;
-    let x = evt.pageX + pad;
-    if (evt.clientX + pad + w > vw - 8) x = evt.pageX - w - pad;
+    const src = (evt.touches && evt.touches[0]) || evt;
+    if (src.pageX === undefined) return;
+    const pad = 14, w = this.node.offsetWidth || 220, vw = document.documentElement.clientWidth;
+    const scrollX = window.pageXOffset || document.documentElement.scrollLeft || 0;
+    let x = src.pageX + pad;
+    if (src.clientX + pad + w > vw - 8) x = src.pageX - w - pad;
+    x = Math.max(scrollX + 8, Math.min(x, scrollX + vw - w - 8));
     this.node.style.left = x + "px";
-    this.node.style.top = (evt.pageY + pad) + "px";
+    this.node.style.top = (src.pageY + pad) + "px";
   },
   hide() { if (this.node) this.node.style.opacity = 0; },
 };
 function hover(node, html) {
-  node.addEventListener("mouseenter", e => Tip.show(e, typeof html === "function" ? html() : html));
+  const get = () => typeof html === "function" ? html() : html;
+  node.addEventListener("mouseenter", e => Tip.show(e, get()));
   node.addEventListener("mousemove", e => Tip.move(e));
   node.addEventListener("mouseleave", () => Tip.hide());
+  node.addEventListener("touchstart", e => { e._tipHit = true; Tip.show(e, get()); }, { passive: true });
 }
 
 // ---------- legend helper ----------
@@ -229,17 +258,20 @@ function chartMeasure() {
     const lp = labelPos[v] || labelPos.random;
     nodes.forEach(({ g, d, lbl }, k) => {
       const dd = data.find(e => keyOf(e) === k);
-      if (!dd) { g.style.opacity = 0; g.style.pointerEvents = "none"; return; }
+      if (!dd) { g.setAttribute("display", "none"); g.style.opacity = 0; g.style.pointerEvents = "none"; return; }
+      g.removeAttribute("display");
       g.style.opacity = 1; g.style.pointerEvents = "";
-      g.style.transform = `translate(${x(dd.loss)}px, ${y(dd[view.f])}px)`;
+      moveMark(g, x(dd.loss), y(dd[view.f]));
       if (lbl && lp[dd.p]) {
         lbl.setAttribute("x", lp[dd.p][0]);
         lbl.setAttribute("y", lp[dd.p][1]);
         lbl.setAttribute("text-anchor", lp[dd.p][2]);
       }
-      g.onmouseenter = e => Tip.show(e, `<div class="t">${dd.label}${dd.coupling ? ", " + dd.coupling : ""}</div><div class="m">loss ${dd.loss.toFixed(2)} · success ${fmt(dd[view.f])}%</div>`);
+      const tipHtml = `<div class="t">${dd.label}${dd.coupling ? ", " + dd.coupling : ""}</div><div class="m">loss ${dd.loss.toFixed(2)} · success ${fmt(dd[view.f])}%</div>`;
+      g.onmouseenter = e => Tip.show(e, tipHtml);
       g.onmousemove = e => Tip.move(e);
       g.onmouseleave = () => Tip.hide();
+      g.ontouchstart = e => { e._tipHit = true; Tip.show(e, tipHtml); };
     });
   }
   const clip = el("clipPath", { id: "clipM" }, el("defs", {}, svg));
@@ -355,7 +387,7 @@ function drawCouplings() {
 
 // §5 coupled success against the second space alone: input couplings follow it, aligning couplings do not
 function chartPairs() {
-  const W = 880, H = 400, L = 64, R = 190, T = 22, B = 74;
+  const W = 880, H = 400, L = 64, R = 226, T = 22, B = 74;
   const svg = svgRoot(document.getElementById("fig-pairs"), W, H, "Success with V-JEPA 2.1 against the second space alone");
   const pairs = PAIRS.filter(p => p.second !== "vjepa");   // the self-pair is a control, discussed in the text
   const FAM = {
@@ -388,8 +420,8 @@ function chartPairs() {
   const paths = Object.fromEntries(Object.keys(FAM).map(f => [f, el("path", { fill: "none", stroke: FAM[f].color, "stroke-width": 2.6, "stroke-linejoin": "round", "stroke-linecap": "round" }, gLines)]));
   const ends = Object.fromEntries(Object.keys(FAM).map(f => {
     const g = el("g", {}, gLab);
-    const a = text(g, 0, 0, FAM[f].name, { "font-size": 13, "font-weight": 600, fill: FAM[f].color });
-    const b = text(g, 0, 0, FAM[f].members, { "font-size": 11.5, fill: MUTED });
+    const a = text(g, 0, 0, FAM[f].name, { "font-size": 12.5, "font-weight": 600, fill: FAM[f].color });
+    const b = text(g, 0, 0, FAM[f].members, { "font-size": 11, fill: MUTED });
     return [f, { a, b }];
   }));
 
@@ -419,9 +451,11 @@ function chartPairs() {
     vline.setAttribute("y1", y(PRIMARY_ALONE[v])); vline.setAttribute("y2", y(PRIMARY_ALONE[v]));
     vlab.setAttribute("y", y(PRIMARY_ALONE[v]) - 7); vlab.textContent = `V-JEPA 2.1 alone, ${fmt(PRIMARY_ALONE[v])}%`;
     dots.forEach(({ g, p, c }) => {
-      g.style.transform = `translate(${x(p.alone[v])}px, ${y(p[c.key][v])}px)`;
-      g.onmouseenter = e => Tip.show(e, `<div class="t">${c.name}, V-JEPA 2.1 + ${p.name}</div><div class="m">${fmt(p[c.key][v])}% · ${p.name} alone ${fmt(p.alone[v])}%</div>`);
+      moveMark(g, x(p.alone[v]), y(p[c.key][v]));
+      const tipHtml = `<div class="t">${c.name}, V-JEPA 2.1 + ${p.name}</div><div class="m">${fmt(p[c.key][v])}% · ${p.name} alone ${fmt(p.alone[v])}%</div>`;
+      g.onmouseenter = e => Tip.show(e, tipHtml);
       g.onmousemove = e => Tip.move(e); g.onmouseleave = () => Tip.hide();
+      g.ontouchstart = e => { e._tipHit = true; Tip.show(e, tipHtml); };
     });
     Object.keys(FAM).forEach(f => {
       const members = COUPLINGS.filter(c => c.family === f);
@@ -429,10 +463,12 @@ function chartPairs() {
       paths[f].setAttribute("d", pts.map(([p, m], i) => `${i ? "L" : "M"}${x(p.alone[v])},${y(m)}`).join(" "));
       means[f].forEach(({ g, p }) => {
         const m = members.reduce((a, c) => a + p[c.key][v], 0) / members.length;
-        g.style.transform = `translate(${x(p.alone[v])}px, ${y(m)}px)`;
-        g.onmouseenter = e => Tip.show(e, `<div class="t">${FAM[f].name}, mean of ${members.length}</div><div class="m">V-JEPA 2.1 + ${p.name}: ${fmt(m)}%</div>` +
-          members.map(c => `<div class="m">${c.name}: ${fmt(p[c.key][v])}%</div>`).join(""));
+        moveMark(g, x(p.alone[v]), y(m));
+        const tipHtml = `<div class="t">${FAM[f].name}, mean of ${members.length}</div><div class="m">V-JEPA 2.1 + ${p.name}: ${fmt(m)}%</div>` +
+          members.map(c => `<div class="m">${c.name}: ${fmt(p[c.key][v])}%</div>`).join("");
+        g.onmouseenter = e => Tip.show(e, tipHtml);
         g.onmousemove = e => Tip.move(e); g.onmouseleave = () => Tip.hide();
+        g.ontouchstart = e => { e._tipHit = true; Tip.show(e, tipHtml); };
       });
       const [lp, lm] = pts[pts.length - 1];
       ends[f].a.setAttribute("x", x(lp.alone[v]) + 14); ends[f].a.setAttribute("y", y(lm) + (f === "aligning" ? -2 : 4));

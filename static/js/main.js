@@ -13,14 +13,22 @@ document.addEventListener("DOMContentLoaded", () => {
   // light / dark: the toggle stores the reader's choice; without one, the page follows the system's setting
   const root = document.documentElement;
   const stored = () => { try { return localStorage.getItem("theme"); } catch (e) { return null; } };
-  document.querySelector(".theme-toggle").addEventListener("click", () => {
-    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    root.setAttribute("data-theme", next);
-    try { localStorage.setItem("theme", next); } catch (e) {}
-  });
-  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", e => {
-    if (!stored()) root.setAttribute("data-theme", e.matches ? "dark" : "light");
-  });
+  const themeBtn = document.querySelector(".theme-toggle");
+  if (themeBtn) {
+    themeBtn.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("theme", next); } catch (e) {}
+    });
+  }
+  const mq = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)");
+  const onMq = e => { if (!stored()) root.setAttribute("data-theme", e.matches ? "dark" : "light"); };
+  if (mq && mq.addEventListener) mq.addEventListener("change", onMq);
+  else if (mq && mq.addListener) mq.addListener(onMq);
+
+  // dismiss floating chart tooltip on scroll or outside tap (mobile / tablet)
+  window.addEventListener("scroll", () => { if (typeof Tip !== "undefined") Tip.hide(); }, { passive: true });
+  document.addEventListener("touchstart", e => { if (!e._tipHit && typeof Tip !== "undefined") Tip.hide(); }, { passive: true });
 
   // segmented toggles: <span class="toggle" data-for="name"><button data-v="...">
   function selectSota(key) {
@@ -42,11 +50,16 @@ document.addEventListener("DOMContentLoaded", () => {
     card.addEventListener("click", () => selectSota(card.dataset.sota));
   });
 
-  // reveal figures as they scroll into view
-  const io = new IntersectionObserver(entries => entries.forEach(en => {
-    if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
-  }), { threshold: 0.12 });
-  document.querySelectorAll(".reveal").forEach(n => io.observe(n));
+  // reveal figures as they scroll into view (with full fallback if IntersectionObserver is unavailable)
+  const reveals = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(entries => entries.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+    }), { threshold: 0.01, rootMargin: "100px 0px" });
+    reveals.forEach(n => io.observe(n));
+  } else {
+    reveals.forEach(n => n.classList.add("in"));
+  }
 
   // highlight the section in the contents
   const links = [...document.querySelectorAll(".toc a")];

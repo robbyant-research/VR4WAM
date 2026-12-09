@@ -16,16 +16,21 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231c2630'/%3E%3Cpolygon points='7,18 16,13 25,18 16,23' fill='%237b45c2'/%3E%3Cpolygon points='7,13 16,8 25,13 16,18' fill='%23f5a83d'/%3E%3C/svg%3E">
   <script>
     (function () {
+      var d = document.documentElement;
+      if ("IntersectionObserver" in window) d.classList.add("js");
       var t = null;
       try { t = localStorage.getItem("theme"); } catch (e) {}
-      if (t !== "dark" && t !== "light") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-      document.documentElement.setAttribute("data-theme", t);
+      if (t !== "dark" && t !== "light") {
+        t = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+      }
+      d.setAttribute("data-theme", t);
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="static/css/style.css?v=20261209d">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="static/css/style.css?v=20261209e">
 </head>
 <body>
 
@@ -62,8 +67,10 @@
     <span><a href="https://justimyhxu.github.io/" target="_blank" rel="noopener">Yinghao Xu</a><sup>1*</sup></span>
   </p>
   <p class="affil">
-    <span><sup>1</sup>HKUST</span><span><sup>2</sup>Nanjing University</span>
-    <span><sup>3</sup>University of Nottingham</span><span><sup>4</sup>Robbyant, Ant Group</span>
+    <span><sup>1</sup>HKUST</span>
+    <span><sup>2</sup>Nanjing University</span>
+    <span><sup>3</sup>University of Nottingham</span>
+    <span><sup>4</sup>Robbyant, Ant Group</span>
   </p>
   <p class="note">*Corresponding author</p>
   <div class="links">
@@ -73,27 +80,27 @@
     <a class="btn" href="https://huggingface.co/Robbyant-Research/VR4WAM" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5zm0 2.28L18.7 8 12 11.72 5.3 8 12 4.28zM5 9.86l6 3.33v6.53l-6-3.33V9.86zm8 9.86v-6.53l6-3.33v6.53l-6 3.33z"/></svg>Models</a>
     <a class="btn" href="#bibtex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h5v5c0 3-1.6 5.2-4.4 6l-.8-1.6C7.6 15.8 8.4 14.6 8.5 13H6V7zm8 0h5v5c0 3-1.6 5.2-4.4 6l-.8-1.6c1.8-.6 2.6-1.8 2.7-3.4H14V7z"/></svg>BibTeX</a>
   </div>
+  <div class="teaser wide" id="teaser">
+    <video width="1920" height="1080" poster="static/images/teaser-poster.jpg" controls muted playsinline webkit-playsinline x5-playsinline preload="metadata">
+      <source src="static/videos/teaser.mp4" type="video/mp4">
+    </video>
+  </div>
 </header>
 
 <!-- ======================= Overview ======================= -->
-<section class="overview">
-  <div class="col">
-    <p class="lede">Most world–action models inherit the reconstruction latent of a video generator, built to redraw
-      every pixel. We train the same 6B world–action model from scratch across six visual spaces and five two-space
-      couplings—changing nothing but the visual state—and scale the resulting recipe to 24,454 hours of bimanual robot
-      data.</p>
-    <div class="glance" role="note" aria-label="Suggestions at a glance">
-      <div class="glance-title">Suggestions at a Glance</div>
-      <ol class="glance-list">
-        <li><span class="s">S1.</span><span><b>Measure out of domain:</b> the action loss mainly tracks in-domain success, not generalization.</span><a href="#measure">§3</a></li>
-        <li><span class="s">S2.</span><span><b>Represent, don’t reconstruct:</b> representation latents make the better state.</span><a href="#represent">§4</a></li>
-        <li><span class="s">S3.</span><span><b>Align to a second space:</b> it helps as a training target rather than as an input.</span><a href="#align">§5</a></li>
-        <li><span class="s">S4.</span><span><b>Pretrain with the recipe:</b> the choice of state still matters after pretraining on 24,000 hours.</span><a href="#scale">§6</a></li>
-      </ol>
-    </div>
-  </div>
-  <div class="teaser wide" id="teaser">
-    <video src="static/videos/teaser.mp4" poster="static/images/teaser-poster.jpg" controls muted playsinline preload="metadata"></video>
+<section class="overview col">
+  <p class="lede">Most world–action models inherit the reconstruction latent of a video generator, built to redraw
+    every pixel. We train the same 6B world–action model from scratch across six visual spaces and five two-space
+    couplings—changing nothing but the visual state—and scale the resulting recipe to 24,454 hours of bimanual robot
+    data.</p>
+  <div class="glance" role="note" aria-label="Suggestions at a glance">
+    <div class="glance-title">Suggestions at a Glance</div>
+    <ol class="glance-list">
+      <li><span class="s">S1.</span><span><b>Measure out of domain:</b> the action loss mainly tracks in-domain success, not generalization.</span><a href="#measure">§3</a></li>
+      <li><span class="s">S2.</span><span><b>Represent, don’t reconstruct:</b> representation latents make the better state.</span><a href="#represent">§4</a></li>
+      <li><span class="s">S3.</span><span><b>Align to a second space:</b> it helps as a training target rather than as an input.</span><a href="#align">§5</a></li>
+      <li><span class="s">S4.</span><span><b>Pretrain with the recipe:</b> the choice of state still matters after pretraining on 24,000 hours.</span><a href="#scale">§6</a></li>
+    </ol>
   </div>
 </section>
 
@@ -301,7 +308,9 @@
     </div>
     <div class="real-rollout">
       <div class="real-lbl"><b>ARX X5</b> · Uncut rollout (6×)</div>
-      <video src="static/videos/arx5-towel-6x.mp4" poster="static/images/arx5-towel-poster.jpg" width="544" height="960" autoplay muted loop playsinline preload="metadata" aria-label="Continuous autonomous 2-towel rollout on dual-arm ARX X5 at 6x speed"></video>
+      <video poster="static/images/arx5-towel-poster.jpg" width="544" height="960" autoplay muted loop playsinline webkit-playsinline x5-playsinline preload="metadata" aria-label="Continuous autonomous 2-towel rollout on dual-arm ARX X5 at 6x speed">
+        <source src="static/videos/arx5-towel-6x.mp4" type="video/mp4">
+      </video>
     </div>
   </div>
   <div class="fig wide reveal">
@@ -371,8 +380,8 @@
 </div>
 
 <div class="tip" id="tip"></div>
-<script src="static/js/data.js?v=20261209d"></script>
-<script src="static/js/viz.js?v=20261209d"></script>
-<script src="static/js/main.js?v=20261209d"></script>
+<script src="static/js/data.js?v=20261209e"></script>
+<script src="static/js/viz.js?v=20261209e"></script>
+<script src="static/js/main.js?v=20261209e"></script>
 </body>
 </html>
