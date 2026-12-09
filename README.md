@@ -516,8 +516,9 @@ If you use VR4WAM, please cite:
 ```bibtex
 @article{dong2026exploring,
   title   = {Exploring Visual Representations for World--Action Models},
-  author  = {Dong, Jiacheng and Chen, Lin-Zhuo and Xu, Fangyi and Zhang, Jiayi and
-             Zheng, Kecheng and Xu, Yinghao},
+  author  = {Dong, Jiacheng and Chen, Lin-Zhuo and Xu, Fangyi and
+             Zhang, Jiayi and Wen, Yongkun and Zheng, Kecheng and
+             Xu, Yinghao},
   journal = {arXiv preprint arXiv:2612.12528},
   year    = {2026}
 }
